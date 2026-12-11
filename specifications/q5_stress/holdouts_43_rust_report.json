@@ -1,0 +1,11 @@
+{
+  "non_ia_holdouts_tested": 43,
+  "census_5_5": 1603,
+  "census_5_6": 7379,
+  "colliding_rules_5_5_min": 17,
+  "colliding_rules_5_5_max": 17,
+  "colliding_rules_5_6_min": 17,
+  "colliding_rules_5_6_max": 17,
+  "lean_certs_emitted": 17,
+  "secs": 8.62
+}
