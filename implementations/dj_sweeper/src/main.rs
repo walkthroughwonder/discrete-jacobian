@@ -715,8 +715,111 @@ struct EmittedCert {
     kind: String,
     policy: String,
     d1: bool,
+    d3: bool,
     source_path: String,
     bfs_status: String,
+    lean_indep_kind: String,
+}
+
+fn build_closed_cone_side(
+    r: &Rule,
+    src: &[Edge],
+    forbid: &[Edge],
+    max_cone: usize,
+) -> Option<(String, String)> {
+    let c_forbid = canonical(forbid);
+    let mut cone_states: Vec<State> = Vec::new();
+    let mut cone_idx: HashMap<State, usize> = HashMap::new();
+    let mut q: VecDeque<State> = VecDeque::new();
+
+    for (_, _, t0) in all_concrete_successors(r, src) {
+        let ct = canonical(&t0);
+        if ct == c_forbid {
+            return None;
+        }
+        if !cone_idx.contains_key(&ct) {
+            if cone_states.len() >= max_cone {
+                return None;
+            }
+            let idx = cone_states.len();
+            cone_idx.insert(ct.clone(), idx);
+            cone_states.push(ct.clone());
+            q.push_back(ct);
+        }
+    }
+    while let Some(cur) = q.pop_front() {
+        for (_, _, t0) in all_concrete_successors(r, &cur) {
+            let ct = canonical(&t0);
+            if ct == c_forbid {
+                return None;
+            }
+            if !cone_idx.contains_key(&ct) {
+                if cone_states.len() >= max_cone {
+                    return None;
+                }
+                let idx = cone_states.len();
+                cone_idx.insert(ct.clone(), idx);
+                cone_states.push(ct.clone());
+                q.push_back(ct);
+            }
+        }
+    }
+
+    let build_map = |st: &[Edge]| -> Option<String> {
+        let mut entries = Vec::new();
+        for (_, _, t0) in all_concrete_successors(r, st) {
+            let ct = canonical(&t0);
+            let &idx = cone_idx.get(&ct)?;
+            let (p, inv) = find_iso_perm(&cone_states[idx], &t0)?;
+            entries.push(format!("({}, {})", idx, fmt_perm_witness(&p, &inv)));
+        }
+        Some(format!("[{}]", entries.join(", ")))
+    };
+
+    let src_map = build_map(src)?;
+    let mut cone_entries = Vec::new();
+    for cst in &cone_states {
+        let smap = build_map(cst)?;
+        cone_entries.push(format!(
+            "{{ state := {}, succMap := {} }}",
+            fmt_pair_list(cst),
+            smap
+        ));
+    }
+    Some((format!("[{}]", cone_entries.join(", ")), src_map))
+}
+
+fn build_indep_witness_lean(
+    r: &Rule,
+    s1: &[Edge],
+    s2: &[Edge],
+) -> Result<(String, &'static str), String> {
+    if is_syntactic_d1(r) && !rule_fresh_vars(r).is_empty() && active_verts(s1).len() == active_verts(s2).len() {
+        return Ok((".freshVars".to_string(), "UNCOND_FRESH_VARS"));
+    }
+    if r.lhs.len() < r.rhs.len() && s1.len() == s2.len() {
+        return Ok((".edgeGrowth".to_string(), "UNCOND_EDGE_GROWTH"));
+    }
+    let c1 = canonical(s1);
+    let c2 = canonical(s2);
+    let term_side = |src: &[Edge], forbid_c: &[Edge]| -> bool {
+        all_concrete_successors(r, src).into_iter().all(|(_, _, t)| {
+            canonical(&t).as_slice() != forbid_c && all_concrete_successors(r, &t).is_empty()
+        })
+    };
+    if term_side(s1, &c2) && term_side(s2, &c1) {
+        return Ok((".terminal".to_string(), "UNCOND_TERMINAL_SUCCS"));
+    }
+    if let (Some((cone1, map1)), Some((cone2, map2))) = (
+        build_closed_cone_side(r, s1, s2, 32),
+        build_closed_cone_side(r, s2, s1, 32),
+    ) {
+        return Ok((
+            format!(".closedCone {} {} {} {}", cone1, map1, cone2, map2),
+            "UNCOND_CLOSED_CONE",
+        ));
+    }
+    Err("Could not construct unconditional Lean independence witness for state pair".into())
 }
 
 fn emit_r1_lean(
@@ -728,12 +831,15 @@ fn emit_r1_lean(
     s1: &[Edge],
     s2: &[Edge],
     w_canon: &[Edge],
-) -> Result<(String, bool), String> {
+) -> Result<(String, bool, bool, &'static str), String> {
     let d1 = is_syntactic_d1(r);
+    let d3 = d1 && r.lhs.len() == r.rhs.len() && rule_fresh_vars(r).is_empty();
     let step1 = find_step_witness(r, s1, w_canon)
         .ok_or_else(|| format!("{}: no step witness from state1 to claimed_image", mod_name))?;
     let step2 = find_step_witness(r, s2, w_canon)
         .ok_or_else(|| format!("{}: no step witness from state2 to claimed_image", mod_name))?;
+    let (indep_lean, indep_kind) = build_indep_witness_lean(r, s1, s2)
+        .map_err(|e| format!("{}: {}", mod_name, e))?;
 
     let mut max_perms1 = Vec::new();
     let mut max_perms2 = Vec::new();
@@ -765,10 +871,12 @@ fn emit_r1_lean(
         .collect::<Vec<_>>()
         .join(", ");
 
-    let (thm_type, sound_fn, checker_fn) = if d1 {
-        ("ValidD1R1Collision", "checkD1R1Collision_sound", "checkD1R1Collision")
+    let (thm_type, sound_fn) = if d3 {
+        ("ValidD3R1Collision", "checkD3R1Collision_sound")
+    } else if d1 {
+        ("ValidD1R1Collision", "checkD1R1Collision_sound")
     } else {
-        ("ValidR1Collision", "checkR1Collision_sound", "checkR1Collision")
+        ("ValidR1Collision", "checkR1Collision_sound")
     };
 
     let extra_neg_d1 = if !d1 {
@@ -783,7 +891,9 @@ fn emit_r1_lean(
     let lean = format!(
         "/-
   Auto-generated by `dj_sweeper` from {source_desc}.
-  Verified directly by the zero-dependency Lean 4.36.0 kernel (0 sorry, 0 custom axioms).
+  Certifies: non-isomorphism, UNCONDITIONAL infinite-depth independence ({indep_kind}),
+  global Semantic D1 (when D1), exact D3 census-preservation (when D3), canonical image,
+  step legality, and universal policy optimality in the Lean 4.36.0 kernel.
 -/
 import DiscreteJacobian.Witness
 
@@ -797,6 +907,7 @@ def image : State := {img}
 def witness : R1Witness := {{
   step1 := {st1}
   step2 := {st2}
+  indep := {indep}
   maxPerms1 := [{mp1}]
   maxPerms2 := [{mp2}]
 }}
@@ -807,6 +918,7 @@ theorem {thm_name} : {thm_type} rule {pol} state1 state2 image :=
 end DiscreteJacobian.Certs.{mod_name}
 ",
         source_desc = source_desc,
+        indep_kind = indep_kind,
         mod_name = mod_name,
         lhs = fmt_pair_list(&r.lhs),
         rhs = fmt_pair_list(&r.rhs),
@@ -815,6 +927,7 @@ end DiscreteJacobian.Certs.{mod_name}
         img = fmt_pair_list(w_canon),
         st1 = fmt_step_witness(&step1),
         st2 = fmt_step_witness(&step2),
+        indep = indep_lean,
         mp1 = mp1_str,
         mp2 = mp2_str,
         thm_name = thm_name,
@@ -823,8 +936,7 @@ end DiscreteJacobian.Certs.{mod_name}
         sound_fn = sound_fn,
         extra = extra_neg_d1,
     );
-    let _ = checker_fn;
-    Ok((lean, d1))
+    Ok((lean, d1, d3, indep_kind))
 }
 
 fn emit_r2_lean(
@@ -837,7 +949,7 @@ fn emit_r2_lean(
     path1: &[State],
     path2: &[State],
     witness_state: &[Edge],
-) -> Result<String, String> {
+) -> Result<(String, &'static str), String> {
     let build_steps = |path: &[State]| -> Result<Vec<(State, StepWitnessData)>, String> {
         let mut out = Vec::new();
         for i in 0..path.len() - 1 {
@@ -849,6 +961,8 @@ fn emit_r2_lean(
     };
     let steps1 = build_steps(path1)?;
     let steps2 = build_steps(path2)?;
+    let (indep_lean, indep_kind) = build_indep_witness_lean(r, seed1, seed2)
+        .map_err(|e| format!("{}: {}", mod_name, e))?;
     let fmt_steps = |steps: &[(State, StepWitnessData)]| -> String {
         steps
             .iter()
@@ -866,9 +980,10 @@ fn emit_r2_lean(
     let lean = format!(
         "/-
   Auto-generated by `dj_sweeper` from {source_desc}.
-  Certifies D1 invertibility, distinct seeds, legal multi-step paths (>=2 steps),
-  AND CR11 deepness (all 1-step successors of seed1 are non-isomorphic to all
-  1-step successors of seed2) in the Lean 4.36.0 kernel.
+  Certifies global Semantic D1, distinct seeds, UNCONDITIONAL mutual unreachability
+  ({indep_kind}, which also entails seed1/seed2 non-1-step reachability), legal multi-step
+  paths (>=2 steps), AND full CR11 intermediate-depth disjointness (< min k1 k2) in the
+  Lean 4.36.0 kernel.
 -/
 import DiscreteJacobian.Witness
 
@@ -886,6 +1001,7 @@ def witness : R2Witness := {{
   path2 := [
     {p2}
   ]
+  indep := {indep}
 }}
 
 theorem {thm_name} : ValidR2DeepMerge rule {k1} {k2} seed1 seed2 mergeWitness :=
@@ -894,6 +1010,7 @@ theorem {thm_name} : ValidR2DeepMerge rule {k1} {k2} seed1 seed2 mergeWitness :=
 end DiscreteJacobian.Certs.{mod_name}
 ",
         source_desc = source_desc,
+        indep_kind = indep_kind,
         mod_name = mod_name,
         lhs = fmt_pair_list(&r.lhs),
         rhs = fmt_pair_list(&r.rhs),
@@ -902,11 +1019,12 @@ end DiscreteJacobian.Certs.{mod_name}
         w = fmt_pair_list(witness_state),
         p1 = fmt_steps(&steps1),
         p2 = fmt_steps(&steps2),
+        indep = indep_lean,
         thm_name = thm_name,
         k1 = steps1.len(),
         k2 = steps2.len(),
     );
-    Ok(lean)
+    Ok((lean, indep_kind))
 }
 
 // ============================================================================
@@ -955,24 +1073,38 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
                 let claimed = parse_state_json(val.get("claimed_image").ok_or("missing claimed_image")?)?;
                 let w_canon = canonical(&claimed);
 
-                // Fast Rust bounded-BFS independence audit
-                let bfs_status = if let Some(b) = val.get("independence_bounds") {
-                    let ms = b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(2000) as usize;
-                    let mv = b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize;
-                    let c1 = canonical(&s1);
-                    let c2 = canonical(&s2);
-                    let u12 = bounded_unreachable(&s1, &c2, &[rule.clone()], ms, mv);
-                    let u21 = bounded_unreachable(&s2, &c1, &[rule.clone()], ms, mv);
-                    if u12 && u21 {
-                        format!("INDEPENDENT (BFS {},{})", ms, mv)
-                    } else {
-                        return Err(format!("{}: BFS independence failed ({}, {})", stem, u12, u21));
-                    }
+                // Always run Rust bounded-BFS independence audit (never skip unbounded certs!)
+                let (ms, mv) = if let Some(b) = val.get("independence_bounds") {
+                    (
+                        b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(2000) as usize,
+                        b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize,
+                    )
+                } else if let Some(b) = val.get("reachability").and_then(|r| r.get("bounds")) {
+                    (
+                        b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(2000) as usize,
+                        b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize,
+                    )
                 } else {
-                    "N/A (no bounds recorded)".to_string()
+                    (2000usize, 7usize)
+                };
+                let c1 = canonical(&s1);
+                let c2 = canonical(&s2);
+                let u12 = bounded_unreachable(&s1, &c2, &[rule.clone()], ms, mv);
+                let u21 = bounded_unreachable(&s2, &c1, &[rule.clone()], ms, mv);
+                let bfs_status = if u12 && u21 {
+                    format!("INDEPENDENT (BFS {},{})", ms, mv)
+                } else {
+                    return Err(format!("{}: BFS independence failed ({}, {})", stem, u12, u21));
                 };
 
-                let (lean_src, d1) = emit_r1_lean(
+                // Enforce Semantic D1 check on both preimage states for every D1 rule
+                if is_syntactic_d1(&rule) {
+                    if has_semantic_d1_violation(&rule, &s1) || has_semantic_d1_violation(&rule, &s2) {
+                        return Err(format!("{}: semantic D1 violation on s1/s2!", stem));
+                    }
+                }
+
+                let (lean_src, d1, d3, indep_kind) = emit_r1_lean(
                     &mod_name,
                     &thm_name,
                     &format!("phase1/{}.json", stem),
@@ -997,8 +1129,10 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
                     kind: kind.to_string(),
                     policy: policy.as_str().to_string(),
                     d1,
+                    d3,
                     source_path: format!("phase1/{}.json", stem),
                     bfs_status,
+                    lean_indep_kind: indep_kind.to_string(),
                 });
             }
             "R2-deep-merge" => {
@@ -1015,23 +1149,30 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
                 };
                 let p1 = parse_path("path1")?;
                 let p2 = parse_path("path2")?;
-                let bfs_status = if let Some(b) = val.get("reachability_bounds") {
-                    let ms = b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(800) as usize;
-                    let mv = b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize;
-                    let c1 = canonical(&seed1);
-                    let c2 = canonical(&seed2);
-                    let u12 = bounded_unreachable(&seed1, &c2, &[rule.clone()], ms, mv);
-                    let u21 = bounded_unreachable(&seed2, &c1, &[rule.clone()], ms, mv);
-                    if u12 && u21 {
-                        format!("INDEPENDENT (BFS {},{})", ms, mv)
-                    } else {
-                        return Err(format!("{}: R2 BFS reachability failed", stem));
-                    }
+                let (ms, mv) = if let Some(b) = val.get("reachability_bounds") {
+                    (
+                        b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(2000) as usize,
+                        b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize,
+                    )
                 } else {
-                    "N/A".to_string()
+                    (2000usize, 7usize)
                 };
+                let c1 = canonical(&seed1);
+                let c2 = canonical(&seed2);
+                let u12 = bounded_unreachable(&seed1, &c2, &[rule.clone()], ms, mv);
+                let u21 = bounded_unreachable(&seed2, &c1, &[rule.clone()], ms, mv);
+                let bfs_status = if u12 && u21 {
+                    format!("INDEPENDENT (BFS {},{})", ms, mv)
+                } else {
+                    return Err(format!("{}: R2 BFS reachability failed", stem));
+                };
+                if is_syntactic_d1(&rule) {
+                    if has_semantic_d1_violation(&rule, &seed1) || has_semantic_d1_violation(&rule, &seed2) {
+                        return Err(format!("{}: semantic D1 violation on seed1/seed2!", stem));
+                    }
+                }
 
-                let lean_src = emit_r2_lean(
+                let (lean_src, indep_kind) = emit_r2_lean(
                     &mod_name,
                     &thm_name,
                     &format!("phase1/{}.json", stem),
@@ -1051,8 +1192,10 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
                     kind: kind.to_string(),
                     policy: "multiway".to_string(),
                     d1: is_syntactic_d1(&rule),
+                    d3: is_syntactic_d1(&rule) && rule.lhs.len() == rule.rhs.len() && rule_fresh_vars(&rule).is_empty(),
                     source_path: format!("phase1/{}.json", stem),
                     bfs_status,
+                    lean_indep_kind: indep_kind.to_string(),
                 });
             }
             _ => return Err(format!("{}: unknown kind {}", stem, kind)),
@@ -1072,10 +1215,10 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
     )
     .map_err(|e| e.to_string())?;
 
-    // Update DiscreteJacobian.lean root to include AllCerts
+    // Update DiscreteJacobian.lean root to include GlobalRigidity + AllCerts
     fs::write(
         proofs_dir.join("DiscreteJacobian.lean"),
-        "import DiscreteJacobian.Semantics\nimport DiscreteJacobian.Canonical\nimport DiscreteJacobian.Witness\nimport DiscreteJacobian.AllCerts\n",
+        "import DiscreteJacobian.Semantics\nimport DiscreteJacobian.Canonical\nimport DiscreteJacobian.Witness\nimport DiscreteJacobian.GlobalRigidity\nimport DiscreteJacobian.AllCerts\n",
     )
     .map_err(|e| e.to_string())?;
 
@@ -1083,13 +1226,19 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
     let mut va = String::from(
         "import DiscreteJacobian\n\n\
          -- Kernel Axiom Audit: prints every axiom depended upon by every generic soundness\n\
-         -- theorem AND every certified collision/deep-merge witness theorem.\n\
+         -- theorem, global rigidity theorem, AND every certified collision/deep-merge theorem.\n\
          -- Zero `sorryAx`, zero `Lean.ofReduceBool` (no `native_decide`), zero custom axioms.\n\
          #print axioms DiscreteJacobian.checkR1Collision_sound\n\
          #print axioms DiscreteJacobian.checkD1R1Collision_sound\n\
+         #print axioms DiscreteJacobian.checkD3R1Collision_sound\n\
          #print axioms DiscreteJacobian.checkR2DeepMerge_sound\n\
+         #print axioms DiscreteJacobian.checkGloballySemanticD1_sound\n\
+         #print axioms DiscreteJacobian.checkUncondIndep_sound\n\
+         #print axioms DiscreteJacobian.d3Strict_preserves_counts\n\
          #print axioms DiscreteJacobian.checkIsCanonical_sound\n\
-         #print axioms DiscreteJacobian.stepIso_mem_allConcreteSuccessors\n\n",
+         #print axioms DiscreteJacobian.stepIso_mem_allConcreteSuccessors\n\
+         #print axioms DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision\n\
+         #print axioms DiscreteJacobian.holdout_49_globally_injective\n\n",
     );
     for c in &emitted {
         va.push_str(&format!(
@@ -1101,22 +1250,24 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
         va.push_str(&format!("#print axioms {}\n", t));
     }
     va.push_str(&format!(
-        "\ndef main : IO Unit := do\n  IO.println \"[Lean 4.36.0 Kernel Verified] {} certified theorems + 5 core soundness theorems audited (0 sorry, 0 native_decide, 0 custom axioms).\"\n",
+        "\ndef main : IO Unit := do\n  IO.println \"[Lean 4.36.0 Kernel Verified] {} certified theorems + 11 core/global soundness theorems built.\"\n",
         emitted.len() + neg_d1_theorems.len()
     ));
     fs::write(proofs_dir.join("VerifyAxioms.lean"), va).map_err(|e| e.to_string())?;
 
-    // Write specifications/registry.json
-    let mut reg = String::from("{\n  \"schema_version\": \"1.0.0\",\n  \"certified_count\": ");
+    // Write specifications/registry.json (phase1 base; pipeline appends SweepSplice54 + Holdouts)
+    let mut reg = String::from("{\n  \"schema_version\": \"1.1.0\",\n  \"certified_count\": ");
     reg.push_str(&emitted.len().to_string());
     reg.push_str(",\n  \"certificates\": [\n");
     for (i, c) in emitted.iter().enumerate() {
         reg.push_str(&format!(
-            "    {{\"id\": {}, \"kind\": {}, \"policy\": {}, \"syntactic_d1\": {}, \"source\": {}, \"lean_module\": {}, \"lean_theorem\": {}, \"bfs_independence\": {}}}",
+            "    {{\"id\": {}, \"kind\": {}, \"policy\": {}, \"semantic_d1\": {}, \"d3_strict\": {}, \"lean_independence\": {}, \"source\": {}, \"lean_module\": {}, \"lean_theorem\": {}, \"bfs_independence\": {}}}",
             json_escape(&c.id),
             json_escape(&c.kind),
             json_escape(&c.policy),
             c.d1,
+            c.d3,
+            json_escape(&c.lean_indep_kind),
             json_escape(&c.source_path),
             json_escape(&format!("DiscreteJacobian.Certs.{}", c.module_name)),
             json_escape(&c.theorem_name),
@@ -1131,14 +1282,14 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
     fs::write(specs_dir.join("registry.json"), reg).map_err(|e| e.to_string())?;
 
     println!(
-        "[dj_sweeper] Compiled & BFS-audited {} certificates in {:.1} ms",
+        "[dj_sweeper] Compiled & audited {} certificates in {:.1} ms",
         emitted.len(),
         t0.elapsed().as_secs_f64() * 1000.0
     );
     for c in &emitted {
         println!(
-            "  OK {:26} | {:13} | {:13} | d1={:<5} | {}",
-            c.id, c.kind, c.policy, c.d1, c.bfs_status
+            "  OK {:26} | {:13} | {:13} | d1={:<5} d3={:<5} | {:21} | {}",
+            c.id, c.kind, c.policy, c.d1, c.d3, c.lean_indep_kind, c.bfs_status
         );
     }
     Ok(())
@@ -1302,7 +1453,7 @@ fn cmd_sweep(spec_path: &Path, emit_lean_path: Option<&Path>, emit_json_path: Op
         if let Some(lpath) = emit_lean_path {
             let mod_name = to_pascal_ident(lpath.file_stem().unwrap().to_str().unwrap());
             let thm_name = format!("{}_swept_certified", name.replace('-', "_"));
-            let (lean_src, _) = emit_r1_lean(
+            let (lean_src, _, _, _) = emit_r1_lean(
                 &mod_name,
                 &thm_name,
                 &format!("live sweep of {}", spec_path.display()),
@@ -1487,7 +1638,7 @@ fn cmd_q5_stress(out_dir: &Path, proofs_dir: &Path) -> Result<(), String> {
                 let id = format!("q5_refute_{}_{}_{}", rname, mv, me);
                 let mod_name = to_pascal_ident(&id);
                 let thm_name = format!("{}_certified", id);
-                let (lean_src, _) = emit_r1_lean(
+                let (lean_src, _, _, _) = emit_r1_lean(
                     &mod_name,
                     &thm_name,
                     &format!("Q5 Rust stress ({},{})", mv, me),
@@ -1505,26 +1656,19 @@ fn cmd_q5_stress(out_dir: &Path, proofs_dir: &Path) -> Result<(), String> {
         }
     }
 
-    // Part B: Targeted decoration-stratum search up to |V|=8 (successor |V|=9!) for pendant growers!
-    // Python stopped at |V|<=6 (11,278 states). Rust pushes to |V|<=7..8 including disconnected multi-component cores!
-    println!("\n=== Targeted Decoration-Stratum Stress for Pendant Growers (|V| <= 7 & 8) ===");
+    // Part B: Exhaustive decoration-stratum search across ALL 805 pendant-free cores up to (<=5V, <=5E)!
+    println!("\n=== Exhaustive Decoration-Stratum Stress for Pendant Growers (ALL <=5V,<=5E cores, |V| <= 7) ===");
     let td = Instant::now();
-    let base_4_4 = enumerate_census_le(4, 4);
-    let mut cores: Vec<State> = vec![vec![]];
-    for s in &base_4_4 {
-        if strip_pendant_core(s) == *s {
-            cores.push(s.clone());
-        }
-    }
-    // Also add 5-vertex pendant-free cores (cycles, disconnected pairs like 2-cycle U loop, etc.)!
     let base_5_5 = enumerate_census_le(5, 5);
-    let mut core_set: HashSet<State> = cores.iter().cloned().collect();
+    let mut cores: Vec<State> = vec![vec![]];
+    let mut core_set: HashSet<State> = HashSet::new();
+    core_set.insert(vec![]);
     for s in &base_5_5 {
-        if active_verts(s).len() == 5 && strip_pendant_core(s) == *s && core_set.insert(s.clone()) {
+        if strip_pendant_core(s) == *s && core_set.insert(s.clone()) {
             cores.push(s.clone());
         }
     }
-    println!("  Total pendant-free cores (<=4V,4E + 5V,5E): {}", cores.len());
+    println!("  Total pendant-free cores (ALL <=5V, <=5E incl. empty): {}", cores.len());
 
     let pend_out = &growers[3].1;
     let pend_in = &growers[4].1;
@@ -1569,7 +1713,7 @@ fn cmd_q5_stress(out_dir: &Path, proofs_dir: &Path) -> Result<(), String> {
                     let id = format!("q5_refute_pend_out_dec_{}_{}", cv, k);
                     let mod_name = to_pascal_ident(&id);
                     let thm_name = format!("{}_certified", id);
-                    let (lean_src, _) = emit_r1_lean(
+                    let (lean_src, _, _, _) = emit_r1_lean(
                         &mod_name, &thm_name, "Q5 decoration stress (pend_out)",
                         pend_out, Policy::MinSucc, &s1, &s2, &img,
                     )?;
@@ -1591,7 +1735,7 @@ fn cmd_q5_stress(out_dir: &Path, proofs_dir: &Path) -> Result<(), String> {
                     let id = format!("q5_refute_pend_in_dec_{}_{}", cv, k);
                     let mod_name = to_pascal_ident(&id);
                     let thm_name = format!("{}_certified", id);
-                    let (lean_src, _) = emit_r1_lean(
+                    let (lean_src, _, _, _) = emit_r1_lean(
                         &mod_name, &thm_name, "Q5 decoration stress (pend_in)",
                         pend_in, Policy::MinSucc, &s1, &s2, &img,
                     )?;
@@ -1604,13 +1748,13 @@ fn cmd_q5_stress(out_dir: &Path, proofs_dir: &Path) -> Result<(), String> {
     }
     let dec_ms = td.elapsed().as_secs_f64() * 1000.0;
     println!(
-        "  Decoration stress finished in {:.1} ms: checked {} decorated states across {} cores (|V|<=7, succ |V|<=8), f_min collisions = {}",
-        dec_ms, total_dec_checked, cores.len(), dec_collisions
+        "  Decoration stress finished in {:.1} ms: checked {} decorated states (2 x {}) across ALL {} cores (<=5V,<=5E; decorated |V|<=7, succ |V|<=8), f_min collisions = {}",
+        dec_ms, total_dec_checked, total_dec_checked / 2, cores.len(), dec_collisions
     );
 
     report.push_str(&format!(
-        "\n  ],\n  \"decoration_stress\": {{\"cores\": {}, \"max_verts\": {}, \"decorated_states_checked\": {}, \"f_min_collisions\": {}, \"ms\": {:.1}}},\n  \"refutations_emitted\": {},\n  \"total_secs\": {:.2}\n}}\n",
-        cores.len(), max_dec_verts, total_dec_checked, dec_collisions, dec_ms,
+        "\n  ],\n  \"decoration_stress\": {{\"cores\": {}, \"core_scope\": \"all pendant-free <=5V,<=5E incl. empty\", \"max_verts\": {}, \"decorated_states_checked\": {}, \"unique_decorated_per_direction\": {}, \"f_min_collisions\": {}, \"ms\": {:.1}}},\n  \"refutations_emitted\": {},\n  \"total_secs\": {:.2}\n}}\n",
+        cores.len(), max_dec_verts, total_dec_checked, total_dec_checked / 2, dec_collisions, dec_ms,
         discovered_certs.len(), t_start.elapsed().as_secs_f64()
     ));
     let report_path = out_dir.join("q5_rust_stress_report.json");
@@ -1653,24 +1797,41 @@ fn cmd_holdouts_stress(jsonl_path: &Path, out_dir: &Path, proofs_dir: &Path) -> 
     let mut hits_55_max = 0usize;
     let mut hits_56_min = 0usize;
     let mut hits_56_max = 0usize;
+    let mut sem_d1_total_violations = 0usize;
+    let mut m55_vals: Vec<usize> = Vec::new();
+    let mut x55_vals: Vec<usize> = Vec::new();
+    let mut m56_vals: Vec<usize> = Vec::new();
+    let mut x56_vals: Vec<usize> = Vec::new();
     let mut new_certs: Vec<String> = Vec::new();
+    let mut per_rule_json: Vec<String> = Vec::new();
 
     for (idx, rule, desc) in &non_ia_rules {
+        // Explicit Semantic D1 verification across all 1,603 states of (5,5)
+        let sem_v = states_55.iter().filter(|s| has_semantic_d1_violation(rule, s)).count();
+        sem_d1_total_violations += sem_v;
+        if sem_v > 0 {
+            return Err(format!("Holdout #{} failed Semantic D1 ({} violations at (5,5))", idx, sem_v));
+        }
+
         let is_grower = rule.rhs.len() > rule.lhs.len();
         let (m55, ex_m55) = stress_rule_on_states(rule, Policy::MinSucc, &states_55, is_grower);
         let (x55, ex_x55) = stress_rule_on_states(rule, Policy::MaxSucc, &states_55, is_grower);
         let (m56, ex_m56) = stress_rule_on_states(rule, Policy::MinSucc, &states_56, is_grower);
         let (x56, ex_x56) = stress_rule_on_states(rule, Policy::MaxSucc, &states_56, is_grower);
-        if m55 > 0 { hits_55_min += 1; }
-        if x55 > 0 { hits_55_max += 1; }
-        if m56 > 0 { hits_56_min += 1; }
-        if x56 > 0 { hits_56_max += 1; }
+        if m55 > 0 { hits_55_min += 1; m55_vals.push(m55); }
+        if x55 > 0 { hits_55_max += 1; x55_vals.push(x55); }
+        if m56 > 0 { hits_56_min += 1; m56_vals.push(m56); }
+        if x56 > 0 { hits_56_max += 1; x56_vals.push(x56); }
 
         if m55 > 0 || x55 > 0 || m56 > 0 || x56 > 0 {
             println!(
-                "  !! HOLD-OUT #{} COLLIDED ({}): (5,5) min={} max={} | (5,6) min={} max={}",
-                idx, desc, m55, x55, m56, x56
+                "  !! HOLD-OUT #{} COLLIDED ({}): (5,5) min={} max={} | (5,6) min={} max={} | semD1_viol={}",
+                idx, desc, m55, x55, m56, x56, sem_v
             );
+            per_rule_json.push(format!(
+                "    {{\"index\": {}, \"rule\": {}, \"images_55_min\": {}, \"images_55_max\": {}, \"images_56_min\": {}, \"images_56_max\": {}, \"semantic_d1_violations_55\": {}}}",
+                idx, json_escape(desc), m55, x55, m56, x56, sem_v
+            ));
             // Emit Lean 4 certificate for the smallest collision!
             let chosen = if let Some(ex) = ex_m55 {
                 Some(("min55", Policy::MinSucc, ex))
@@ -1687,7 +1848,7 @@ fn cmd_holdouts_stress(jsonl_path: &Path, out_dir: &Path, proofs_dir: &Path) -> 
                 let id = format!("holdout_{}_{}", idx, tag);
                 let mod_name = to_pascal_ident(&id);
                 let thm_name = format!("{}_certified", id);
-                let (lean_src, _) = emit_r1_lean(
+                let (lean_src, _, _, _) = emit_r1_lean(
                     &mod_name, &thm_name,
                     &format!("non-IA holdout #{} swept at {}", idx, tag),
                     rule, pol, &s1, &s2, &img,
@@ -1699,17 +1860,31 @@ fn cmd_holdouts_stress(jsonl_path: &Path, out_dir: &Path, proofs_dir: &Path) -> 
             }
         }
     }
+    let range_json = |vs: &[usize]| -> String {
+        if vs.is_empty() {
+            "[0, 0]".into()
+        } else {
+            format!("[{}, {}]", vs.iter().min().unwrap(), vs.iter().max().unwrap())
+        }
+    };
     println!(
-        "\n[holdouts-stress] Done in {:.2} s: {} non-IA holdouts tested -> colliding rules: (5,5) min={} max={} | (5,6) min={} max={} | Lean certs emitted: {}",
+        "\n[holdouts-stress] Done in {:.2} s: {} non-IA holdouts tested (0 semantic-D1 violations at (5,5)) -> colliding rules: (5,5) min={} {} max={} {} | (5,6) min={} {} max={} {} | Lean certs emitted: {}",
         t0.elapsed().as_secs_f64(),
         non_ia_rules.len(),
-        hits_55_min, hits_55_max, hits_56_min, hits_56_max, new_certs.len()
+        hits_55_min, range_json(&m55_vals),
+        hits_55_max, range_json(&x55_vals),
+        hits_56_min, range_json(&m56_vals),
+        hits_56_max, range_json(&x56_vals),
+        new_certs.len()
     );
     let summary = format!(
-        "{{\n  \"non_ia_holdouts_tested\": {},\n  \"census_5_5\": {},\n  \"census_5_6\": {},\n  \"colliding_rules_5_5_min\": {},\n  \"colliding_rules_5_5_max\": {},\n  \"colliding_rules_5_6_min\": {},\n  \"colliding_rules_5_6_max\": {},\n  \"lean_certs_emitted\": {},\n  \"secs\": {:.2}\n}}\n",
-        non_ia_rules.len(), states_55.len(), states_56.len(),
+        "{{\n  \"non_ia_holdouts_tested\": {},\n  \"semantic_d1_violations_at_5_5\": {},\n  \"census_5_5\": {},\n  \"census_5_6\": {},\n  \"colliding_rules_5_5_min\": {},\n  \"colliding_rules_5_5_max\": {},\n  \"colliding_rules_5_6_min\": {},\n  \"colliding_rules_5_6_max\": {},\n  \"image_range_5_5_min\": {},\n  \"image_range_5_5_max\": {},\n  \"image_range_5_6_min\": {},\n  \"image_range_5_6_max\": {},\n  \"lean_certs_emitted\": {},\n  \"secs\": {:.2},\n  \"colliding_entries\": [\n{}\n  ]\n}}\n",
+        non_ia_rules.len(), sem_d1_total_violations, states_55.len(), states_56.len(),
         hits_55_min, hits_55_max, hits_56_min, hits_56_max,
-        new_certs.len(), t0.elapsed().as_secs_f64()
+        range_json(&m55_vals), range_json(&x55_vals),
+        range_json(&m56_vals), range_json(&x56_vals),
+        new_certs.len(), t0.elapsed().as_secs_f64(),
+        per_rule_json.join(",\n")
     );
     fs::write(out_dir.join("holdouts_43_rust_report.json"), summary).map_err(|e| e.to_string())?;
     Ok(())
@@ -1741,40 +1916,111 @@ fn cmd_verify(cert_path: &Path) -> Result<(), String> {
         let f2 = if policy == Policy::MinSucc { im2.iter().next() } else { im2.iter().next_back() };
         let ok_dist = c1 != c2;
         let ok_img = f1 == Some(&claimed) && f2 == Some(&claimed);
-        let mut ok_bfs = true;
-        if let Some(b) = val.get("independence_bounds") {
-            let ms = b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(2000) as usize;
-            let mv = b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize;
-            ok_bfs = bounded_unreachable(&s1, &c2, &[rule.clone()], ms, mv)
-                && bounded_unreachable(&s2, &c1, &[rule.clone()], ms, mv);
-        }
+        let (ms, mv) = if let Some(b) = val.get("independence_bounds") {
+            (
+                b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(2000) as usize,
+                b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize,
+            )
+        } else {
+            (2000usize, 7usize)
+        };
+        let ok_bfs = bounded_unreachable(&s1, &c2, &[rule.clone()], ms, mv)
+            && bounded_unreachable(&s2, &c1, &[rule.clone()], ms, mv);
+        let sem_d1_ok = !is_syntactic_d1(&rule)
+            || (!has_semantic_d1_violation(&rule, &s1) && !has_semantic_d1_violation(&rule, &s2));
         println!(
-            "CONFIRMED={} distinct={} policy_match={} bfs={} d1={} ({:.2} ms)",
-            ok_dist && ok_img && ok_bfs,
+            "CONFIRMED={} distinct={} policy_match={} bfs={} d1={} sem_d1_ok={} ({:.2} ms)",
+            ok_dist && ok_img && ok_bfs && sem_d1_ok,
             ok_dist,
             ok_img,
             ok_bfs,
             is_syntactic_d1(&rule),
+            sem_d1_ok,
             t0.elapsed().as_secs_f64() * 1000.0
         );
-        if !(ok_dist && ok_img && ok_bfs) {
+        if !(ok_dist && ok_img && ok_bfs && sem_d1_ok) {
             return Err("certificate rejected".into());
         }
     } else if kind == "R2-deep-merge" {
         let seed1 = parse_state_json(val.get("seed1").ok_or("missing seed1")?)?;
         let seed2 = parse_state_json(val.get("seed2").ok_or("missing seed2")?)?;
         let w = canonical(&parse_state_json(val.get("witness").ok_or("missing witness")?)?);
+        let parse_path = |k: &str| -> Result<Vec<State>, String> {
+            val.get(k)
+                .and_then(|v| v.as_arr())
+                .ok_or_else(|| format!("missing {}", k))?
+                .iter()
+                .map(parse_state_json)
+                .collect()
+        };
+        let p1 = parse_path("path1")?;
+        let p2 = parse_path("path2")?;
         let c1 = canonical(&seed1);
         let c2 = canonical(&seed2);
-        let im1 = canonical_successors(&[rule.clone()], &seed1);
-        let im2 = canonical_successors(&[rule.clone()], &seed2);
-        let disj = im1.is_disjoint(&im2);
-        let ok = c1 != c2 && disj && !w.is_empty();
+        let ok_dist = c1 != c2;
+        let ok_len = p1.len() >= 3 && p2.len() >= 3;
+        let ok_ends = !p1.is_empty()
+            && !p2.is_empty()
+            && canonical(&p1[0]) == c1
+            && canonical(&p2[0]) == c2
+            && canonical(p1.last().unwrap()) == w
+            && canonical(p2.last().unwrap()) == w;
+        let check_path_steps = |p: &[State]| -> bool {
+            p.windows(2).all(|pair| {
+                let succs = canonical_successors(&[rule.clone()], &pair[0]);
+                succs.contains(&canonical(&pair[1]))
+            })
+        };
+        let ok_steps = check_path_steps(&p1) && check_path_steps(&p2);
+        let pre1: BTreeSet<State> = p1[..p1.len().saturating_sub(1)].iter().map(|s| canonical(s)).collect();
+        let pre2: BTreeSet<State> = p2[..p2.len().saturating_sub(1)].iter().map(|s| canonical(s)).collect();
+        let ok_pre_disj = pre1.is_disjoint(&pre2);
+
+        // Full CR11 disjointness across every depth < max(len(p1), len(p2)) - 1
+        let claimed = p1.len().max(p2.len()).saturating_sub(1);
+        let mut fut1: BTreeSet<State> = [c1.clone()].into_iter().collect();
+        let mut fut2: BTreeSet<State> = [c2.clone()].into_iter().collect();
+        let mut fr1: Vec<State> = vec![c1.clone()];
+        let mut fr2: Vec<State> = vec![c2.clone()];
+        let mut ok_cr11 = true;
+        for _ in 1..claimed {
+            let mut n1: Vec<State> = Vec::new();
+            for st in &fr1 {
+                for nxt in canonical_successors(&[rule.clone()], st) {
+                    if fut1.insert(nxt.clone()) {
+                        n1.push(nxt);
+                    }
+                }
+            }
+            let mut n2: Vec<State> = Vec::new();
+            for st in &fr2 {
+                for nxt in canonical_successors(&[rule.clone()], st) {
+                    if fut2.insert(nxt.clone()) {
+                        n2.push(nxt);
+                    }
+                }
+            }
+            fr1 = n1;
+            fr2 = n2;
+            if !fut1.is_disjoint(&fut2) {
+                ok_cr11 = false;
+                break;
+            }
+        }
+        let (ms, mv) = if let Some(b) = val.get("reachability_bounds") {
+            (
+                b.get("max_states").and_then(|x| x.as_i64()).unwrap_or(2000) as usize,
+                b.get("max_verts").and_then(|x| x.as_i64()).unwrap_or(7) as usize,
+            )
+        } else {
+            (2000usize, 7usize)
+        };
+        let ok_bfs = bounded_unreachable(&seed1, &c2, &[rule.clone()], ms, mv)
+            && bounded_unreachable(&seed2, &c1, &[rule.clone()], ms, mv);
+        let ok = ok_dist && ok_len && ok_ends && ok_steps && ok_pre_disj && ok_cr11 && ok_bfs;
         println!(
-            "CONFIRMED={} distinct={} cr11_disjoint={} ({:.2} ms)",
-            ok,
-            c1 != c2,
-            disj,
+            "CONFIRMED={} distinct={} len>=2={} ends={} steps={} pre_disj={} cr11_depth<{}={} bfs={} ({:.2} ms)",
+            ok, ok_dist, ok_len, ok_ends, ok_steps, ok_pre_disj, claimed, ok_cr11, ok_bfs,
             t0.elapsed().as_secs_f64() * 1000.0
         );
         if !ok {

@@ -1,11 +1,18 @@
 import DiscreteJacobian
 
--- Kernel Axiom Audit: 0 sorryAx, 0 Lean.ofReduceBool (native_decide), 0 custom axioms.
+-- Kernel Axiom Audit: uncached strict-allowlist check across all core/global theorems
+-- AND every emitted certificate theorem (0 sorry, 0 native_decide, 0 custom axioms).
 #print axioms DiscreteJacobian.checkR1Collision_sound
 #print axioms DiscreteJacobian.checkD1R1Collision_sound
+#print axioms DiscreteJacobian.checkD3R1Collision_sound
 #print axioms DiscreteJacobian.checkR2DeepMerge_sound
+#print axioms DiscreteJacobian.checkGloballySemanticD1_sound
+#print axioms DiscreteJacobian.checkUncondIndep_sound
+#print axioms DiscreteJacobian.d3Strict_preserves_counts
 #print axioms DiscreteJacobian.checkIsCanonical_sound
 #print axioms DiscreteJacobian.stepIso_mem_allConcreteSuccessors
+#print axioms DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision
+#print axioms DiscreteJacobian.holdout_49_globally_injective
 #print axioms DiscreteJacobian.Certs.Cert0.cert_0_certified
 #print axioms DiscreteJacobian.Certs.Cert1.cert_1_certified
 #print axioms DiscreteJacobian.Certs.Cert10.cert_10_certified
@@ -59,4 +66,4 @@ import DiscreteJacobian
 #print axioms DiscreteJacobian.Certs.SweepSplice54.splice_5_4_swept_certified
 
 def main : IO Unit := do
-  IO.println "[Lean 4.36.0 Kernel Verified] 51 certified theorems + 5 core soundness theorems audited (0 sorry, 0 native_decide, 0 custom axioms)."
+  IO.println "[Lean 4.36.0 Kernel Verified] 51 certified theorems + 11 core/global theorems built."
