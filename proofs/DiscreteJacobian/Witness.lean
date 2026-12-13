@@ -13,8 +13,8 @@
     - `ValidR2DeepMerge`: full CR11 specification — `IsSemanticD1 r`, `2 ≤ k1 ∧ 2 ≤ k2`,
       `¬ Iso seed1 seed2`, `UnconditionallyIndependent r seed1 seed2` (which also entails
       `¬ StepIso seed1 seed2 ∧ ¬ StepIso seed2 seed1`), legal multi-step paths
-      `MultiStepIso r k_i seed_i W`, AND intermediate-depth disjointness for ALL
-      `1 ≤ d < min k1 k2`
+      `MultiStepIso r k_i seed_i W`, AND full cumulative cross-depth disjointness for ALL
+      `d1, d2 < max k1 k2`
 
   Zero external dependencies (no Mathlib), zero `sorry`, zero `native_decide`,
   zero custom axioms.
@@ -83,7 +83,8 @@ def ValidD3R1Collision (r : Rule) (pol : Policy) (s1 s2 W : State) : Prop :=
   IsD3Strict r ∧ ValidD1R1Collision r pol s1 s2 W
 
 /-- Full CR11 kernel-certified R2 deep-merge theorem statement (including global Semantic D1,
-    unconditional mutual unreachability, and full intermediate-depth disjointness `< min k1 k2`). -/
+    unconditional mutual unreachability, and full cumulative cross-depth disjointness across
+    all pairs `d1, d2 < max k1 k2`). -/
 def ValidR2DeepMerge (r : Rule) (k1 k2 : Nat) (seed1 seed2 W : State) : Prop :=
   IsSemanticD1 r ∧
   2 ≤ k1 ∧ 2 ≤ k2 ∧
@@ -91,7 +92,8 @@ def ValidR2DeepMerge (r : Rule) (k1 k2 : Nat) (seed1 seed2 W : State) : Prop :=
   UnconditionallyIndependent r seed1 seed2 ∧
   MultiStepIso r k1 seed1 W ∧
   MultiStepIso r k2 seed2 W ∧
-  (∀ d, 1 ≤ d → d < min k1 k2 → ∀ a b, MultiStepIso r d seed1 a → MultiStepIso r d seed2 b → ¬ Iso a b)
+  (∀ d1 d2, d1 < max k1 k2 → d2 < max k1 k2 →
+    ∀ a b, MultiStepIso r d1 seed1 a → MultiStepIso r d2 seed2 b → ¬ Iso a b)
 
 /-! ### Decidable Non-Isomorphism Checker (`degProfile` → `wl1Profile`) -/
 
@@ -439,27 +441,24 @@ theorem multiStepIso_mem_allMultiStepSuccs (r : Rule) :
         (frontier.flatMap (allConcreteSuccessors r)) m t ⟨m0, hm0_in, him0⟩ hrest
 
 def checkDepthsDisjoint (r : Rule) (dMax : Nat) (seed1 seed2 : State) : Bool :=
-  (List.range dMax).all (fun d =>
-    if d == 0 then true
-    else
-      let f1 := allMultiStepSuccs r d [seed1]
-      let f2 := allMultiStepSuccs r d [seed2]
-      f1.all (fun a => f2.all (fun b => checkNotIso a b)))
+  (List.range dMax).all (fun d1 =>
+    let f1 := allMultiStepSuccs r d1 [seed1]
+    (List.range dMax).all (fun d2 =>
+      let f2 := allMultiStepSuccs r d2 [seed2]
+      f1.all (fun a => f2.all (fun b => checkNotIso a b))))
 
 theorem checkDepthsDisjoint_sound (r : Rule) (dMax : Nat) (seed1 seed2 : State)
     (h : checkDepthsDisjoint r dMax seed1 seed2 = true) :
-    ∀ d, 1 ≤ d → d < dMax → ∀ a b, MultiStepIso r d seed1 a → MultiStepIso r d seed2 b → ¬ Iso a b := by
+    ∀ d1 d2, d1 < dMax → d2 < dMax →
+      ∀ a b, MultiStepIso r d1 seed1 a → MultiStepIso r d2 seed2 b → ¬ Iso a b := by
   unfold checkDepthsDisjoint at h
   simp only [List.all_eq_true, List.mem_range] at h
-  intro d hd1 hdlt a b hma hmb hiso
-  have hd := h d hdlt
-  have hne0 : (d == 0) = false := beq_false_of_ne (by omega)
-  simp only [hne0, Bool.false_eq_true, ↓reduceIte, List.all_eq_true] at hd
-  rcases multiStepIso_mem_allMultiStepSuccs r d [seed1] seed1 a
+  intro d1 d2 hd1 hd2 a b hma hmb hiso
+  rcases multiStepIso_mem_allMultiStepSuccs r d1 [seed1] seed1 a
     ⟨seed1, List.mem_cons_self, Iso.refl seed1⟩ hma with ⟨a0, ha0, hia⟩
-  rcases multiStepIso_mem_allMultiStepSuccs r d [seed2] seed2 b
+  rcases multiStepIso_mem_allMultiStepSuccs r d2 [seed2] seed2 b
     ⟨seed2, List.mem_cons_self, Iso.refl seed2⟩ hmb with ⟨b0, hb0, hib⟩
-  exact checkNotIso_sound (hd a0 ha0 b0 hb0) (hia.trans (hiso.trans hib.symm))
+  exact checkNotIso_sound (h d1 hd1 d2 hd2 a0 ha0 b0 hb0) (hia.trans (hiso.trans hib.symm))
 
 def checkR2DeepMerge (r : Rule) (seed1 seed2 W : State) (w : R2Witness) : Bool :=
   checkGloballySemanticD1 r &&
@@ -469,7 +468,7 @@ def checkR2DeepMerge (r : Rule) (seed1 seed2 W : State) (w : R2Witness) : Bool :
   checkUncondIndep r seed1 seed2 w.indep &&
   checkMultiPath r seed1 W w.path1 &&
   checkMultiPath r seed2 W w.path2 &&
-  checkDepthsDisjoint r (min w.path1.length w.path2.length) seed1 seed2
+  checkDepthsDisjoint r (max w.path1.length w.path2.length) seed1 seed2
 
 theorem checkR2DeepMerge_sound (r : Rule) (seed1 seed2 W : State) (w : R2Witness)
     (h : checkR2DeepMerge r seed1 seed2 W w = true) :
@@ -482,6 +481,6 @@ theorem checkR2DeepMerge_sound (r : Rule) (seed1 seed2 W : State) (w : R2Witness
          checkUncondIndep_sound r seed1 seed2 w.indep hind,
          checkMultiPath_sound r w.path1 seed1 W hp1,
          checkMultiPath_sound r w.path2 seed2 W hp2,
-         checkDepthsDisjoint_sound r (min w.path1.length w.path2.length) seed1 seed2 hdisj⟩
+         checkDepthsDisjoint_sound r (max w.path1.length w.path2.length) seed1 seed2 hdisj⟩
 
 end DiscreteJacobian

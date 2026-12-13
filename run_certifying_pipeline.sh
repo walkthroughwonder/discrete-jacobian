@@ -16,9 +16,9 @@ rm -f "$ROOT/proofs/DiscreteJacobian/Certs/"*.lean
 "$BIN" verify "$ROOT/phase1/cert_deep_r2.json"
 
 echo "=== [3/6] Running live Rust sweep on splice_5_4 + Q5 stress (all 805 <=5V,5E cores) + 43 non-IA holdouts ==="
-"$BIN" sweep "$ROOT/specifications/examples/splice_5_4.spec.json" \
-  --emit-json "$ROOT/specifications/examples/splice_5_4_discovered.cert.json" \
-  --emit-lean "$ROOT/proofs/DiscreteJacobian/Certs/SweepSplice54.lean"
+(cd "$ROOT" && "$BIN" sweep "specifications/examples/splice_5_4.spec.json" \
+  --emit-json "specifications/examples/splice_5_4_discovered.cert.json" \
+  --emit-lean "proofs/DiscreteJacobian/Certs/SweepSplice54.lean")
 
 "$BIN" q5-stress "$ROOT/specifications/q5_stress" "$ROOT/proofs"
 "$BIN" holdouts-stress "$ROOT/phase1/ia_holdouts_4_4.jsonl" "$ROOT/specifications/q5_stress" "$ROOT/proofs"
@@ -147,13 +147,13 @@ root = pathlib.Path(sys.argv[1])
 patterns = [
     ("sorry", re.compile(r"\bsorry\b")),
     ("admit", re.compile(r"\badmit\b")),
-    ("axiom", re.compile(r"^\s*axiom\b")),
+    ("axiom", re.compile(r"\baxiom\b")),
     ("native_decide", re.compile(r"\bnative_decide\b")),
-    ("unsafe", re.compile(r"^\s*unsafe\b")),
-    ("partial", re.compile(r"^\s*partial\b")),
+    ("unsafe", re.compile(r"\bunsafe\b")),
+    ("partial", re.compile(r"\bpartial\b")),
     ("implemented_by", re.compile(r"implemented_by")),
     ("extern", re.compile(r"@\[[^\]]*extern")),
-    ("opaque", re.compile(r"^\s*opaque\b")),
+    ("opaque", re.compile(r"\bopaque\b")),
 ]
 hits = []
 count = 0

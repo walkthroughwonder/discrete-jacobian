@@ -603,7 +603,7 @@
       "semantic_d1": true,
       "d3_strict": true,
       "lean_independence": "UNCOND_TERMINAL_SUCCS",
-      "source": "live sweep of /Users/edwin/Documents/GEMINI/discrete-jacobian/specifications/examples/splice_5_4.spec.json",
+      "source": "live sweep of specifications/examples/splice_5_4.spec.json",
       "lean_module": "DiscreteJacobian.Certs.SweepSplice54",
       "lean_theorem": "splice_5_4_swept_certified",
       "bfs_independence": "INDEPENDENT (BFS 2000,7 + Lean unconditional)"

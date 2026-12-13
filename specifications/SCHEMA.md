@@ -62,7 +62,7 @@ Unlike trusted-compiler code generation (where the compiler translating a spec i
    - `IsSemanticD1 r`, `2 ≤ k1 ∧ 2 ≤ k2`, `¬ Iso seed1 seed2`
    - `UnconditionallyIndependent r seed1 seed2` (which also entails `¬ StepIso r seed1 seed2 ∧ ¬ StepIso r seed2 seed1`)
    - `MultiStepIso r k1 seed1 W ∧ MultiStepIso r k2 seed2 W`
-   - **Full Intermediate-Depth CR11 Disjointness**: `∀ d, 1 ≤ d → d < min k1 k2 → ∀ a b, MultiStepIso r d seed1 a → MultiStepIso r d seed2 b → ¬ Iso a b`
+   - **Full Cumulative Cross-Depth CR11 Disjointness**: `∀ d1 d2, d1 < max k1 k2 → d2 < max k1 k2 → ∀ a b, MultiStepIso r d1 seed1 a → MultiStepIso r d2 seed2 b → ¬ Iso a b`
 5. **Global Rigidity Closure (`proofs/DiscreteJacobian/GlobalRigidity.lean`)**:
    - `all_25_orbit_replay_holdouts_globally_no_independent_collision`: proves globally across ALL finite multigraphs `(V, E)` that all 25 `orbit|replay` holdout rules (14 distinct) have local return order 2 or 3, so every colliding pair is mutually reachable in `k ∈ {2, 3}` steps and can NEVER be independent.
    - `holdout_49_globally_injective`: proves globally across ALL finite multigraphs `(V, E)` that `#49` (`{(0,1)} → {(0,1),(2,2)}`) satisfies `StepIso r49 s1 W ∧ StepIso r49 s2 W → Iso s1 s2`.
