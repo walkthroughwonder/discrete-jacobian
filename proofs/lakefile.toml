@@ -1,0 +1,10 @@
+name = "discreteJacobianCert"
+version = "0.1.0"
+defaultTargets = ["DiscreteJacobian", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "DiscreteJacobian"
+
+[[lean_exe]]
+name = "VerifyAxioms"
+root = "VerifyAxioms"

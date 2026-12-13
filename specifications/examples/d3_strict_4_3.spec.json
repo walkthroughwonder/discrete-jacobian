@@ -1,0 +1,10 @@
+{
+  "name": "d3_strict_4_3",
+  "rule": [[["v0", "v0"], ["v1", "v2"]], [["v0", "v2"], ["v2", "v1"]]],
+  "policy": "min-successor",
+  "num_verts": 4,
+  "num_edges": 3,
+  "allow_multigraph": false,
+  "bfs_max_states": 2000,
+  "bfs_max_verts": 7
+}

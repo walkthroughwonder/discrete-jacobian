@@ -1,0 +1,10 @@
+{
+  "name": "splice_5_4",
+  "rule": [[["v0", "v0"], ["v1", "v2"]], [["v0", "v1"], ["v2", "v0"]]],
+  "policy": "min-successor",
+  "num_verts": 5,
+  "num_edges": 4,
+  "allow_multigraph": false,
+  "bfs_max_states": 2000,
+  "bfs_max_verts": 7
+}
