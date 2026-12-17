@@ -63,6 +63,8 @@ Unlike trusted-compiler code generation (where the compiler translating a spec i
    - `UnconditionallyIndependent r seed1 seed2` (which also entails `¬ StepIso r seed1 seed2 ∧ ¬ StepIso r seed2 seed1`)
    - `MultiStepIso r k1 seed1 W ∧ MultiStepIso r k2 seed2 W`
    - **Full Cumulative Cross-Depth CR11 Disjointness**: `∀ d1 d2, d1 < max k1 k2 → d2 < max k1 k2 → ∀ a b, MultiStepIso r d1 seed1 a → MultiStepIso r d2 seed2 b → ¬ Iso a b`
-5. **Global Rigidity Closure (`proofs/DiscreteJacobian/GlobalRigidity.lean`)**:
+5. **Global Rigidity & Q5 Min-Coherence Closure (`proofs/DiscreteJacobian/GlobalRigidity.lean`, `Q5MinCoherence.lean`, `Q5PolicySeparation.lean`)**:
    - `all_25_orbit_replay_holdouts_globally_no_independent_collision`: proves globally across ALL finite multigraphs `(V, E)` that all 25 `orbit|replay` holdout rules (14 distinct) have local return order 2 or 3, so every colliding pair is mutually reachable in `k ∈ {2, 3}` steps and can NEVER be independent.
    - `holdout_49_globally_injective`: proves globally across ALL finite multigraphs `(V, E)` that `#49` (`{(0,1)} → {(0,1),(2,2)}`) satisfies `StepIso r49 s1 W ∧ StepIso r49 s2 W → Iso s1 s2`.
+   - `q5_all_five_growers_fmin_globally_injective` + `q5_growers_fmin_nonvacuous`: proves the **Q5 Min-Coherence of Growth** conjecture for ALL FIVE `1→2` growers (`#50`–`#54`: `loop_head`, `loop_tail`, `double_edge`, `pend_out`, `pend_in`) globally across ALL finite multigraphs `(V, E)`: `IsFMinImage r s1 T → IsFMinImage r s2 T → Iso s1 s2` and `∀ s1 s2 W, ¬ ValidR1Collision r .minSucc s1 s2 W`.
+   - `q5_min_vs_max_policy_separation`: certifies BOTH halves simultaneously for all five growers (`∃` unconditionally independent `f_max` collision AND `∀` global `f_min` injectivity).

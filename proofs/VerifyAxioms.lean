@@ -13,6 +13,14 @@ import DiscreteJacobian
 #print axioms DiscreteJacobian.stepIso_mem_allConcreteSuccessors
 #print axioms DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision
 #print axioms DiscreteJacobian.holdout_49_globally_injective
+#print axioms DiscreteJacobian.grower_loop_head_fmin_globally_injective
+#print axioms DiscreteJacobian.grower_loop_tail_fmin_globally_injective
+#print axioms DiscreteJacobian.grower_double_edge_fmin_globally_injective
+#print axioms DiscreteJacobian.grower_pend_out_fmin_globally_injective
+#print axioms DiscreteJacobian.grower_pend_in_fmin_globally_injective
+#print axioms DiscreteJacobian.q5_all_five_growers_fmin_globally_injective
+#print axioms DiscreteJacobian.q5_growers_fmin_nonvacuous
+#print axioms DiscreteJacobian.q5_min_vs_max_policy_separation
 #print axioms DiscreteJacobian.Certs.Cert0.cert_0_certified
 #print axioms DiscreteJacobian.Certs.Cert1.cert_1_certified
 #print axioms DiscreteJacobian.Certs.Cert10.cert_10_certified
@@ -66,4 +74,4 @@ import DiscreteJacobian
 #print axioms DiscreteJacobian.Certs.SweepSplice54.splice_5_4_swept_certified
 
 def main : IO Unit := do
-  IO.println "[Lean 4.36.0 Kernel Verified] 51 certified theorems + 11 core/global theorems built."
+  IO.println "[Lean 4.36.0 Kernel Verified] 51 certified theorems + 19 core/global theorems built."

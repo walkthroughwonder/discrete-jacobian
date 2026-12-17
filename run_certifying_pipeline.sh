@@ -44,6 +44,14 @@ core_axioms = [
     "DiscreteJacobian.stepIso_mem_allConcreteSuccessors",
     "DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision",
     "DiscreteJacobian.holdout_49_globally_injective",
+    "DiscreteJacobian.grower_loop_head_fmin_globally_injective",
+    "DiscreteJacobian.grower_loop_tail_fmin_globally_injective",
+    "DiscreteJacobian.grower_double_edge_fmin_globally_injective",
+    "DiscreteJacobian.grower_pend_out_fmin_globally_injective",
+    "DiscreteJacobian.grower_pend_in_fmin_globally_injective",
+    "DiscreteJacobian.q5_all_five_growers_fmin_globally_injective",
+    "DiscreteJacobian.q5_growers_fmin_nonvacuous",
+    "DiscreteJacobian.q5_min_vs_max_policy_separation",
 ]
 
 # Load base phase1 entries emitted by compile-certs
@@ -100,7 +108,9 @@ with open(os.path.join(proofs_root, "DiscreteJacobian.lean"), "w") as f:
         "import DiscreteJacobian.Canonical\n"
         "import DiscreteJacobian.Witness\n"
         "import DiscreteJacobian.GlobalRigidity\n"
+        "import DiscreteJacobian.Q5MinCoherence\n"
         "import DiscreteJacobian.AllCerts\n"
+        "import DiscreteJacobian.Q5PolicySeparation\n"
     )
 
 va = [
@@ -127,6 +137,8 @@ full_reg = {
     "global_rigidity_closure": {
         "orbit_replay_holdouts_25": "DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision",
         "holdout_49_injective": "DiscreteJacobian.holdout_49_globally_injective",
+        "q5_all_five_growers_fmin_injective": "DiscreteJacobian.q5_all_five_growers_fmin_globally_injective",
+        "q5_min_vs_max_policy_separation": "DiscreteJacobian.q5_min_vs_max_policy_separation",
     },
     "certificates": all_entries,
 }
@@ -199,7 +211,7 @@ echo "=== [6/6] Uncached strict-allowlist Lean 4.36.0 kernel axiom audit ==="
   cd "$ROOT/proofs"
   DUMP="$(lake env lean VerifyAxioms.lean 2>&1)"
   echo "$DUMP"
-  AUDIT_DUMP="$DUMP" python3 - 62 <<'PY'
+  AUDIT_DUMP="$DUMP" python3 - 70 <<'PY'
 import os, re, sys
 
 expected_min = int(sys.argv[1])
@@ -255,4 +267,4 @@ print(f"  [OK] Strict allowlist passed: {thm_count}/{expected_min} theorems audi
 PY
 )
 
-echo "=== ALL DISCRETE JACOBIAN CHECKS PASSED (50 cert modules, 62 theorems strict-allowlist clean) ==="
+echo "=== ALL DISCRETE JACOBIAN CHECKS PASSED (50 cert modules, 70 theorems strict-allowlist clean) ==="
