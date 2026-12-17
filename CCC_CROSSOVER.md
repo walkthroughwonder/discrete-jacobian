@@ -2,6 +2,8 @@
 
 *Exploratory note, 2026-10-31. Extended 2026-11-15 (E = 7) and 2026-12-12
 (E = 8 to 10, every update order, and one correction: next section).
+Audited 2026-12-16 ([audit/](audit/README.md)): no number changed, three
+sentences reworded.
 Follow-up to [CCC_NOTE.md](CCC_NOTE.md) (open question 2, "a crossover map").
 Exact computation on small universes; an analogy with cyclic cosmology, not a
 physics claim. AI assistance (Claude, Anthropic), disclosed as elsewhere in
@@ -26,7 +28,8 @@ reseeding at sources behave so differently. **That was wrong.**
   smallest canonical successor" depends on how states are written down, and
   that is not mirror symmetric. Under the mirrored policy (pick the successor
   whose mirror image the old policy would pick in the mirrored state) the
-  sink and source columns swap exactly, in every field, for E = 3 to 9.
+  sink and source columns swap exactly, in every field, for E = 3 to 9
+  (and for E = 10 in the 2026-12-16 audit).
 
 The tables therefore compare two update orders, not two kinds of big bang.
 The numbers published earlier were correct and are unchanged; finding 4 and
@@ -46,6 +49,12 @@ One **cycle** is an aeon followed by a new big bang:
      edge becomes the loop `(v, v)`;
    * `source`: every non-loop edge `(u, v)` out of a vertex with no
      incoming edge becomes the loop `(u, u)`.
+
+   Loops are not counted as outgoing or incoming edges here: a vertex whose
+   only edges out (or in) are its own loops is treated as having none. (This
+   is what the code has always done; the sentence was added on 2026-12-16
+   because the wording alone could be read the other way, and that reading
+   gives slightly different tables.)
 
 Both steps conserve the number of edges E, so the set of all states with E
 edges (any vertex count, loops and multi-edges allowed, up to isomorphism) is
@@ -83,8 +92,9 @@ checks"). Results: [`ccc_crossover_E6.jsonl`](ccc_crossover_E6.jsonl),
 **1. Forgetting front-loads, then stops.** The first big bang erases the most
 (6.3 to 8.0 bits at E = 10); no later one erases more than 2.5 bits, and
 every universe settles within 32 cycles. On a settled orbit the cycle map is a bijection, so
-a recurring universe can no longer forget anything: what survives is only
-*which* attractor it fell into (16.3 or 9.6 bits out of 24.9 at E = 10).
+a recurring universe can no longer forget anything: what survives is
+*which* attractor it fell into and, on an orbit longer than one cycle, where
+on it the universe is (together 16.3 or 9.6 bits out of 24.9 at E = 10).
 
 **2. Most attractors are frozen.** A frozen state has no match and reseeds to
 itself, so nothing ever happens again. At E = 10 there are 541,049 of them
@@ -150,8 +160,8 @@ not depend on any policy.
   have 5 or fewer.
 * **Where the doomed ones are.** At both extremes: almost everything on 3
   vertices or fewer, and the very sparse states (E disjoint edges are
-  doomed; so are half of the states with one vertex fewer than that, a
-  third with two fewer, 18% with three fewer). In between, nearly every
+  doomed; so are half of the states with one vertex fewer than that, 32%
+  with two fewer, 18% with three fewer). In between, nearly every
   universe is contingent (more than 99% of those with 9 to 12 vertices at
   E = 10).
 * **Most aeons have no unique ending.** At E = 9, 66% of states can end
@@ -207,7 +217,8 @@ of several minutes; E = 10 (31.4 million states) takes about 9 minutes and
 1.7 GB, or 12 minutes and 3.3 GB with the all-orders analysis.
 
 What was checked ([`ccc_fast_check.py`](ccc_fast_check.py) reruns the first
-four):
+four; of check 1 it reruns the 12 rows, the live attractors were compared
+separately):
 
 1. Every number published from the Python scripts for E = 2 to 7 is
    reproduced: 12 rows of 13 fields, the live shares by vertex count, and all
@@ -228,6 +239,12 @@ four):
    state for E <= 9.
 7. No universe that the min order keeps alive is classed doomed, and none that
    it freezes is classed immortal (E <= 10).
+8. Independent audit, 2026-12-16 ([audit/](audit/README.md)). A second
+   implementation, written without the engine's code and with a different
+   canonical-form search, reproduces every row of the result files for
+   E <= 10 (49 rows, 638 fields) and all 767 live attractors. nauty and a
+   fresh Burnside count confirm the state lists, and the two canonical-form
+   algorithms agree on all 36 million states.
 
 ## Reading it (interpretation, not result)
 

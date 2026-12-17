@@ -12,6 +12,8 @@ One cycle C = reseed o aeon:
                      becomes the loop (v, v);
               SOURCE every non-loop edge (u, v) with in-degree(u) = 0
                      becomes the loop (u, u).
+            (Degrees here count non-loop edges only: a vertex whose only
+            outgoing or incoming edges are its own loops counts as having none.)
 Edge count is conserved by both steps, so the set of all states with E edges
 is a finite closed universe and C is a deterministic map on it. States are
 compared up to isomorphism (canonical forms).
