@@ -2,10 +2,12 @@
   "schema_version": "1.1.0",
   "certified_count": 50,
   "certified_theorems": 51,
-  "core_and_global_theorems": 11,
+  "core_and_global_theorems": 20,
   "global_rigidity_closure": {
     "orbit_replay_holdouts_25": "DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision",
-    "holdout_49_injective": "DiscreteJacobian.holdout_49_globally_injective"
+    "holdout_49_injective": "DiscreteJacobian.holdout_49_globally_injective",
+    "q5_all_five_growers_fmin_injective": "DiscreteJacobian.q5_all_five_growers_fmin_globally_injective",
+    "q5_min_vs_max_policy_separation": "DiscreteJacobian.q5_min_vs_max_policy_separation"
   },
   "certificates": [
     {
