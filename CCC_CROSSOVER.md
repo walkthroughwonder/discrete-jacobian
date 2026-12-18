@@ -214,9 +214,11 @@ recur forever under a suitable order. Under a random order 99.997% of all
 universes freeze, and 1 in 31,275 recurs forever. No contingent universe is
 safe: the one least likely to freeze still does so with probability one half,
 and all but 5,158 of the 30.7 million freeze with a probability of at least
-99%. The fixed orders of the earlier sections keep far more universes going
-(0.07% to 31% at E = 10, depending on the order and the column), so an order
-that sustains the cycle is a special order, not a typical one.
+99%. The fixed orders of the earlier sections keep far more universes going:
+at E = 10 the min order leaves 0.07% (sink) or 10% (source) of them
+recurring, and the max order 31% or 0.38%
+([`audit/results/E10.jsonl`](audit/results/E10.jsonl)). An order that
+sustains the cycle is a special order, not a typical one.
 
 **6. It takes about five big bangs.** A universe that freezes does so after
 4.8 big bangs on average at E = 10, and the mean grows slowly with E (3.7 at
