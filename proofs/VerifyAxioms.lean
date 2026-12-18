@@ -13,6 +13,7 @@ import DiscreteJacobian
 #print axioms DiscreteJacobian.stepIso_mem_allConcreteSuccessors
 #print axioms DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision
 #print axioms DiscreteJacobian.holdout_49_globally_injective
+#print axioms DiscreteJacobian.isFMinImage_unique
 #print axioms DiscreteJacobian.grower_loop_head_fmin_globally_injective
 #print axioms DiscreteJacobian.grower_loop_tail_fmin_globally_injective
 #print axioms DiscreteJacobian.grower_double_edge_fmin_globally_injective
@@ -74,4 +75,4 @@ import DiscreteJacobian
 #print axioms DiscreteJacobian.Certs.SweepSplice54.splice_5_4_swept_certified
 
 def main : IO Unit := do
-  IO.println "[Lean 4.36.0 Kernel Verified] 51 certified theorems + 19 core/global theorems built."
+  IO.println "[Lean 4.36.0 Kernel Verified] 51 certified theorems + 20 core/global/Q5 theorems built."

@@ -42,6 +42,20 @@ namespace DiscreteJacobian
 def IsFMinImage (r : Rule) (s T : State) : Prop :=
   IsCanonical T ∧ StepIso r s T ∧ ∀ u, StepIso r s u → PolicyBound .minSucc T u
 
+/-- `IsFMinImage` is a genuine partial function on `s`: any two `f_min` images of the
+    same state `s` are definitionally equal. -/
+theorem isFMinImage_unique {r : Rule} {s T1 T2 : State}
+    (h1 : IsFMinImage r s T1) (h2 : IsFMinImage r s T2) : T1 = T2 := by
+  have h12 : lexLe T1 T2 = true := by
+    have hb := h1.2.2 T2 h2.2.1 id id ⟨fun _ => rfl, fun _ => rfl⟩
+    rw [mapState_id, ← h2.1.1] at hb
+    exact hb
+  have h21 : lexLe T2 T1 = true := by
+    have hb := h2.2.2 T1 h1.2.1 id id ⟨fun _ => rfl, fun _ => rfl⟩
+    rw [mapState_id, ← h1.1.1] at hb
+    exact hb
+  exact listLe_antisymm T1 T2 h12 h21
+
 theorem isFMinImage_of_validR1Collision {r : Rule} {s1 s2 W : State}
     (h : ValidR1Collision r .minSucc s1 s2 W) :
     ¬ Iso s1 s2 ∧ IsFMinImage r s1 W ∧ IsFMinImage r s2 W :=

@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "certified_count": 50,
   "certified_theorems": 51,
-  "core_and_global_theorems": 19,
+  "core_and_global_theorems": 20,
   "global_rigidity_closure": {
     "orbit_replay_holdouts_25": "DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision",
     "holdout_49_injective": "DiscreteJacobian.holdout_49_globally_injective",

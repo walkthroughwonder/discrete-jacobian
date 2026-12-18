@@ -37,7 +37,7 @@ Let `xs` be any finite multiset of edges and `e₁ < e₂` strictly in lexicogra
 
 $$\mathrm{sort}(xs \sqcup \{e_1\}) \;<\!_{\mathrm{lex}}\; \mathrm{sort}(xs \sqcup \{e_2\}).$$
 
-*Proof.* By induction on the sorted list $ys = \mathrm{sort}(xs)$: inserting $e_1$ versus $e_2$ produces identical prefixes on all elements $< e_1$, and at the first element $\ge e_1$ the $e_1$-list places $e_1$ while the $e_2$-list places either a strictly larger element of $ys$ or (when $y = e_1$) recurses to the sorted tail. ∎
+*Proof.* By induction on the sorted list $ys = \mathrm{sort}(xs)$: inserting $e_1$ versus $e_2$ produces identical prefixes on all elements $< e_1$. If no element $\ge e_1$ remains ($ys = []$), the $e_1$-list places $e_1$ while the $e_2$-list places $e_2 > e_1$. Otherwise, at the first element $y \ge e_1$, the $e_1$-list places $e_1$ while the $e_2$-list places $e_2 > e_1$ (if $e_2 \le y$), places $y > e_1$ (if $e_1 < y < e_2$), or places $y = e_1$ and recurses to the sorted tail. ∎
 
 ---
 
@@ -85,6 +85,7 @@ The exact mathematical reason `f_max` collides on all five growers while `f_min`
 ## 4. Machine Verification (Zero-Dependency Lean 4.36.0)
 
 * Full proofs: `proofs/DiscreteJacobian/Q5MinCoherence.lean`
+  * `isFMinImage_unique` (`IsFMinImage` is a genuine partial function on `s`)
   * `grower_loop_head_fmin_globally_injective`
   * `grower_loop_tail_fmin_globally_injective`
   * `grower_double_edge_fmin_globally_injective`

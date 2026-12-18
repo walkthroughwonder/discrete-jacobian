@@ -44,6 +44,7 @@ core_axioms = [
     "DiscreteJacobian.stepIso_mem_allConcreteSuccessors",
     "DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision",
     "DiscreteJacobian.holdout_49_globally_injective",
+    "DiscreteJacobian.isFMinImage_unique",
     "DiscreteJacobian.grower_loop_head_fmin_globally_injective",
     "DiscreteJacobian.grower_loop_tail_fmin_globally_injective",
     "DiscreteJacobian.grower_double_edge_fmin_globally_injective",
@@ -124,7 +125,7 @@ for a in axioms:
 va.append("")
 va.append("def main : IO Unit := do")
 va.append(
-    f'  IO.println "[Lean 4.36.0 Kernel Verified] {cert_thm_count} certified theorems + {len(core_axioms)} core/global theorems built."'
+    f'  IO.println "[Lean 4.36.0 Kernel Verified] {cert_thm_count} certified theorems + {len(core_axioms)} core/global/Q5 theorems built."'
 )
 with open(os.path.join(proofs_root, "VerifyAxioms.lean"), "w") as f:
     f.write("\n".join(va) + "\n")
@@ -146,7 +147,7 @@ with open(reg_path, "w") as f:
     json.dump(full_reg, f, indent=2)
     f.write("\n")
 
-print(f"Registered {len(certs)} cert modules ({cert_thm_count} certified theorems + {len(core_axioms)} core/global theorems = {len(axioms)} audited total)")
+print(f"Registered {len(certs)} cert modules ({cert_thm_count} certified theorems + {len(core_axioms)} core/global/Q5 theorems = {len(axioms)} audited total)")
 PY
 
 echo "=== [5/6] Building Lean 4.36.0 proofs & running source escape-hatch scan ==="
@@ -211,7 +212,7 @@ echo "=== [6/6] Uncached strict-allowlist Lean 4.36.0 kernel axiom audit ==="
   cd "$ROOT/proofs"
   DUMP="$(lake env lean VerifyAxioms.lean 2>&1)"
   echo "$DUMP"
-  AUDIT_DUMP="$DUMP" python3 - 70 <<'PY'
+  AUDIT_DUMP="$DUMP" python3 - 71 <<'PY'
 import os, re, sys
 
 expected_min = int(sys.argv[1])
@@ -267,4 +268,4 @@ print(f"  [OK] Strict allowlist passed: {thm_count}/{expected_min} theorems audi
 PY
 )
 
-echo "=== ALL DISCRETE JACOBIAN CHECKS PASSED (50 cert modules, 70 theorems strict-allowlist clean) ==="
+echo "=== ALL DISCRETE JACOBIAN CHECKS PASSED (50 cert modules, 71 theorems strict-allowlist clean) ==="

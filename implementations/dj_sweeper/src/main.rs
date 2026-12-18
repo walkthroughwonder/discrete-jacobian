@@ -1239,6 +1239,7 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
          #print axioms DiscreteJacobian.stepIso_mem_allConcreteSuccessors\n\
          #print axioms DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision\n\
          #print axioms DiscreteJacobian.holdout_49_globally_injective\n\
+         #print axioms DiscreteJacobian.isFMinImage_unique\n\
          #print axioms DiscreteJacobian.grower_loop_head_fmin_globally_injective\n\
          #print axioms DiscreteJacobian.grower_loop_tail_fmin_globally_injective\n\
          #print axioms DiscreteJacobian.grower_double_edge_fmin_globally_injective\n\
@@ -1258,7 +1259,7 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
         va.push_str(&format!("#print axioms {}\n", t));
     }
     va.push_str(&format!(
-        "\ndef main : IO Unit := do\n  IO.println \"[Lean 4.36.0 Kernel Verified] {} certified theorems + 19 core/global/Q5 theorems built.\"\n",
+        "\ndef main : IO Unit := do\n  IO.println \"[Lean 4.36.0 Kernel Verified] {} certified theorems + 20 core/global/Q5 theorems built.\"\n",
         emitted.len() + neg_d1_theorems.len()
     ));
     fs::write(proofs_dir.join("VerifyAxioms.lean"), va).map_err(|e| e.to_string())?;
