@@ -17,6 +17,8 @@ proofs/             Zero-dependency Lean 4.36.0 kernel verifier (entire Trusted 
                     - Certifies global Semantic D1, D3 census preservation, policy optimality,
                       AND unconditional infinite-depth independence on ALL 50 cert modules
                     - Globally closes all 26 unbroken non-IA holdouts (`GlobalRigidity.lean`)
+                      and proves global Q5 Min-Coherence & `f_min`/`f_max` policy separation
+                      for all 5 growers (`Q5MinCoherence.lean`, `Q5PolicySeparation.lean`)
                     - Audited uncached via `lake env lean VerifyAxioms.lean` against strict
                       allowlist ⊆ {propext, Classical.choice, Quot.sound} + escape-hatch scan
 ```
@@ -25,7 +27,7 @@ proofs/             Zero-dependency Lean 4.36.0 kernel verifier (entire Trusted 
 
 Unlike trusted-compiler code generation (where the compiler translating a spec into both C and Lean must itself be trusted not to introduce divergence), **`dj_sweeper` is completely outside the Trusted Computing Base**:
 
-- Every theorem in `proofs/DiscreteJacobian/Certs/*.lean` and `proofs/DiscreteJacobian/GlobalRigidity.lean` is proved solely from the pure Lean 4 definitions in `Semantics.lean`, `Canonical.lean`, and `Witness.lean`.
+- Every theorem in `proofs/DiscreteJacobian/Certs/*.lean`, `GlobalRigidity.lean`, `Q5MinCoherence.lean`, and `Q5PolicySeparation.lean` is proved solely from the pure Lean 4 definitions in `Semantics.lean`, `Canonical.lean`, and `Witness.lean`.
 - A bug in `dj_sweeper` can never produce a false Lean theorem; Lean's kernel rejects any invalid witness.
 - No `native_decide` (`Lean.ofReduceBool`), no `sorry`, and no custom axioms are used anywhere.
 

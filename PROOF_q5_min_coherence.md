@@ -14,7 +14,7 @@ Consider the five strictly edge-growing (`1 → 2`) D-IA frontier rules from `ph
 For **every** rule `ρ` among these five, across **all** finite directed multigraphs `S₁, S₂, T` of arbitrary vertex and edge counts `(V, E)` (connected or disconnected, with arbitrary loops and parallel edges):
 
 1. **(Global `f_min` Injectivity)** If `T = f_min(S₁) = f_min(S₂)`, then **`S₁ ≅ S₂`**. Equivalently, no `f_min` collision exists at any tier `(V, E)`.
-2. **(Exact `f_min` vs. `f_max` Policy Separation)** Every one of the five rules simultaneously admits a certified, unconditionally independent `f_max` collision (`Q5certMax44_{10,11,12}`, `Q5certPendmax_{5602,5603}`), while being globally injective under `f_min`.
+2. **(Exact `f_min` vs. `f_max` Policy Separation)** Every one of the five rules simultaneously admits a certified, unconditionally independent `f_max` collision (`Q5certMax44{10,11,12}`, `Q5certPendmax{5602,5603}`), while being globally injective under `f_min`.
 
 ---
 
@@ -57,7 +57,7 @@ Identical to Case A: if `b₁ < b₂`, then `(a₁, b₁) ≠ (b₂, b₂)` stay
 * Otherwise assume WLOG `(a₁, b₁) < (a₂, b₂)` in lexicographic edge order. Because `(a₁, b₁) ∈ T` and `(a₁, b₁) ≠ (a₂, b₂)`, we still have **`(a₁, b₁) ∈ S₂'`**. Firing `grower_double_edge` on `S₂'` at `(a₁, b₁)` produces `U = S₂' ⊔ {(a₁, b₁)}` with $\mathrm{sort}(U) <_{\mathrm{lex}} \mathrm{sort}(S_2' \sqcup \{(a_2, b_2)\}) = T$, contradiction. ∎
 
 ### Case D: `grower_pend_out` (`e_i = (v_i, w_i)` with non-loop `(u_i, v_i) ∈ S_i'` and `w_i` inactive in `S_i'`)
-* **Subcase `v₁ = v₂`:** Both `(v₁, w₁)` and `(v₁, w₂)` are sink-leaves attached to the same vertex `v₁` (`w₁` inactive in `S₁'`, `w₂` inactive in `S₂'`). If `w₁ = w₂`, then $S_1' = S_2'$. If `w₁ ≠ w₂`, the transposition `τ = (w₁ w₂)` fixes `v₁` and swaps the sole edge `(v₁, w₂)` of `S₁'` into `(v₁, w₁)` of `S₂'`, giving an explicit isomorphism `mapState τ S₁' = S₂'`, hence `S₁ ≅ S₂`.
+* **Subcase `v₁ = v₂`:** Both `(v₁, w₁)` and `(v₁, w₂)` are sink-leaves attached to the same vertex `v₁` (`w₁` inactive in `S₁'`, `w₂` inactive in `S₂'`). If `w₁ = w₂`, then $S_1' = S_2'$. If `w₁ ≠ w₂`, the transposition `τ = (w₁ w₂)` fixes `v₁` and swaps the sole `w₂`-incident edge `(v₁, w₂)` of `S₁'` into the sole `w₁`-incident edge `(v₁, w₁)` of `S₂'` (fixing every other edge), giving an explicit multiset isomorphism `MultisetEq (mapState τ S₁') S₂'`, hence `S₁ ≅ S₂`.
 * **Subcase `v₁ ≠ v₂`:** Assume WLOG `v₁ < v₂`.
   1. **`v₁ ≠ w₂`:** Since `(v₁, w₁) ∈ T = S₂' ⊔ {(v₂, w₂)}`, if `v₁ = w₂` then either `(v₁, w₁) ∈ S₂'` (impossible because `w₂` is inactive in `S₂'`) or `(v₁, w₁) = (v₂, w₂)` (impossible because `v₁ ≠ v₂`).
   2. **`(u₁, v₁) ∈ S₂'`:** Since `(u₁, v₁) ∈ S₁' ⊆ T` and `v₁ ≠ w₂`, `(u₁, v₁) ≠ (v₂, w₂)`, so `(u₁, v₁) ∈ S₂'`.
@@ -78,7 +78,7 @@ Mirror of Case D:
 The exact mathematical reason `f_max` collides on all five growers while `f_min` is globally injective is the quantifier structure of the two order statistics:
 
 * **`f_min` is a double minimum:** $\min_U \min_\pi \mathrm{sort}(\pi(U))$. Lowering $\mathrm{sort}(\mathrm{id}(U)) < T$ immediately forces $\mathrm{canon}(U) \le \mathrm{sort}(U) < T$, yielding an unconditional contradiction with zero need to control `canon(U)`'s optimal permutation.
-* **`f_max` is a minimax:** $\max_U \min_\pi \mathrm{sort}(\pi(U))$. Raising $\mathrm{sort}(\mathrm{id}(U)) > T$ does **not** contradict $\mathrm{canon}(U) \le T$, because an inner relabeling $\pi \ne \mathrm{id}$ can still compress $\mathrm{sort}(\pi(U))$ back below $T$ — which is precisely how `Q5certMax44_{10,11,12}` and `Q5certPendmax_{5602,5603}` realize genuine collisions.
+* **`f_max` is a minimax:** $\max_U \min_\pi \mathrm{sort}(\pi(U))$. Raising $\mathrm{sort}(\mathrm{id}(U)) > T$ does **not** contradict $\mathrm{canon}(U) \le T$, because an inner relabeling $\pi \ne \mathrm{id}$ can still compress $\mathrm{sort}(\pi(U))$ back below $T$ — which is precisely how `Q5certMax44{10,11,12}` and `Q5certPendmax{5602,5603}` realize genuine collisions.
 
 ---
 

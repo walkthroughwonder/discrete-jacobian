@@ -43,7 +43,7 @@ def IsFMinImage (r : Rule) (s T : State) : Prop :=
   IsCanonical T ∧ StepIso r s T ∧ ∀ u, StepIso r s u → PolicyBound .minSucc T u
 
 /-- `IsFMinImage` is a genuine partial function on `s`: any two `f_min` images of the
-    same state `s` are definitionally equal. -/
+    same state `s` are equal (`T1 = T2`, not merely isomorphic). -/
 theorem isFMinImage_unique {r : Rule} {s T1 T2 : State}
     (h1 : IsFMinImage r s T1) (h2 : IsFMinImage r s T2) : T1 = T2 := by
   have h12 : lexLe T1 T2 = true := by

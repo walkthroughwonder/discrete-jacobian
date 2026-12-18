@@ -6,8 +6,8 @@
   of the `f_min` vs. `f_max` dichotomy for ALL FIVE 1→2 D-IA frontier growers (#50–#54):
     1. Global `IsSemanticD1 r`
     2. `∃ s1 s2 W, ValidD1R1Collision r .maxSucc s1 s2 W` (genuine, unconditionally
-       independent `f_max` collision witnessed by `Q5certMax44_{10,11,12}` and
-       `Q5certPendmax_{5602,5603}`)
+       independent `f_max` collision witnessed by `Q5certMax44{10,11,12}` and
+       `Q5certPendmax{5602,5603}`)
     3. `∀ s1 s2 T, IsFMinImage r s1 T → IsFMinImage r s2 T → Iso s1 s2` (global `f_min`
        injectivity across ALL finite directed multigraphs of arbitrary size `(V, E)`)
     4. `∀ s1 s2 W, ¬ ValidR1Collision r .minSucc s1 s2 W`

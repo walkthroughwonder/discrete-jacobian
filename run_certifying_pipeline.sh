@@ -231,7 +231,7 @@ for raw in os.environ["AUDIT_DUMP"].splitlines():
     else:
         records.append(s)
 
-thm_count = 0
+seen = set()
 bad = []
 rx_deps = re.compile(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$")
 rx_none = re.compile(r"^'([^']+)' does not depend on any axioms$")
@@ -242,8 +242,11 @@ for line in records:
         continue
     m = rx_deps.match(line)
     if m:
-        thm_count += 1
         thm, ax_str = m.group(1), m.group(2)
+        if thm in seen:
+            bad.append(f"Duplicate audited theorem: {thm}")
+        else:
+            seen.add(thm)
         axs = [a.strip() for a in ax_str.split(",") if a.strip()]
         disallowed = [a for a in axs if a not in allowed]
         if disallowed:
@@ -251,12 +254,16 @@ for line in records:
         continue
     m0 = rx_none.match(line)
     if m0:
-        thm_count += 1
+        thm = m0.group(1)
+        if thm in seen:
+            bad.append(f"Duplicate audited theorem: {thm}")
+        else:
+            seen.add(thm)
         continue
     bad.append(f"Unrecognized audit line: {line}")
 
-if thm_count < expected_min:
-    bad.append(f"Expected at least {expected_min} audited theorems, got {thm_count}")
+if len(seen) < expected_min:
+    bad.append(f"Expected at least {expected_min} unique audited theorems, got {len(seen)}")
 
 if bad:
     print("STRICT AXIOM ALLOWLIST AUDIT FAILED:", file=sys.stderr)
@@ -264,7 +271,7 @@ if bad:
         print("  " + b, file=sys.stderr)
     sys.exit(1)
 
-print(f"  [OK] Strict allowlist passed: {thm_count}/{expected_min} theorems audited, all axioms ⊆ {{propext, Classical.choice, Quot.sound}}.")
+print(f"  [OK] Strict allowlist passed: {len(seen)}/{expected_min} unique theorems audited, all axioms ⊆ {{propext, Classical.choice, Quot.sound}}.")
 PY
 )
 
