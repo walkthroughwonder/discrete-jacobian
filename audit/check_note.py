@@ -125,7 +125,10 @@ def check_pair(label, cell, exact_sink, exact_source, src):
             flag(f"{label} ({rule}): note prints {p}, recomputed {v:.6g} [{src}]")
 
 
-nt = tables(note)
+# The section "If the order is left to chance" was added to the note after
+# this audit. Its numbers are checked by ccc_random_check.py and its tables
+# are skipped here, so that the table numbers below stay the audited ones.
+nt = tables(re.sub(r"\n## If the order is left to chance\n.*?(?=\n## )", "\n", note, flags=re.S))
 
 # ---- table 1: min-successor order
 print("=== note, table 1 (min-successor order)")

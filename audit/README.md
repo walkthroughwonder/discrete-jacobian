@@ -30,6 +30,11 @@ Language notebook of post 1 (its numbers were recomputed here in Python), and
 anything about physics. The "Reading it" section of the note was checked for
 consistency with the results, nothing more.
 
+Added later on 2026-12-16: the section "If the order is left to chance" of the
+note (a random update order; `ccc_random.cpp`, `ccc_clocks.py`) was written
+after this audit and is not covered by it. It has its own checks
+(`ccc_random_check.py`), and [`check_note.py`](check_note.py) skips it.
+
 ## Method
 
 1. **Replication.** Clean clone of GitHub `main`, documented build, documented
