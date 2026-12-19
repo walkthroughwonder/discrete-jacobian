@@ -1,0 +1,164 @@
+[
+ {
+  "bug": 1,
+  "own_check_violations_E2_to_E6": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "python_checker": {
+   "2": {
+    "failures": 0,
+    "exit": 0
+   },
+   "3": {
+    "failures": 2,
+    "exit": 1
+   },
+   "4": {
+    "failures": 32,
+    "exit": 1
+   },
+   "5": {
+    "failures": 319,
+    "exit": 1
+   },
+   "6": {
+    "failures": 2747,
+    "exit": 1
+   }
+  },
+  "cpp_checker": {
+   "2": {
+    "failures": 0,
+    "exit": 0
+   },
+   "3": {
+    "failures": 2,
+    "exit": 1
+   },
+   "4": {
+    "failures": 32,
+    "exit": 1
+   },
+   "5": {
+    "failures": 319,
+    "exit": 1
+   },
+   "6": {
+    "failures": 2747,
+    "exit": 1
+   }
+  }
+ },
+ {
+  "bug": 2,
+  "own_check_violations_E2_to_E6": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "python_checker": {
+   "2": {
+    "failures": 3,
+    "exit": 1
+   },
+   "3": {
+    "failures": 12,
+    "exit": 1
+   },
+   "4": {
+    "failures": 27,
+    "exit": 1
+   },
+   "5": {
+    "failures": 51,
+    "exit": 1
+   },
+   "6": {
+    "failures": 84,
+    "exit": 1
+   }
+  },
+  "cpp_checker": {
+   "2": {
+    "failures": 3,
+    "exit": 1
+   },
+   "3": {
+    "failures": 12,
+    "exit": 1
+   },
+   "4": {
+    "failures": 27,
+    "exit": 1
+   },
+   "5": {
+    "failures": 51,
+    "exit": 1
+   },
+   "6": {
+    "failures": 84,
+    "exit": 1
+   }
+  }
+ },
+ {
+  "bug": 3,
+  "own_check_violations_E2_to_E6": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "python_checker": {
+   "2": {
+    "failures": 1,
+    "exit": 1
+   },
+   "3": {
+    "failures": 15,
+    "exit": 1
+   },
+   "4": {
+    "failures": 134,
+    "exit": 1
+   },
+   "5": {
+    "failures": 964,
+    "exit": 1
+   },
+   "6": {
+    "failures": 6694,
+    "exit": 1
+   }
+  },
+  "cpp_checker": {
+   "2": {
+    "failures": 1,
+    "exit": 1
+   },
+   "3": {
+    "failures": 15,
+    "exit": 1
+   },
+   "4": {
+    "failures": 134,
+    "exit": 1
+   },
+   "5": {
+    "failures": 964,
+    "exit": 1
+   },
+   "6": {
+    "failures": 6694,
+    "exit": 1
+   }
+  }
+ }
+]

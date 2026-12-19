@@ -1,0 +1,6 @@
+[{"E": 1, "classes": 2, "matchless": 2, "frozen": 1, "matches": 0, "endings": 2, "hash": "caac103afb30bfe86006508d813cf65326da6ea93470b2a4bbbac29a47f4dbcc"},
+ {"E": 2, "classes": 11, "matchless": 10, "frozen": 3, "matches": 1, "endings": 11, "hash": "74968fe40331dd223a6723f5fe6eaaa6cf7a3edbdf7c6c6713b8ed0123a8e2a1"},
+ {"E": 3, "classes": 52, "matchless": 36, "frozen": 7, "matches": 24, "endings": 54, "hash": "bef0033c439423b6b07017f35d32a509c0f4045e84aee2b020a46f0c8035bc7c"},
+ {"E": 4, "classes": 296, "matchless": 161, "frozen": 25, "matches": 296, "endings": 400, "hash": "2be4b940c8f56529fe1d37d80c4e4b1851fb9ac52dc718e8fc23625e48e5a621"},
+ {"E": 5, "classes": 1724, "matchless": 758, "frozen": 83, "matches": 3024, "endings": 3690, "hash": "1c0ae8d143090b5c895c7d5f457046321f95671d95ae75d1ae28921a920fd0af"},
+ {"E": 6, "classes": 11060, "matchless": 4363, "frozen": 398, "matches": 28790, "endings": 42480, "hash": "b1ab17a6c7e25890b520a041b80bd8852b9f53445431e940453c5dd85c92dde1"}]

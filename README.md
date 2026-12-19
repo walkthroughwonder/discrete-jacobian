@@ -45,7 +45,7 @@ draft. AI assistance (Claude, Anthropic) throughout, disclosed.
 | [ADVERSARIAL_REVIEW.md](ADVERSARIAL_REVIEW.md) | Six attacks on our own claims, and what survived |
 | [POSITIONING.md](POSITIONING.md) | Relation to Arrighi et al. (CGD, space-time reversible rewriting) |
 | [CCC_NOTE.md](CCC_NOTE.md) | Exploratory note: the splice rule as a toy aeon (Penrose CCC analogy) with exact information-loss counts to E = 6 |
-| [CCC_CROSSOVER.md](CCC_CROSSOVER.md) | Follow-up note: repeated aeons and new big bangs (crossover map), exact to E = 10; code in `ccc_crossover.py`, `ccc_live.py`, `ccc_fast.cpp`; independent audit in [audit/](audit); random update order in `ccc_random.cpp` and `ccc_clocks.py` |
+| [CCC_CROSSOVER.md](CCC_CROSSOVER.md) | Follow-up note: repeated aeons and new big bangs (crossover map), exact to E = 10; code in `ccc_crossover.py`, `ccc_live.py`, `ccc_fast.cpp`; independent audit in [audit/](audit); random update order in `ccc_random.cpp` and `ccc_clocks.py`; what of that is proved, certified or convention-dependent in [deeper/](deeper/DEEPER.md) |
 | [phase1/](phase1) | Searcher, independent verifier (self-tested), sweep logs, 14 certificates (13 R1 + 1 deep R2; cert_flagship.json is the harvest output once duplicated as cert_9.json — counted once, duplicate removed) |
 
 ## Headline numbers (tier-stamped; "in range" claims only)

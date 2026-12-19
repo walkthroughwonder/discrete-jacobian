@@ -194,6 +194,18 @@ used as a check) and [`ccc_clocks.py`](ccc_clocks.py) (findings 7 and 8).
 Results: [`ccc_random_results.jsonl`](ccc_random_results.jsonl) and
 [`ccc_clocks_results.jsonl`](ccc_clocks_results.jsonl).
 
+*Added 2026-12-18.* [`deeper/DEEPER.md`](deeper/DEEPER.md) goes over this section claim
+by claim. Proved in Lean: every aeon terminates, the fat-path lemma of
+finding 7, and the criterion of finding 8 for the existence of a clock. Exact
+fractions for E = 2 to 8 and certified intervals for E = 9 and 10 replace the
+two-sided bounds; no number here changes. Two things are worth knowing before
+quoting this section. The averages depend on "starting states are equally
+likely": for a random labelled multigraph on 10 points the E = 10 figure is
+1 in 59,753 instead of 1 in 31,275, and at E = 8 it is about 230 times
+smaller than the one given here. And the comparison with Penrose's scheme
+holds for information loss only; section 10 of that file sets it against his
+own conditions.
+
 | E | contingent (either ending possible) | freezes | recurs forever | big bangs before freezing (mean) | recurs forever, other convention |
 |---|---|---|---|---|---|
 | 3 | 0% | 55.8% | 44.2% | 0.7 | 44.2% |
@@ -439,3 +451,7 @@ computation (E <= 24), not a proof. Open next steps: how much of its start a
 universe remembers under a random order (the information shared by its first
 and last state); whether closed classes on more than three vertices exist
 beyond E = 10; reseed rules that are not mirror images of each other.
+
+(2026-12-18: [`deeper/DEEPER.md`](deeper/DEEPER.md) answers the first of these for
+E <= 7 and tests the second on four vertices up to E = 16; the fat-path
+lemma is now a Lean theorem.)

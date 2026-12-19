@@ -1,0 +1,104 @@
+[
+ {
+  "E": 2,
+  "python_ccc_exact": {
+   "universes": 11,
+   "frozen": 3,
+   "immortal": 2,
+   "transient": 6,
+   "meanPfreeze": "9/11",
+   "distinctValues": 2,
+   "sha256OfSortedValues": "c6dbe3fe0f58d850878568a636fb78767232f0839549013c75f265ef9350f05b"
+  },
+  "wolfram_exactSolve": {
+   "universes": 11,
+   "frozen": 3,
+   "immortal": 2,
+   "transient": 6,
+   "meanPfreeze": "9/11",
+   "distinctValues": 2,
+   "sha256OfSortedValues": "c6dbe3fe0f58d850878568a636fb78767232f0839549013c75f265ef9350f05b"
+  },
+  "equal": true
+ },
+ {
+  "E": 3,
+  "python_ccc_exact": {
+   "universes": 52,
+   "frozen": 7,
+   "immortal": 23,
+   "transient": 22,
+   "meanPfreeze": "29/52",
+   "distinctValues": 2,
+   "sha256OfSortedValues": "abf6e2d8094bd0c6efb597e453552b1a03f04f30ce513c4e4002e64c291220b4"
+  },
+  "wolfram_exactSolve": {
+   "universes": 52,
+   "frozen": 7,
+   "immortal": 23,
+   "transient": 22,
+   "meanPfreeze": "29/52",
+   "distinctValues": 2,
+   "sha256OfSortedValues": "abf6e2d8094bd0c6efb597e453552b1a03f04f30ce513c4e4002e64c291220b4"
+  },
+  "equal": true
+ },
+ {
+  "E": 4,
+  "python_ccc_exact": {
+   "universes": 296,
+   "frozen": 25,
+   "immortal": 31,
+   "transient": 240,
+   "meanPfreeze": "34481159/41718240",
+   "distinctValues": 38,
+   "sha256OfSortedValues": "70d03a515474bb8d71bf6832c9467aae7eb95dc6ca8e4fd00b4369549b608f32"
+  },
+  "wolfram_exactSolve": {
+   "universes": 296,
+   "frozen": 25,
+   "immortal": 31,
+   "transient": 240,
+   "meanPfreeze": "34481159/41718240",
+   "distinctValues": 38,
+   "sha256OfSortedValues": "70d03a515474bb8d71bf6832c9467aae7eb95dc6ca8e4fd00b4369549b608f32"
+  },
+  "equal": true
+ },
+ {
+  "E": 5,
+  "python_ccc_exact": {
+   "universes": 1724,
+   "frozen": 83,
+   "immortal": 23,
+   "transient": 1618,
+   "meanPfreeze": "18425844059642341028960546942435592088717/19153634595263862144512908768298768793600",
+   "distinctValues": 459,
+   "sha256OfSortedValues": "2a0fcf3034f6263ecd8d7bc2a1cb464bd9dbbe6d364beb926b0df9b14f4a0cd2"
+  },
+  "wolfram_exactSolve": {
+   "universes": 1724,
+   "frozen": 83,
+   "immortal": 23,
+   "transient": 1618,
+   "meanPfreeze": "18425844059642341028960546942435592088717/19153634595263862144512908768298768793600",
+   "distinctValues": 459,
+   "sha256OfSortedValues": "2a0fcf3034f6263ecd8d7bc2a1cb464bd9dbbe6d364beb926b0df9b14f4a0cd2"
+  },
+  "equal": true
+ },
+ {
+  "E": 6,
+  "python_ccc_exact": {
+   "universes": 11060,
+   "frozen": 398,
+   "immortal": 46,
+   "transient": 10616,
+   "meanPfreeze": null,
+   "distinctValues": 4990,
+   "sha256OfSortedValues": "08fa34a9cec2f30b3f389fe2f42e1f19131da9aa3346b5e804ae6d177274e062"
+  },
+  "wolfram_exactSolve": null,
+  "equal": null
+ }
+]

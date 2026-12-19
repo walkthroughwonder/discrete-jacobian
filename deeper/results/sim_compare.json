@@ -1,0 +1,32 @@
+[
+ {
+  "E": 9,
+  "samples": 40000000,
+  "points": 10,
+  "cells_compared": 52,
+  "largest_abs_z": 2.3655008177763133,
+  "at_k": 26,
+  "chi_square": 39.54386098210875,
+  "degrees_of_freedom": 52,
+  "still_running_after_60_observed": 853,
+  "expected": 865.8963294383426,
+  "largest_cumulative_deviation_in_standard_errors": 1.5633426297233373,
+  "frozen_without_big_bang_observed": 0.024555125,
+  "chain": 0.02454531412582444
+ },
+ {
+  "E": 10,
+  "samples": 40000000,
+  "points": 10,
+  "cells_compared": 52,
+  "largest_abs_z": 2.4666949412990635,
+  "at_k": 28,
+  "chi_square": 60.940899931482946,
+  "degrees_of_freedom": 52,
+  "still_running_after_60_observed": 627,
+  "expected": 672.9484070966407,
+  "largest_cumulative_deviation_in_standard_errors": 1.7952087976763946,
+  "frozen_without_big_bang_observed": 0.031388475,
+  "chain": 0.03138349241364083
+ }
+]

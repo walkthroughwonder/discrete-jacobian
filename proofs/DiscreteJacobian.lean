@@ -3,3 +3,4 @@ import DiscreteJacobian.Canonical
 import DiscreteJacobian.Witness
 import DiscreteJacobian.GlobalRigidity
 import DiscreteJacobian.AllCerts
+import DiscreteJacobian.Crossover
