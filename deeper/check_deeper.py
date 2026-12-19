@@ -115,6 +115,8 @@ check("Wolfram and Python fingerprints equal, E = 1..6", len(fw) == 6 and all(al
 check("fingerprint numbers as printed", [p["matchless"] for p in fp[:6]] == [2, 10, 36, 161, 758, 4363] and [p["frozen"] for p in fp[:6]] == [1, 3, 7, 25, 83, 398] and [p["matches"] for p in fp[:6]] == [0, 1, 24, 296, 3024, 28790] and [p["endings"] for p in fp[:6]] == [2, 11, 54, 400, 3690, 42480])
 ew = json.load(open(os.path.join(D, "results", "exact_python_vs_wolfram.json")))
 check("exact chain: Python and Wolfram agree, E = 2..5", all(r["equal"] for r in ew if r["E"] <= 5) and [r["python_ccc_exact"]["distinctValues"] for r in ew if r["E"] <= 5] == [2, 2, 38, 459])
+wc = json.load(open(os.path.join(D, "results", "wolfram_certificate_check.json")))
+check("Wolfram certificate check, E = 2..6: no failure, same means", [r["E"] for r in wc] == [2, 3, 4, 5, 6] and all(r["equal"] and r["wolfram_checkCertificate"]["failures"] == 0 and r["wolfram_checkCertificate"]["states"] == N[r["E"] - 1] for r in wc))
 sim = {r["E"]: r for r in json.load(open(os.path.join(D, "results", "sim_compare.json")))}
 check("simulation numbers as printed", f"{sim[9]['chi_square']:.1f}" == "39.5" and f"{sim[10]['chi_square']:.1f}" == "60.9" and sim[9]["still_running_after_60_observed"] == 853 and sim[10]["still_running_after_60_observed"] == 627 and max(sim[9]["largest_abs_z"], sim[10]["largest_abs_z"]) < 2.5)
 

@@ -1,0 +1,63 @@
+[
+ {
+  "E": 2,
+  "wolfram_checkCertificate": {
+   "states": 11,
+   "failures": 0,
+   "mean_p_freeze": "9/11"
+  },
+  "mean_p_freeze_python": "9/11",
+  "sha256_of_mean_as_numerator_slash_denominator_python": "c6bf1e8db18754ed2f9f65e3f43429574af53edf7ed356c851825734ca2d9b7a",
+  "equal": true,
+  "source": "certificate passed inline to the kernel"
+ },
+ {
+  "E": 3,
+  "wolfram_checkCertificate": {
+   "states": 52,
+   "failures": 0,
+   "mean_p_freeze": "29/52"
+  },
+  "mean_p_freeze_python": "29/52",
+  "sha256_of_mean_as_numerator_slash_denominator_python": "9a4efc79ae6d3dc509206f19ed466f2c81cb47b1bb7788caa616f2c3a9075901",
+  "equal": true,
+  "source": "certificate passed inline to the kernel"
+ },
+ {
+  "E": 4,
+  "wolfram_checkCertificate": {
+   "states": 296,
+   "failures": 0,
+   "mean_p_freeze": "34481159/41718240"
+  },
+  "mean_p_freeze_python": "34481159/41718240",
+  "sha256_of_mean_as_numerator_slash_denominator_python": "49a4bc312edcd9cfdc701bb1d48d786434eae451ad7eee14b70916e240fb2c99",
+  "equal": true,
+  "source": "certificate passed inline to the kernel"
+ },
+ {
+  "E": 5,
+  "wolfram_checkCertificate": {
+   "states": 1724,
+   "failures": 0,
+   "mean_p_freeze": "18425844059642341028960546942435592088717/19153634595263862144512908768298768793600"
+  },
+  "mean_p_freeze_python": "18425844059642341028960546942435592088717/19153634595263862144512908768298768793600",
+  "sha256_of_mean_as_numerator_slash_denominator_python": "79bf1182a93ccdbd373b7f5d013b9d56dffac81922ea3986b0b64715b163c1c4",
+  "equal": true,
+  "source": "checker and certificate loaded from raw.githubusercontent.com at commit 4dba1ac21ad8"
+ },
+ {
+  "E": 6,
+  "wolfram_checkCertificate": {
+   "states": 11060,
+   "failures": 0,
+   "sha256_of_mean_as_numerator_slash_denominator": "476ca179a150b7ae6c1316fbecf55510c1cd3d2c77797f00db2b72c208c30b4c",
+   "denominator_digits": 332
+  },
+  "mean_p_freeze_python": null,
+  "sha256_of_mean_as_numerator_slash_denominator_python": "476ca179a150b7ae6c1316fbecf55510c1cd3d2c77797f00db2b72c208c30b4c",
+  "equal": true,
+  "source": "checker and certificate loaded from raw.githubusercontent.com at commit 4dba1ac21ad8"
+ }
+]

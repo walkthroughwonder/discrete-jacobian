@@ -45,7 +45,7 @@ that produced the result. *Computed*: one or two programs, no certificate.
 | 5 | A doubling clock with E edges exists exactly when E is even or divisible by a Fermat number. | proved | Lean: `clock_exists_iff_fermat`. The other E are OEIS A292315. |
 | 6 | Control rule `{(a,a)} -> {(a,a')}`: a universe freezes exactly when it has no loop and every vertex has an outgoing edge. | proved by hand (section 11) | reproduced by the unmodified solver for E = 1 to 5 |
 | 7 | There are 2, 11, 52, 296, 1724, 11060, 74527, 533046, 3999187, 31412182 universes with 1 to 10 edges. | certified | equal to OEIS A052171, a table computed by others; C++ and Python enumerations; Wolfram for E <= 6 |
-| 8 | P(never freezes), every universe equally likely: 2/11, 23/52, 7237081/41718240 for E = 2, 3, 4, and the fractions in `certificates/` for E = 5, 6. | certified | substitution by `ccc_exact_check.py` (E <= 6) and `ccc_exact_check.wl` (E <= 4); solved again from the rule text in Wolfram Language for E <= 5, same list of probabilities |
+| 8 | P(never freezes), every universe equally likely: 2/11, 23/52, 7237081/41718240 for E = 2, 3, 4, and the fractions in `certificates/` for E = 5, 6. | certified | substitution by `ccc_exact_check.py` and by `ccc_exact_check.wl` in a Wolfram kernel, both for E <= 6; solved again from the rule text in Wolfram Language for E <= 5, same list of probabilities |
 | 9 | At E = 7 every universe freezes with probability 1, for every order with positive probabilities and every starting measure. | certified | a distance to a frozen universe for each of the 74,527, checked with nauty |
 | 10 | At E = 8, P(never freezes) = 77322349043/596789889696000 (1 in 7,718.2). | certified | finite sum over move data that the nauty checkers verified in full |
 | 11 | At E = 9 it lies between 1.204378043745683e-4 and 1.204378043746111e-4 (1 in 8,303.0); at E = 10 between 3.197460501460207e-5 and 3.197460501464923e-5 (1 in 31,274.8). | certified | `ccc_cert_check.cpp` (nauty): every universe, no failure; `ccc_cert_check.py`: half of the universes at E = 9, no failure |
@@ -694,11 +694,12 @@ kernel used.
 
 **Certificate check in Wolfram Language.** [`ccc_exact_check.wl`](ccc_exact_check.wl), 32 lines,
 verifies a certificate of `ccc_exact.py` by substitution, without solving
-anything. It was run in a Wolfram kernel on the certificates for E = 2, 3, 4:
-no failures. The E = 5 and E = 6 certificates (165 KB and 4.2 MB) could not be
-passed to that kernel; they were checked by the Python substitution checker.
-Once the files have a public address the Wolfram check is one line:
-`checkCertificate[Import["https://raw.githubusercontent.com/walkthroughwonder/discrete-jacobian/main/deeper/certificates/E5.json", "RawJSON"]]`.
+anything. It was run in a Wolfram kernel on all five certificates, E = 2 to
+6: no failures, and the same mean probabilities as the Python side
+([`results/wolfram_certificate_check.json`](results/wolfram_certificate_check.json)). For E = 5 and 6 the kernel loaded the
+checker and the certificates from this repository as first committed
+(commit 4dba1ac):
+`checkCertificate[Import["https://raw.githubusercontent.com/walkthroughwonder/discrete-jacobian/4dba1ac21ad8/deeper/certificates/E5.json", "RawJSON"]]`.
 
 **nauty.** [`ccc_cert_check.py`](ccc_cert_check.py) and [`ccc_cert_check.cpp`](ccc_cert_check.cpp) (section 6) decide every
 isomorphism with nauty and share no code with `ccc_deep.cpp`; [`ccc_labelled_check.py`](ccc_labelled_check.py) recomputes the
@@ -820,5 +821,6 @@ The Wolfram files run in any Wolfram Language 13 or later kernel:
   graphs only, a growth process) were not tried.
 * The literature section rests on a handful of searches. The Penrose section
   rests on the EPAC paper and an abstract, not on the book.
-* In Wolfram Language the exact chain was solved for E <= 5 and the
-  substitution checker run for E <= 4; E = 6 was not reached there.
+* In Wolfram Language the substitution checker was run for E <= 6 and the
+  exact chain solved from the rule text for E <= 5; the solver did not reach
+  E = 6 there.
