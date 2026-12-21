@@ -1,0 +1,111 @@
+{
+ "what": "the commands of DEEPER.md section 12, run in a fresh clone of the public repository",
+ "date": "2026-12-20",
+ "commit": "7dfae06c447c56254b6ad36a00f0ae4385368cad",
+ "as_written": {
+  "ccc_deep --cert-dir CERT without the folder": "FATAL: cannot write certificate (exit 2)",
+  "bug1 --cert-dir BUG1 without the folder": "FATAL: cannot write certificate (exit 2)"
+ },
+ "lean": {
+  "lake_build": "Build completed successfully (192 jobs)",
+  "seconds": 47,
+  "theorems_printed": 14,
+  "with_three_standard_axioms": 13,
+  "with_propext_and_Quot_sound_only": 1,
+  "checked_by_hand_because_not_printed": {
+   "multiStepIso_length_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ },
+ "ccc_exact_E5": "certificate regenerated, no change seen by git; ccc_exact_check.py: ALL CERTIFICATES VERIFIED",
+ "ccc_deep_rows_identical_to_committed_timings_aside": {
+  "E2_to_E8": [
+   62,
+   62
+  ],
+  "E9": [
+   5,
+   5
+  ],
+  "E10": [
+   5,
+   5
+  ]
+ },
+ "certificate_and_move_data_files_byte_identical_to_those_checked_on_2026-12-18": [
+  45,
+  45
+ ],
+ "ccc_cert_check_py_E8": {
+  "universes_checked": 533046,
+  "matches_recomputed": 2468664,
+  "links_checked": 1760956,
+  "failures": 0,
+  "seconds": 134.5
+ },
+ "ccc_cert_check_cpp_E9": {
+  "universes_checked": 3999187,
+  "matches_recomputed": 23043280,
+  "links_checked": 16737371,
+  "failures": 0,
+  "seconds": 97.7
+ },
+ "ccc_closed_classes_rows_identical": [
+  10,
+  10
+ ],
+ "ccc_exact_small_support_E8": "77322349043/596789889696000",
+ "ccc_small_v4_rows_identical_E2_to_E16": [
+  15,
+  15
+ ],
+ "ccc_small_v4_seconds": 288,
+ "planted_bug_1": {
+  "own_check_violations_E2_to_E6": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "ccc_cert_check_py_E5_failures": 319,
+  "checker_exit_code": 1
+ },
+ "check_deeper_py": "75 checks passed, 0 failed",
+ "audit_check_note_py": "304 printed numbers checked; 0 flagged",
+ "wolfram_from_github_at_this_commit": {
+  "fingerprint_hashes_equal_recorded": [
+   3,
+   4,
+   5
+  ],
+  "exactSolve_equal_recorded": [
+   4,
+   5
+  ],
+  "exactSolve_6": "no result: gateway error of the hosted kernel, twice; the 11060 classes alone take 21 seconds"
+ },
+ "relative_links": {
+  "checked": 86,
+  "broken": 0
+ },
+ "prediction_md_sha256_is_the_registered_one": true,
+ "tracked_files_changed_by_these_runs": 0,
+ "pipeline": {
+  "main_plus_repair": "62/62 theorems, source scan clean across 64 .lean files, 196 jobs; proofs/DiscreteJacobian.lean left as the repair has it; crossover axiom check works afterwards (15 theorems)",
+  "trial_merge_of_pull_request_3": "no conflict; 71/71 theorems, source scan clean across 66 .lean files, 202 jobs; crossover axiom check works afterwards"
+ },
+ "ccc_cert_check_cpp_E10_two_halves": {
+  "universes_checked": 31412182,
+  "matches_recomputed": 218460407,
+  "links_checked": 161225993,
+  "failures": 0,
+  "seconds": 1089.7
+ },
+ "not_rerun": [
+  "ccc_cert_check.py at E = 9"
+ ]
+}

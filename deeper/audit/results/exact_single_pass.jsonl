@@ -1,0 +1,7 @@
+{"E": 2, "immortal": 2, "can_reach_an_immortal_universe": 2, "acyclic": true, "p_never_freezes": "2/11", "what": "exact", "seconds": 0.0}
+{"E": 3, "immortal": 23, "can_reach_an_immortal_universe": 23, "acyclic": true, "p_never_freezes": "23/52", "what": "exact", "seconds": 0.0}
+{"E": 4, "immortal": 31, "can_reach_an_immortal_universe": 170, "acyclic": false, "states_outside_the_immortal_ones_that_can_reach_them": 139, "what": "exact", "seconds": 0.0}
+{"E": 5, "immortal": 23, "can_reach_an_immortal_universe": 1179, "acyclic": false, "states_outside_the_immortal_ones_that_can_reach_them": 1156, "what": "exact", "seconds": 0.0}
+{"E": 6, "immortal": 46, "can_reach_an_immortal_universe": 9713, "acyclic": false, "states_outside_the_immortal_ones_that_can_reach_them": 9667, "what": "exact", "seconds": 0.0}
+{"E": 7, "immortal": 0, "can_reach_an_immortal_universe": 0, "acyclic": true, "p_never_freezes": "0", "what": "exact", "seconds": 0.0}
+{"E": 8, "immortal": 56, "can_reach_an_immortal_universe": 262, "acyclic": true, "states_outside_the_immortal_ones_that_can_reach_them": 206, "p_never_freezes": "77322349043/596789889696000", "decimal": 0.0001295637717361254, "what": "exact", "seconds": 0.1}

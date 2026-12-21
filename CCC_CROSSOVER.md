@@ -202,7 +202,9 @@ two-sided bounds; no number here changes. Two things are worth knowing before
 quoting this section. The averages depend on "starting states are equally
 likely": for a random labelled multigraph on 10 points the E = 10 figure is
 1 in 59,753 instead of 1 in 31,275, and at E = 8 it is about 230 times
-smaller than the one given here. And the comparison with Penrose's scheme
+smaller than the one given here on 8 points and about 2,100 times smaller on
+10 (corrected 2026-12-20: the first version of this paragraph attached the
+factor 230 to 10 points). And the comparison with Penrose's scheme
 holds for information loss only; section 10 of that file sets it against his
 own conditions.
 

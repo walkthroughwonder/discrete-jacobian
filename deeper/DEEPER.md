@@ -1,6 +1,6 @@
 # Deeper checks of the random-order result
 
-2026-12-18. This folder does not extend the crossover map of
+2026-12-18, audited and corrected 2026-12-20 ([`AUDIT.md`](AUDIT.md)). This folder does not extend the crossover map of
 [`CCC_CROSSOVER.md`](../CCC_CROSSOVER.md) beyond E = 10 edges. It asks of each claim in the section
 "If the order is left to chance": is it a theorem, is it certified, does it
 depend on a convention, and who has checked it besides the program that
@@ -17,8 +17,9 @@ The short version:
   below 2e-12, checked universe by universe by programs that use nauty and
   share no code with the one that produced it.
 * **The headline depends on the starting measure.** For a random labelled
-  multigraph on 10 points it is 1.7e-5 at E = 10 instead of 3.2e-5, and at
-  E = 8 it is about 230 times smaller than the published figure. What does not depend on any
+  multigraph on 10 points it is 1.7e-5 at E = 10 instead of 3.2e-5. At E = 8
+  it is about 230 times smaller than the published figure on 8 points and
+  about 2,100 times smaller on 10. What does not depend on any
   convention: which universes can recur at all, the clocks, the zero at E = 7.
 * **The tail has an exact rate.** The chance of surviving one more big bang
   tends to a Perron root λ: (1 + √13)/6 at E = 4, 0.72836 at E = 10.
@@ -40,22 +41,22 @@ that produced the result. *Computed*: one or two programs, no certificate.
 |---|---|---|---|
 | 1 | Every aeon terminates, after at most as many splices as the starting state has loops. | proved | Lean: `no_infinite_aeon`, `multiStepIso_length_le`, `aeon_exists` |
 | 2 | A match is exactly a loop together with a non-loop edge that avoids it; a splice changes nothing else. | proved | Lean: `concreteStep_event`, `concreteStep_of_match` |
-| 3 | Fat-path lemma: after the restart of a fat path the aeon has one ending, whatever the order. | proved | Lean: `fat_phi`, with `fat_aeon_double`, `fat_aeon_reset`, `fat_aeon_frozen` |
+| 3 | Fat-path lemma: after the restart of a fat path (k, j, l) with k, j >= 1 the aeon has one ending, whatever the order. | proved | Lean: `fat_phi`, with `fat_aeon_double`, `fat_aeon_reset`, `fat_aeon_frozen` |
 | 4 | The fat paths that return to themselves are exactly the states of the doubling clocks. | proved | Lean: `periodic_iff` |
 | 5 | A doubling clock with E edges exists exactly when E is even or divisible by a Fermat number. | proved | Lean: `clock_exists_iff_fermat`. The other E are OEIS A292315. |
 | 6 | Control rule `{(a,a)} -> {(a,a')}`: a universe freezes exactly when it has no loop and every vertex has an outgoing edge. | proved by hand (section 11) | reproduced by the unmodified solver for E = 1 to 5 |
-| 7 | There are 2, 11, 52, 296, 1724, 11060, 74527, 533046, 3999187, 31412182 universes with 1 to 10 edges. | certified | equal to OEIS A052171, a table computed by others; C++ and Python enumerations; Wolfram for E <= 6 |
+| 7 | There are 2, 11, 52, 296, 1724, 11060, 74527, 533046, 3999187, 31412182 universes with 1 to 10 edges. | certified | equal to OEIS A052171, a table computed by others; C++ and Python enumerations; Wolfram for E <= 6; audit: no two listed universes are isomorphic (nauty), and the counts by number of vertices equal OEIS A136564 for E <= 7 |
 | 8 | P(never freezes), every universe equally likely: 2/11, 23/52, 7237081/41718240 for E = 2, 3, 4, and the fractions in `certificates/` for E = 5, 6. | certified | substitution by `ccc_exact_check.py` and by `ccc_exact_check.wl` in a Wolfram kernel, both for E <= 6; solved again from the rule text in Wolfram Language for E <= 5, same list of probabilities |
 | 9 | At E = 7 every universe freezes with probability 1, for every order with positive probabilities and every starting measure. | certified | a distance to a frozen universe for each of the 74,527, checked with nauty |
 | 10 | At E = 8, P(never freezes) = 77322349043/596789889696000 (1 in 7,718.2). | certified | finite sum over move data that the nauty checkers verified in full |
 | 11 | At E = 9 it lies between 1.204378043745683e-4 and 1.204378043746111e-4 (1 in 8,303.0); at E = 10 between 3.197460501460207e-5 and 3.197460501464923e-5 (1 in 31,274.8). | certified | `ccc_cert_check.cpp` (nauty): every universe, no failure; `ccc_cert_check.py`: half of the universes at E = 9, no failure |
-| 12 | For E <= 10 the closed classes without a frozen universe are eleven doubling clocks and one exception at E = 4. | certified | read off the move data verified under 11; `ccc_small_v.cpp` agrees on up to four vertices |
+| 12 | For E <= 10 the closed classes without a frozen universe are eleven doubling clocks and one exception at E = 4. | certified | read off the move data verified under 11; `ccc_small_v.cpp` agrees on up to four vertices; audit: a second four-vertex program agrees |
 | 13 | The tail rate at E = 4 is λ = (1 + √13)/6; at E = 5 it is 0.744668189194847..., algebraic of degree 27. | certified | exact transfer matrix and root enclosures by Arb in Python; inside the C++ bounds |
-| 14 | λ lies in [0.7387133942690160, 0.7387133942690753], [0.7402599594526273, 0.7402599594526477], [0.7351572372735488, 0.7351572372735517], [0.7231752628635791, 0.7231752628636226], [0.7283599121338241, 0.7283599121338292] for E = 6 to 10. | computed, with outward rounding | one program; the population's survival ratio agrees to 13 digits |
-| 15 | λ and the limiting distribution of the undecided universes do not depend on the starting measure. | computed | same result from the uniform and the labelled start, E = 4 to 10 |
-| 16 | Bits of the start left after k cycles (section 8). | computed | exact rational recomputation for E <= 4 |
-| 17 | P(never freezes) for a random labelled multigraph (section 2). | computed | weights obtained two ways and checked against an exact identity; exact for E <= 5 |
-| 18 | On at most four vertices and E = 11 to 16, and on at most three vertices and E <= 24, the closed classes without a frozen universe are exactly the doubling clocks. | computed | prediction registered before the run; state counts equal OEIS A050929 |
+| 14 | λ lies in [0.7387133942690160, 0.7387133942690753], [0.7402599594526273, 0.7402599594526477], [0.7351572372735488, 0.7351572372735517], [0.7231752628635791, 0.7231752628636226], [0.7283599121338241, 0.7283599121338292] for E = 6 to 10. | computed, with outward rounding | `ccc_deep.cpp`; the population's survival ratio agrees to 13 digits; audit: a second implementation (numpy, scipy) finds the same classes and the same roots to 13 digits for E = 4 to 10 |
+| 15 | λ and the limiting distribution of the undecided universes do not depend on the starting measure. | computed | same result from the uniform and the labelled start, E = 4 to 10; audit: the left Perron vector from a linear solve gives the same summary numbers for E = 4 to 8 |
+| 16 | Bits of the start left after k cycles (section 8). | computed | exact rational recomputation for E <= 4; audit: a second implementation gives the same three decimals for E = 4, 5, 6 |
+| 17 | P(never freezes) for a random labelled multigraph (section 2). | computed | weights obtained two ways and checked against an exact identity; exact for E <= 5; audit: recomputed with nauty's weights for E <= 10 and every n from 3 to 100 |
+| 18 | On at most four vertices and E = 11 to 16, and on at most three vertices and E <= 24, the closed classes without a frozen universe are exactly the doubling clocks. | computed | prediction registered before the run; state counts equal OEIS A050929; audit: a second program (nauty canonical forms) finds the same counts and classes on four vertices for E = 2 to 15 |
 | 19 | The order matters first for a loop and a path of two edges; five more overlaps fail once an edge is attached; the smallest universes whose fate depends on the order have 4 edges and freeze with probability 1/2. | computed | complete lists for E <= 4 |
 | 20 | Every number of "If the order is left to chance" in `CCC_CROSSOVER.md` is reproduced. | computed | `ccc_deep.cpp` prints the same rows |
 | 21 | For every E other than 4, the closed classes without a frozen universe are exactly the doubling clocks; so for E in A292315 every universe freezes with probability 1. | conjectured | no counterexample within 12 and 18 |
@@ -115,7 +116,8 @@ order freezes it, some order keeps it going for ever). These three depend on
 the move graph only. Under the random order z(s) > 0 exactly when s can reach
 an immortal universe; a contingent universe that cannot (a deliberately
 chosen order could keep it circling, chance cannot) freezes with probability
-1. A *closed class* is a set of universes the chain can never leave; the ones
+1. A *closed class* is a set of universes that can all reach one another and
+that the chain can never leave; the ones
 without a frozen universe are what "recurring for ever" means. *Undecided*
 means neither frozen nor immortal.
 
@@ -188,17 +190,20 @@ smaller. Varying n shows why the cases differ:
 | E = 10 | 0.0029 | 0.00012 | 2.7e-05 | 1.8e-05 | 1.6e-05 | 1.7e-05 | 1.7e-05 | 1.8e-05 | 1.8e-05 | 1.7e-05 | 1.5e-05 | 1.1e-05 |
 
 For E = 9 and 10 the probability settles once n is about 8: it stays between
-1.1e-5 and 2.4e-5 for every n from 8 to 100 at E = 9, and between 1.1e-5 and
-1.8e-5 at E = 10, against 1.2e-4 and 3.2e-5 for the published convention.
-For E = 8 it falls like a power of n. The reason is structural. At E = 8
-only 262 universes (56 of them immortal already) can reach the one clock
+1.0e-5 and 2.5e-5 for every n from 8 to 100 at E = 9, and between 1.0e-5 and
+1.8e-5 at E = 10 (computed for each of these n in the audit, with nauty's
+weights), against 1.2e-4 and 3.2e-5 for the published convention.
+For E = 8 it falls like n^-10. The reason is structural. At E = 8
+only 262 universes (56 of them immortal already, none with more than 6
+vertices) can reach the one clock
 (8 = 4 x 2, two bundles of four parallel arrows) at all, and a random
 multigraph on many points almost never is one of them. At E = 9 and 10 every
 contingent universe can reach a clock (3,887,816 and 30,747,992 universes).
 
 The weights of the labelled measure were obtained in two independent ways
 (counting the ways to build each universe arrow by arrow during the
-enumeration, and E!/|Aut| with nauty's automorphism counts for E <= 9), they
+enumeration, and E!/|Aut| with nauty's automorphism counts for E <= 9, and for
+E = 10 in the audit), they
 satisfy the exact identity "sum over universes of a(c) n(n-1)...(n-V+1) equals
 n^(2E)" for n = 1 to 20, and for E <= 3 they were checked by listing all
 n^(2E) throws for n = 3 and 4.
@@ -209,8 +214,17 @@ Five new files under [`proofs/DiscreteJacobian/Crossover/`](../proofs/DiscreteJa
 1061 lines, Lean 4.36.0, no Mathlib, no `sorry`, no `native_decide`. Every
 theorem below depends only on the three standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`); `proofs/VerifyCrossoverAxioms.lean`
-prints them. All statements are about labelled states and the repository's
-own `ConcreteStep`, so they hold before any isomorphism reduction.
+prints them. That file is a build target of its own in `proofs/lakefile.toml`,
+so the default `lake build` compiles the new modules. They are deliberately
+not imported by `proofs/DiscreteJacobian.lean`, which
+`run_certifying_pipeline.sh` writes afresh on every run. The pipeline passes
+with the new files in place; its source scan covers them.
+
+All statements are about labelled states and the repository's
+own `ConcreteStep`, so they hold before any isomorphism reduction. In the rows
+on fat paths, a, b, c are three different vertices and k >= 1. Where a restart
+is involved j >= 1 as well: with j = 0 the restart would turn the edges a->b
+into loops instead.
 
 | Theorem | Statement |
 |---|---|
@@ -220,14 +234,15 @@ own `ConcreteStep`, so they hold before any isomorphism reduction.
 | `aeon_exists` | every state has at least one aeon ending |
 | `concreteStep_event` | a splice removes one `(x,x)` and one `(y,z)` with x, y, z different and adds `(x,y)`, `(z,x)`; nothing else changes |
 | `concreteStep_of_match` | conversely, every loop with a non-loop edge that avoids it is a match |
-| `fat_matchless` | the fat path (k, j, l), which is k edges a->b, j edges b->c and l loops on b, has no match |
-| `restartSink_fat` | its restart turns the j edges b->c into j loops on c |
-| `fat_aeon_double` | if j <= l, every aeon after that restart ends in the fat path (k, 2j, l-j) |
+| `fat_matchless` | the fat path (k, j, l), which is k edges a->b, j edges b->c and l loops on b, has no match (any k, j, l) |
+| `restartSink_fat` | for j >= 1, its restart turns the j edges b->c into j loops on c and changes nothing else |
+| `fat_aeon_double` | if 1 <= j <= l, every aeon after that restart ends in the fat path (k, 2j, l-j) |
 | `fat_aeon_reset` | if l < j and k + l <= j, every such aeon ends in the fat path (k+2l, k, j-k-l) on b, c, a |
-| `fat_aeon_frozen` | if l < j < k + l, every such aeon ends in a frozen triangle |
-| `fat_phi` | the three cases as one statement: restart and aeon act on fat paths as the map `phi` on triples, for any order |
+| `fat_aeon_frozen` | if l < j < k + l, every such aeon ends in the same frozen triangle: k+l-j edges a->b, j+l edges b->c, j-l edges c->a |
+| `fat_phi` | the three cases as one statement, for k, j >= 1: restart and aeon act on fat paths as the map `phi` on triples, for any order |
+| `clock_periodic` | every triple (k, k 2^i, k 2^m - k 2^i) with k >= 1 and i <= m returns to itself under `phi` |
 | `periodic_iff` | a triple with k, j >= 1 returns to itself under `phi` exactly when it is (k, k 2^i, k 2^m - k 2^i) for some i <= m |
-| `clock_exists_iff_fermat` | a periodic fat path with E edges exists exactly when E is even or divisible by some 2^(2^r) + 1 |
+| `clock_exists_iff_fermat` | for E >= 1, a periodic fat path with E edges and k, j >= 1 exists exactly when E is even or divisible by some 2^(2^r) + 1 |
 
 What is *not* proved in Lean: that the closed classes without a frozen
 universe are only these clocks (false at E = 4, open beyond the ranges of
@@ -293,7 +308,10 @@ matrices of edge counts, the canonical form is the smallest matrix over all
 
 The prediction held in every row. The numbers of states equal OEIS A050929
 ("directed multigraphs with loops on 4 nodes with n arcs") for every E from
-2 to 16, which checks the enumeration independently.
+2 to 16, which checks the enumeration independently. In the audit of
+2026-12-20 a second program, [`audit/audit_v4.cpp`](audit/audit_v4.cpp) (nauty canonical forms, the
+rule on edge lists), found the same numbers of states, frozen states and
+immortal states and the same classes for every E from 2 to 15.
 
 **At most three vertices, E <= 24.** Only clocks, 27 of them
 ([`ccc_clocks.py`](../ccc_clocks.py) in the previous round; `ccc_small_v.cpp` built with `-DV=3`
@@ -305,8 +323,8 @@ the clock states (`periodic_iff`), and a clock with E edges exists exactly
 when E is even or divisible by a Fermat number (`clock_exists_iff_fermat`).
 The numbers of edges without a clock are 1, 7, 11, 13, 19, 23, 29, 31, 37,
 41, 43, 47, 49, 53, 59, ...: OEIS A292315, "positive integers not divisible
-by any number of the form 2^n + 1". About a quarter of all E are of this
-kind.
+by any number of the form 2^n + 1 for n >= 0". A quarter of all E are of this
+kind (the entry gives the density 1/4).
 
 **Still a conjecture.** *For every E other than 4, the closed classes without
 a frozen universe are exactly the doubling clocks.* It would follow that for
@@ -448,16 +466,18 @@ size of the move data. `ccc_cert_check.py` has checked every universe for E =
 ([`results/cert_check_cpp.jsonl`](results/cert_check_cpp.jsonl),
 [`results/cert_check_python.jsonl`](results/cert_check_python.jsonl)).
 
-What the certificate does not cover: that the list of universes is complete
-and free of repeats. That rests on the count, which equals OEIS A052171 for
-every E up to 10 (section 11). A repeated universe would be harmless for the
-bounds of each state; a missing one would show up as a successor that cannot
-be found.
+What the two checkers do not test: that the list of universes is complete
+and free of repeats. A repeated universe would be harmless for the bounds of
+each state, and a missing one would show up as a successor that cannot be
+found only if some listed universe leads to it. The audit of 2026-12-20
+closed this gap: [`audit/audit_nauty.cpp`](audit/audit_nauty.cpp) takes nauty's canonical form of every
+record and finds no two alike for any E from 2 to 10. With the count equal to
+OEIS A052171 (section 11), the lists are complete.
 
 ## 7. The tail of the big bangs: a Perron root
 
-Among the universes that have neither frozen nor entered a clock after k big
-bangs, the fraction that survives the next one tends to a constant λ. It is
+Among the universes that are still undecided after k big bangs (neither
+frozen nor immortal), the fraction that survives the next one tends to a constant λ. It is
 the spectral radius of Q (section 1), and Q is block triangular along the
 strongly connected classes of the undecided universes, so λ is the largest
 Perron root of those classes.
@@ -490,6 +510,12 @@ irreducible polynomial of degree 27, 0.744668189194847591110... Both were
 computed from the exact transfer matrix ([`ccc_small_exact.py`](ccc_small_exact.py),
 python-flint, certified root enclosures) and lie inside the C++ bounds.
 
+**A second implementation.** In the audit of 2026-12-20,
+[`audit/audit_chain.py`](audit/audit_chain.py) and [`audit/audit_perron_block.py`](audit/audit_perron_block.py) (numpy and scipy, working
+from the checked move data alone) found the same numbers of classes, the same
+leading classes and the same roots to 13 digits for E = 4 to 10. They use no
+directed rounding, so the rigorous bounds are still those of the table.
+
 **What it says.** `CCC_CROSSOVER.md` reported that at E = 10 the chance of
 freezing at a given big bang rises from 18% to 27% (26.8% at the 59th). The
 limit of that rise is 1 - λ = 27.164%. The limit does not depend on the
@@ -513,13 +539,16 @@ way to freezing.
 | 9 | 27,839.7 | 16.26 | 40.0% |
 | 10 | 121,076.8 | 19.25 | 16.8% |
 
-The limit was computed by following the population for 400 big bangs and
+The limit was computed by following the population for 400 big bangs (300
+for the labelled start) and
 then removing, by one step of mu <- (mu Q - r mu)/(λ - r), the part that
 still decays like the root r of each competing class within 10% of λ (at
 E = 6 and E = 9 such a class is within 1.5% of the leading one, and plain
 iteration would need thousands of steps). After that, one more big bang
 changes the normalized distribution by less than 1e-13 in total, and the
-survival ratio equals λ to 13 digits.
+survival ratio equals λ to 13 digits. In the audit the left Perron vector was
+obtained a second way, by a sparse linear solve instead of a long iteration;
+it reproduces the three columns of the table for E = 4 to 8.
 
 ## 8. How much of the start survives a big bang
 
@@ -539,8 +568,8 @@ still has. It can only go down with k (S_k is computed from S_{k-1} alone).
 Reading it:
 
 * The first cycle keeps about 60% of the bits (9.52 of 16.19 at E = 7). The
-  second keeps between 71% and 83% of what is left (E = 4 to 7), and after
-  five cycles between 3.2 and 3.6 bits remain for those sizes.
+  second keeps between 70% and 84% of what is left (E = 4 to 7), and after
+  five cycles between 3.1 and 3.6 bits remain for those sizes.
 * The loss does not go on for ever. Almost every universe ends frozen, and
   the frozen state it ends in still depends on where it started. In the
   limit between 2.6 and 2.95 bits survive for E = 3 to 7 (the table stops at
@@ -553,7 +582,9 @@ Reading it:
 Exactness. The joint distributions are those of the exact chain (no
 sampling); `ccc_deep.cpp` evaluates them in double precision. For E = 2, 3, 4
 [`ccc_small_exact.py`](ccc_small_exact.py) recomputes them as exact rationals for twelve cycles
-and the largest difference is 5e-13 bits.
+and the largest difference is 5e-13 bits. In the audit a second
+implementation ([`audit/audit_chain.py`](audit/audit_chain.py)) reproduced the rows for E = 4, 5 and
+6 to the three decimals shown.
 
 ## 9. What is already known under another name
 
@@ -563,7 +594,7 @@ and the largest difference is 5e-13 bits.
 | the eight overlaps of section 5 | critical pairs. For graphs the classical test fails: Plump (1993) showed that joinable critical pairs do not imply confluence for (hyper)graph rewriting and that confluence of terminating systems is undecidable; the sufficient condition is *strong* joinability. Five of the eight overlaps are joinable but not strongly joinable. |
 | "the order does not matter" where it holds (fat paths, parallel copies) | the abelian property of chip-firing and sandpiles (Björner, Lovász and Shor 1991) and of abelian networks (Bond and Levine 2016), where the final state is independent of the order of firings. The fat-path lemma says the splice rule is abelian on fat paths and nowhere near abelian in general. |
 | order dependence in a Wolfram model | failure of causal invariance (Wolfram 2020). |
-| "one match chosen uniformly at random" | the embedded jump chain of a stochastic graph transformation system with one rule at unit rate (Heckel, Lajios and Menge 2006; Behr 2021), also the Gillespie simulation of rule-based models. Equal weight per match is the mass-action convention there; "every distinct successor equally likely" is not. Danos, Heindel, Honorato-Zimmer and Stucki (2014) even call a graph to which no rule applies a normal form "or a frozen state". |
+| "one match chosen uniformly at random" | the embedded jump chain of a stochastic graph transformation system with one rule at unit rate (Heckel, Lajios and Menge 2006; Behr 2021), also the Gillespie simulation of rule-based models. Equal weight per match is the mass-action convention there; "every distinct successor equally likely" is not. Danos, Heindel, Honorato-Zimmer and Stucki (2014) treat such systems as Markov chains on graphs and call a graph to which no rule applies a normal form. |
 | P(freeze), P(recur for ever) | absorption probabilities of a finite absorbing Markov chain (Kemeny and Snell 1960). The hitting probability is the smallest non-negative solution of the averaging equations (for instance Norris 1997, Theorem 1.3.2), which is what makes the one-sided certificates of section 6 work. |
 | the tail rate λ and the limiting distribution of the undecided | quasi-stationary distributions: Darroch and Seneta (1965) for an irreducible transient set, van Doorn and Pollett (2009) and Champagnat and Villemonais (2022) for the reducible case that applies here; the bounds are the Collatz (1942) and Wielandt (1950) quotients. |
 | information can only fall along the cycles | the data-processing inequality. |
@@ -600,7 +631,10 @@ and 7).
 ## 10. The Penrose analogy, judged against his own conditions
 
 What Penrose asks for, from his 2006 EPAC paper (the first written account),
-with the later statement on information loss from his 2014 paper:
+with the later statements on information loss (his 2014 paper) and on the
+unending sequence of aeons (Meissner and Penrose 2025). The 2006 paper says
+"phase" where the later ones say "aeon"; the later word is used here
+throughout:
 
 1. **The problem is the Second Law.** The big bang has to be an extremely
    special state, with the gravitational degrees of freedom not excited: the
@@ -613,14 +647,16 @@ with the later statement on information loss from his 2014 paper:
    (the light cones, nine of the ten components of the metric) passes
    through; only the scale is lost. He offers this as a proposal, not as a
    derivation.
-4. **Information must be lost.** Black holes swallow most of the entropy and
-   evaporate; in the later accounts this evaporation destroys information,
-   against unitarity, and that is what lets the Second Law survive the
-   crossover.
+4. **Information must be lost.** In the 2006 paper black holes evaporate in
+   the end and the information paradox is only mentioned. In the 2014 account
+   that evaporation is "key to the 2nd Law" and requires information loss,
+   against unitarity.
 5. **Something observable passes.** Gravitational radiation of one aeon
    leaves a mark on the next.
-6. **Every aeon has a successor.** Nothing in the scheme stops, and nothing
-   says that aeons repeat.
+6. **Every aeon has a successor.** The remote future of each one becomes
+   the big bang of the next (2006); Meissner and Penrose (2025) speak of an
+   unending sequence of aeons. Nothing says that aeons repeat: Tod (2024)
+   notes that no periodicity is assumed.
 
 Against that, the splice model:
 
@@ -633,7 +669,7 @@ Against that, the splice model:
 | 1. a special start, zero Weyl curvature | nothing | absent |
 | 5. an imprint passes through | the surviving bits of section 8 | definable, but no physical reading is claimed |
 | 6. every aeon has a successor | almost every universe freezes after about five big bangs; at E = 7, 11 and 13 (the last two checked on up to four vertices) none goes on for ever | **contradicts** |
-| 6. aeons need not repeat | the only universes that go on for ever are exact clocks with one to four big bangs per lap | **contradicts** |
+| 6. aeons need not repeat | the only universes that go on for ever are exact clocks (one to four big bangs per lap for E <= 10) | **contradicts** |
 
 **Verdict.** Keep the analogy as the name of one mechanism: a many-to-one
 restart sitting on top of a locally invertible rule, as a toy for the
@@ -656,7 +692,13 @@ How this was read. The EPAC paper through a fetched copy of the proceedings
 PDF; the 2014 paper from its abstract; *Cycles of Time* could not be opened
 here, so nothing above rests on the book alone, and the page where he ties
 information loss to the Second Law (Part 3) should be checked against a
-printed copy before it is quoted.
+printed copy before it is quoted. In the audit of 2026-12-20 each item of the
+list was put to the text of the EPAC paper again as a separate question.
+Items 1, 2, 3 and 5 are there, the nine of ten components of the metric
+included. The word "aeon", a link between black-hole evaporation and the
+Second Law, and a plain statement that the sequence never ends are not, which
+is why items 4 and 6 now name the later papers (the 2014 and 2025 papers read
+from their abstracts, Tod's review from an excerpt).
 
 Sources: R. Penrose, "Before the big bang: an outrageous new perspective and
 its implications for particle physics", Proc. EPAC 2006,
@@ -664,7 +706,11 @@ https://proceedings.jacow.org/e06/PAPERS/THESPA01.pdf ; R. Penrose, "On the
 gravitization of quantum mechanics 2: conformal cyclic cosmology", Found.
 Phys. 44 (2014) 873, https://doi.org/10.1007/s10701-013-9763-z ; M. Eckstein,
 "Conformal cyclic cosmology, gravitational entropy and quantum information",
-Gen. Relativ. Gravit. 55 (2023) 26, https://doi.org/10.1007/s10714-023-03070-2 .
+Gen. Relativ. Gravit. 55 (2023) 26, https://doi.org/10.1007/s10714-023-03070-2 ;
+K. A. Meissner, R. Penrose, "The physics of conformal cyclic cosmology",
+https://arxiv.org/abs/2503.24263 ; P. Tod, "Conformal methods in mathematical
+cosmology", Phil. Trans. R. Soc. A 382 (2024) 20230043,
+https://arxiv.org/abs/2309.08367 .
 
 ## 11. What shows it is right, other than its author
 
@@ -689,8 +735,9 @@ probability of freezing (9/11, 29/52, 34481159/41718240, and at E = 5 the
 same fraction with a 41-digit denominator), the same number of distinct
 probabilities (2, 2, 38, 459), and the same SHA-256 of the list of all
 probabilities sorted by value ([`results/exact_python_vs_wolfram.json`](results/exact_python_vs_wolfram.json)).
-E = 6 was tried once and did not return within the five-minute limit of the
-kernel used.
+E = 6 gave no result: three attempts (one on 2026-12-18, two in the audit)
+each ended with a gateway error of the hosted kernel, although the 11,060
+universes alone are listed there in 21 seconds. The cause was not established.
 
 **Certificate check in Wolfram Language.** [`ccc_exact_check.wl`](ccc_exact_check.wl), 32 lines,
 verifies a certificate of `ccc_exact.py` by substitution, without solving
@@ -761,11 +808,23 @@ The numbers of immortal universes on three and on four vertices from
 `ccc_small_v.cpp` equal those of the committed all-orders analysis for
 E = 2 to 10.
 
+**Audit of 2026-12-20.** Every command of section 12 was run again from a
+fresh public clone, the results marked "computed" were recomputed by second
+implementations, and a fresh Monte Carlo written from the rule text was
+compared with the exact chain. What was found, and what was corrected in this
+file, is in [`AUDIT.md`](AUDIT.md); the programs are in [`audit/`](audit/).
+
 ## 12. Reproduce
 
 ```
-# Lean (two minutes for the whole project, 20 seconds for the new files)
-cd proofs && lake build && lake env lean VerifyCrossoverAxioms.lean
+# Needs: Lean 4.36 (elan), g++ with OpenMP, Python 3 with numpy, pynauty and
+# python-flint (pip install numpy pynauty python-flint). NAUTY below stands for
+# a built nauty 2.8.8 source directory (nauty.h and nauty.a); the pynauty
+# source package contains one. Run from the top of the repository.
+mkdir -p CERT BUG1
+
+# Lean (about a minute for the whole project, 20 seconds for the new files)
+(cd proofs && lake build && lake env lean VerifyCrossoverAxioms.lean)
 
 # exact chain and certificates, E <= 6 in seconds
 python3 deeper/ccc_exact.py 5 deeper/certificates/E5.json
@@ -777,9 +836,9 @@ g++ -O2 -fopenmp -frounding-math -std=c++17 -o ccc_deep deeper/ccc_deep.cpp
 ./ccc_deep 8 --deep --cert-dir CERT --forward-labelled 8 --forward-steps 400 > deep_E2_8.jsonl
 ./ccc_deep 10 --min-e 9 --deep --skip-old --cert-dir CERT --forward-labelled 10 --forward-steps 400 > deep_E9_10.jsonl
 
-# independent check of the certificates. Python (pynauty): E = 8 takes 3 minutes,
-# E = 9 about 30. C++ (nauty 2.8.8): E = 9 takes 4 minutes, E = 10 about 30
-# (add "1 2" and "2 2" to split it over two processes).
+# independent check of the certificates, one E per call. Python (pynauty):
+# E = 8 takes 3 minutes, E = 9 about 30. C++ (nauty 2.8.8): E = 9 takes 2 to 4
+# minutes, E = 10 about 30 (add "1 2" and "2 2" to split it over two processes).
 python3 deeper/ccc_cert_check.py CERT 8
 g++ -O2 -std=c++17 -I NAUTY -o ccc_cert_check deeper/ccc_cert_check.cpp NAUTY/nauty.a && ./ccc_cert_check CERT 10
 python3 deeper/ccc_closed_classes.py CERT 2 3 4 5 6 7 8 9 10
@@ -811,16 +870,20 @@ The Wolfram files run in any Wolfram Language 13 or later kernel:
   code with the producer. It does not mean formally verified. The Lean kernel
   has checked the statements of section 3 and nothing about probabilities.
 * The Perron bounds use directed rounding in one C++ program. For E = 4 and 5
-  the exact algebraic root was computed separately and lies inside them; for
-  E = 6 to 10 there is no second implementation.
+  the exact algebraic root was computed separately and lies inside them. For
+  E = 4 to 10 a second implementation agrees to 13 digits (audit of
+  2026-12-20), but it is floating point without directed rounding: the only
+  rigorous bounds are the C++ ones.
 * The quasi-stationary distribution and the mutual information are
   floating-point results of the exact chain. The information values were
-  checked against exact rationals for E <= 4 only.
+  checked against exact rationals for E <= 4 only; a second floating-point
+  implementation agrees for E <= 6 (information) and E <= 8 (quasi-stationary
+  distribution).
 * The labelled measure is one family of alternatives to "every universe
   equally likely". Other natural ones (a fixed number of vertices, simple
   graphs only, a growth process) were not tried.
 * The literature section rests on a handful of searches. The Penrose section
   rests on the EPAC paper and an abstract, not on the book.
 * In Wolfram Language the substitution checker was run for E <= 6 and the
-  exact chain solved from the rule text for E <= 5; the solver did not reach
-  E = 6 there.
+  exact chain solved from the rule text for E <= 5; the solver gave no result
+  for E = 6 there.

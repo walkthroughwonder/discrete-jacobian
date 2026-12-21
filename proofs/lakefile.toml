@@ -1,6 +1,6 @@
 name = "discreteJacobianCert"
 version = "0.1.0"
-defaultTargets = ["DiscreteJacobian", "VerifyAxioms"]
+defaultTargets = ["DiscreteJacobian", "VerifyAxioms", "VerifyCrossoverAxioms"]
 
 [[lean_lib]]
 name = "DiscreteJacobian"
@@ -8,3 +8,7 @@ name = "DiscreteJacobian"
 [[lean_exe]]
 name = "VerifyAxioms"
 root = "VerifyAxioms"
+
+[[lean_exe]]
+name = "VerifyCrossoverAxioms"
+root = "VerifyCrossoverAxioms"

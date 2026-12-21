@@ -20,6 +20,8 @@ section 0 is a table of every claim with what verifies it.
 | [`ccc_critical_pairs.py`](ccc_critical_pairs.py) | where the update order matters |
 | [`wolfram_regenerate.wl`](wolfram_regenerate.wl), [`ref_fingerprint.py`](ref_fingerprint.py) | the system regenerated from the rule text in Wolfram Language, and the same fingerprint from the Python reference |
 | [`wolfram_exact.wl`](wolfram_exact.wl) | the exact chain solved a second time, in Wolfram Language |
+| [`AUDIT.md`](AUDIT.md) | audit of 2026-12-20: what was rerun from a fresh clone, what second implementations confirmed, what was wrong and how it was corrected |
+| [`audit/`](audit/) | the audit's programs and their outputs |
 | [`certificates/`](certificates/) | exact certificates E = 2 to 6 |
 | [`results/`](results/) | every result file quoted in `DEEPER.md` |
 
