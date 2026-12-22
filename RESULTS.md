@@ -204,10 +204,15 @@ addendum; code/data: phase1/independent_ambiguity.py, ia_*.jsonl.
   relation-merges, 0 realized by min-successor in range, none excusable
   by census bounds. Colliders shield 4191 of their 8590 D-IA pairs too,
   but always leak at least one.
-- **Q5 (the remaining open question).** Does policy shielding persist
+- **Q5 (answered since, see below).** Does policy shielding persist
   at all tiers for the 12 frontier rules (a policy-rigidity theorem), or
   break eventually (a collision)? The two heaviest frontier rules are
   the edge-growers {(a,b)} → {(a,b),(b,c)} and {(a,b)} → {(a,b),(c,a)}.
+  **Answer: both happen.** The seven 2→2 rules break: they collide under
+  f_min at (5,5) (2026-08-03, [Q5_NOTES.md](Q5_NOTES.md)). For the five
+  edge-growers shielding persists at every size: f_min is injective on
+  isomorphism classes of finite directed multigraphs (2026-12-17,
+  [PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md), checked in Lean).
 
 All claims (4,4)-probe-tier, reachability bounds as in the sweep;
 propositions exact and unbounded.

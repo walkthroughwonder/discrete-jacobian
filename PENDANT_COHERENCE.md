@@ -121,6 +121,11 @@ verbatim with π = min. Falsification arm next: decoration enumeration
 over fixed small cores under f_min; proof arm: characterize the
 min-extension site inside canon(S).
 
+*Settled 2026-12-17 for the five 1→2 growers, at every size:
+[PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md), checked in Lean. The
+proof works inside the labelling of the common image and does not need the
+site inside canon(S). Other edge-growing rules are not covered.*
+
 ## Proof-arm data point: the naive site characterization is FALSE
 
 On the (5,4) census, in 332 of 333 states f_min extends at the head
@@ -158,7 +163,8 @@ Where min-coherence for the pendant growers now stands:
 - **Exhaustively verified** on every decoration stratum over cores up
   to (4V,4E) (this search), and on six global censuses up to
   (6,5)/(5,6).
-- **Open**: decoration strata over larger cores. By Lemma B that is
+- **Open** (closed 2026-12-17, see the note under the conjecture):
+  decoration strata over larger cores. By Lemma B that is
   the ONLY place a counterexample can live; the proof gap is exactly
   "min-extension injective on decorations of a fixed core", now
   verified for all small cores. Route: induction on the core, or a

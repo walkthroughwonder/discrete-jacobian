@@ -40,6 +40,7 @@ draft. AI assistance (Claude, Anthropic) throughout, disclosed.
 | [NOTE_DRAFT.md](NOTE_DRAFT.md) | The write-up (draft) |
 | [PROOF_flagship.md](PROOF_flagship.md) | Hand proof of the splice collision |
 | [lean/SpliceCollision.lean](lean/SpliceCollision.lean) | Lean 4 proof, compiles against Mathlib with zero sorries |
+| [PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md) | Question Q5 answered: for the five edge-growing rules the least-successor map f_min never sends two non-isomorphic states to the same state, at any size, while f_max does. Hand proof, and checked in Lean (`proofs/DiscreteJacobian/Q5MinCoherence.lean`) |
 | [RESULTS.md](RESULTS.md) | Full findings incl. sweep statistics and stress tiers |
 | [DEFINITIONS.md](DEFINITIONS.md) | The definitional framework (D1 grades, collision classes, history ambiguity) |
 | [ADVERSARIAL_REVIEW.md](ADVERSARIAL_REVIEW.md) | Six attacks on our own claims, and what survived |

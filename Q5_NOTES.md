@@ -1,5 +1,11 @@
 # Q5 resolved in strata: census artifacts, policy relativity, and a two-rule hard core
 
+*Status, 2026-12-21: settled. The min-coherence conjecture named below is
+now a theorem for all five growers, at every size:
+[PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md), checked in Lean
+(`proofs/DiscreteJacobian/Q5MinCoherence.lean`). One entry of the table in
+section 1 was wrong and is corrected, see the note under the table.*
+
 *2026-08-03, evening session. Machine-checked by direct recomputation at
 the stated tiers; example pairs independence-verified (bounded BFS, both
 directions); NOT yet independently re-verified — the verifier speaks
@@ -29,7 +35,20 @@ policies at every tier tested.
 |---|---|---|---|---|
 | eventual colliders | all seven 2→2 rules | **collide at (5,5)** | 3 of 7 collide | dichotomy's forcing direction holds; holdout status was census-bound |
 | policy-relative | {(a,b)}→{(a,a),(a,b)}, {(a,b)}→{(a,b),(b,b)}, {(a,b)}→{(a,b),(a,b)} | rigid ≤(5,5),(6,4) | **collide** (22/22/16 images) | merges are policy-realizable; min-coherence open |
-| hard core *(dissolved same night — see below)* | {(a,b)}→{(a,b),(b,c)}, {(a,b)}→{(a,b),(c,a)} | rigid ≤(6,5),(5,6) | rigid at (4,4)–(6,4); **collides at (6,5),(5,6)** | max breaks at richer censuses (certified); min-coherence survives |
+| hard core *(dissolved same night — see below)* | {(a,b)}→{(a,b),(b,c)}, {(a,b)}→{(a,b),(c,a)} | rigid ≤(6,5),(5,6) | rigid at (4,4); **collides** from (6,4) on (first rule) and from (5,4) on (second rule); certified pairs at (6,5),(5,6) | max breaks at richer censuses (certified); min-coherence survives |
+
+**Correction, 2026-12-21.** The f_max entry of the last row used to read
+"rigid at (4,4)–(6,4)". f_max had not been run at (5,4) or (6,4):
+`phase1/q5_deep_6_4.jsonl` covers f_min only. Run there with
+`phase1/core.py` and `phase1/search.py`, and again with a separate program,
+f_max collides:
+
+- {(a,b)}→{(a,b),(b,c)}: two independent pairs at (6,4), none at (5,4). One
+  of them is {(0,1),(1,2),(2,3),(4,5)} and {(0,1),(1,2),(3,4),(4,5)}.
+- {(a,b)}→{(a,b),(c,a)}: one independent pair at (5,4), which is
+  {(0,1),(1,2),(3,1),(4,2)} and {(0,1),(1,2),(3,2),(4,3)}, and three at (6,4).
+
+No conclusion changes: both rules were already known to collide under f_max.
 
 **Postscript (same night).** The hard-core stress broke the last two
 rules under f_max at (6,5)/(5,6) — four representative pairs certified

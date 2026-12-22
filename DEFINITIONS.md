@@ -181,4 +181,8 @@ treatment and propositions: WITNESS_ANALYSIS.md).
   collision at some tier, for π = min-successor? Policy-shielding (f_min
   diverting one side of a D-IA pair) is the only mechanism that can keep
   a D-IA rule R1-rigid in range; Q5 asks whether it can persist
-  unboundedly.
+  unboundedly. **Answer (2026-12-17): it can, so D-IA does not force a
+  collision under min-successor.** Five of the 12 frontier rules, the
+  1→2 edge-growers, are D-IA and stay f_min-injective at every size
+  ([PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md), checked in
+  Lean); the other seven collide under f_min at (5,5).
