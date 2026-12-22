@@ -1215,10 +1215,10 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
     )
     .map_err(|e| e.to_string())?;
 
-    // Update DiscreteJacobian.lean root to include GlobalRigidity + AllCerts
+    // Update DiscreteJacobian.lean root to include GlobalRigidity + Q5MinCoherence + AllCerts + Q5PolicySeparation
     fs::write(
         proofs_dir.join("DiscreteJacobian.lean"),
-        "import DiscreteJacobian.Semantics\nimport DiscreteJacobian.Canonical\nimport DiscreteJacobian.Witness\nimport DiscreteJacobian.GlobalRigidity\nimport DiscreteJacobian.AllCerts\n",
+        "import DiscreteJacobian.Semantics\nimport DiscreteJacobian.Canonical\nimport DiscreteJacobian.Witness\nimport DiscreteJacobian.GlobalRigidity\nimport DiscreteJacobian.Q5MinCoherence\nimport DiscreteJacobian.AllCerts\nimport DiscreteJacobian.Q5PolicySeparation\n",
     )
     .map_err(|e| e.to_string())?;
 
@@ -1226,7 +1226,7 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
     let mut va = String::from(
         "import DiscreteJacobian\n\n\
          -- Kernel Axiom Audit: prints every axiom depended upon by every generic soundness\n\
-         -- theorem, global rigidity theorem, AND every certified collision/deep-merge theorem.\n\
+         -- theorem, global rigidity / Q5 theorem, AND every certified collision/deep-merge theorem.\n\
          -- Zero `sorryAx`, zero `Lean.ofReduceBool` (no `native_decide`), zero custom axioms.\n\
          #print axioms DiscreteJacobian.checkR1Collision_sound\n\
          #print axioms DiscreteJacobian.checkD1R1Collision_sound\n\
@@ -1238,7 +1238,16 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
          #print axioms DiscreteJacobian.checkIsCanonical_sound\n\
          #print axioms DiscreteJacobian.stepIso_mem_allConcreteSuccessors\n\
          #print axioms DiscreteJacobian.all_25_orbit_replay_holdouts_globally_no_independent_collision\n\
-         #print axioms DiscreteJacobian.holdout_49_globally_injective\n\n",
+         #print axioms DiscreteJacobian.holdout_49_globally_injective\n\
+         #print axioms DiscreteJacobian.isFMinImage_unique\n\
+         #print axioms DiscreteJacobian.grower_loop_head_fmin_globally_injective\n\
+         #print axioms DiscreteJacobian.grower_loop_tail_fmin_globally_injective\n\
+         #print axioms DiscreteJacobian.grower_double_edge_fmin_globally_injective\n\
+         #print axioms DiscreteJacobian.grower_pend_out_fmin_globally_injective\n\
+         #print axioms DiscreteJacobian.grower_pend_in_fmin_globally_injective\n\
+         #print axioms DiscreteJacobian.q5_all_five_growers_fmin_globally_injective\n\
+         #print axioms DiscreteJacobian.q5_growers_fmin_nonvacuous\n\
+         #print axioms DiscreteJacobian.q5_min_vs_max_policy_separation\n\n",
     );
     for c in &emitted {
         va.push_str(&format!(
@@ -1250,7 +1259,7 @@ fn cmd_compile_certs(phase1_dir: &Path, proofs_dir: &Path, specs_dir: &Path) -> 
         va.push_str(&format!("#print axioms {}\n", t));
     }
     va.push_str(&format!(
-        "\ndef main : IO Unit := do\n  IO.println \"[Lean 4.36.0 Kernel Verified] {} certified theorems + 11 core/global soundness theorems built.\"\n",
+        "\ndef main : IO Unit := do\n  IO.println \"[Lean 4.36.0 Kernel Verified] {} certified theorems + 20 core/global/Q5 theorems built.\"\n",
         emitted.len() + neg_d1_theorems.len()
     ));
     fs::write(proofs_dir.join("VerifyAxioms.lean"), va).map_err(|e| e.to_string())?;

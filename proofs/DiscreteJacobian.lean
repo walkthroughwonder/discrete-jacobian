@@ -2,4 +2,6 @@ import DiscreteJacobian.Semantics
 import DiscreteJacobian.Canonical
 import DiscreteJacobian.Witness
 import DiscreteJacobian.GlobalRigidity
+import DiscreteJacobian.Q5MinCoherence
 import DiscreteJacobian.AllCerts
+import DiscreteJacobian.Q5PolicySeparation
