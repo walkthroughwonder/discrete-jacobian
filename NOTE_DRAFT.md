@@ -1,7 +1,7 @@
 # Locally invertible graph rewriting need not be globally injective:
-# explicit certificates, a machine-checked splice collision, and a rigidity conjecture
+# explicit certificates and a machine-checked splice collision
 
-*Draft v1, 2026-07-27. Author: Edwin Rosero (walkthroughwonder), with
+*Draft v1, 2026-07-27; Section 5 corrected 2026-12-23. Author: Edwin Rosero (walkthroughwonder), with
 AI assistance (Claude, Anthropic) disclosed throughout. Status: public
 working draft — not peer reviewed; comments and corrections welcome via
 repository issues.*
@@ -20,13 +20,16 @@ vertex counts, and even when every state involved has a unique successor up
 to isomorphism, so that no updating-policy choice is involved. The flagship
 "splice" collision (one rule, two 3-edge states) is formalized in Lean 4
 and checked against Mathlib with no unproven obligations. An exhaustive
-sweep of 489 small rules identifies *history ambiguity* — the existence of
+sweep of 489 small rules identifies *history ambiguity*, the existence of
 a reverse-match at a support other than the comatch yielding a different
-predecessor — as necessary for collision, first empirically (zero
-exceptions across all tiers) and then by an elementary theorem: a
-semantically locally-invertible, history-unambiguous rule has one-step
-evolution injective on isomorphism classes. The converse (a dichotomy)
-remains open. We position
+predecessor, as necessary for collision, first empirically (zero
+exceptions across all tiers) and then by an elementary theorem about
+single steps. The theorem does not single out safe rules, because every
+rule that changes anything is history-ambiguous in some state. What can be
+said about rules depends on the places at which they are applied: of the
+1501 rules with one or two edges on each side, 17 have injective evolution
+under every choice of the places, 18 under some choice, and 1466 under
+none. We position
 the results as sharpness witnesses for the sufficient reversibility
 conditions of Arrighi, Costes and Maignan, and state the Moore–Myhill
 question for dynamic topology, which appears to be open.
@@ -54,9 +57,13 @@ value is in locating the boundary precisely):
 - **C3.** Exhaustive small-scale empirics (489 rules; 238 semantic-D1
   survivors) with a two-implementation verification pipeline, identifying
   history ambiguity as empirically necessary for collision.
-- **C4.** The Rigidity Conjecture (unambiguous ⟹ injective) and the
-  dynamic-topology Garden-of-Eden question, with positioning against the
-  causal-graph-dynamics and space-time-reversible-rewriting literature.
+- **C4.** The dynamic-topology Garden-of-Eden question, with positioning
+  against the causal-graph-dynamics and space-time-reversible-rewriting
+  literature.
+- **C5.** (December 2026) For all rules with one or two edges on each side,
+  the answer to the question whether the places of the updates can be
+  chosen so that the evolution is injective, with general theorems behind
+  it, all proved in Lean 4 ([schedulers/](schedulers)).
 
 ## 2. Definitions
 
@@ -126,6 +133,10 @@ Numbers (all tier-stamped, "in range" only):
   two loops into a 2-cycle" — and it is rigid, as the conjecture requires.
   Its unambiguity has a structural explanation: its RHS symmetry (a ↔ b)
   acts trivially on the predecessor, so distinct reverse-readings agree.
+  [Corrected 2026-12-23: this is true in range only. At (≤4v, ≤5e) the rule
+  is ambiguous, and it collides: `schedulers/code/fusecert_4_5.json`. The symmetry
+  explains why the two readings at the same place agree, not why there
+  should be no readings elsewhere.]
 - R2 (multiway): 87/226 systems show merges of mutually-unreachable seeds;
   of 123 examples, 100 share a one-step successor and 23 have no one-step
   meeting point (deep-merge candidates). [Corrected 2026-08-11: an earlier
@@ -138,15 +149,18 @@ Numbers (all tier-stamped, "in range" only):
   first exemplar, the "unsplice" rule of 2026-07-27, was withdrawn after
   an audit showed its futures met after one step.)
 
-## 5. The Rigidity Theorem
+## 5. History ambiguity: a theorem about steps, not about rules
+
+[Rewritten 2026-12-23. The July version drew a conclusion about rules that
+is empty; see the correction in PROOF_rigidity.md.]
 
 Empirics: history ambiguity is necessary for collision in every tier tested
 (zero false negatives across 238 rules × 4 tiers); it is not sufficient
 (ambiguous-but-rigid rules persist through tier (5,4)).
 
-**Theorem (Rigidity).** A semantically locally-invertible rule with no
-history ambiguity has injective one-step evolution on isomorphism classes —
-under every updating policy, including the successor relation itself.
+**Theorem (one step).** Let S₁ → T be an application of a rule that is
+semantically locally invertible and history-unambiguous at this
+application. If a state S₂ has a successor isomorphic to T, then S₂ ≅ S₁.
 
 *Proof sketch* (full proof: PROOF_rigidity.md): suppose two applications
 have isomorphic results. Transport the DPO undo of the second application
@@ -154,25 +168,37 @@ along the isomorphism into the first result, and compare its support with
 the first comatch: if equal, semantic D1 forces the predecessors to agree;
 if different, history-unambiguity forces the same. Either way the sources
 are isomorphic. The empirical record (zero unambiguous colliders) is
-thereby explained rather than merely observed.
+thereby explained rather than merely observed. Lean 4: `rigidity_step`.
 
-**Open question (dichotomy).** Is history ambiguity *equivalent* to
-eventual collision? The evidence is mixed in an instructive way: one extra
-edge of probe room converts most rigid rules to colliders (52 → 182 of 238
-from tier (4,3) to (4,4)), yet the 55 rules that remain ambiguous-but-rigid
-at (4,4) ALL survive the richer (5,4) tier (333 states; positive control:
-the splice shows 23 collision images there). So ambiguity alone is
-demonstrably not sufficient in range, and the refined criterion worth
-formalizing is *independent ambiguity*: an alternative reverse-reading
-whose predecessor is not merely non-isomorphic but unreachable-independent
-of the original. We leave the refinement as the immediate next step.
+**No consequence for rules.** The hypotheses hold at every state only for
+rules whose two sides are equal (proof in PROOF_rigidity.md, Lean 4:
+`rigidity_rules`). So there is no class of history-unambiguous rules to
+which the theorem could be applied, and the sweeps could only find rules
+that are unambiguous *in range*. The successor relation itself is injective
+exactly for the rules R = L + N that add a fixed separate piece N.
 
-[Discussion: Garden-of-Eden-shaped — a local combinatorial condition
-governing a global injectivity property. The weak form's proof should show
-unambiguity forces every collision to factor through an isomorphism of
-sources (the loops-to-2-cycle rule illustrates the mechanism: RHS symmetry
-acting trivially on histories). A refutation needs an explicit
-certificate.]
+**Does ambiguity force collision?** One extra edge of probe room converts
+most rules that did not collide into colliders (52 → 182 of 238 from tier
+(4,3) to (4,4)), yet the 55 rules that remain at (4,4) all survive the
+richer (5,4) tier (333 states; positive control: the splice shows 23
+collision images there). [Answered since. On the level of the successor
+relation, an ambiguity that can be replayed is the same as a merge
+(WITNESS_ANALYSIS.md, 2026-08-03). Under a fixed policy it does not force
+a collision: five edge-growing rules stay injective under f_min at every
+size (PROOF_q5_min_coherence.md, 2026-12-17).]
+
+**What can be said about rules.** Let a *scheduler* choose one successor
+for every state to which the rule applies, isomorphic ones for isomorphic
+states. The results of [schedulers/](schedulers), all proved in Lean 4:
+all schedulers of a rule are injective on isomorphism classes exactly if
+R = L + N as above. If L is connected and some scheduler is injective,
+then the rule forgets no vertex, loses no edges and has infinite runs. If
+the rule only adds an edge at an old vertex and does not interfere with
+itself, then the scheduler that always acts where most copies of that edge
+are already present is injective, and there is another injective scheduler
+under which every run uses each of its places infinitely often. Of the 1501
+rules with one or two edges on each side, 17 are injective under every
+scheduler, 18 under some, and 1466 under none.
 
 ## 6. Positioning and the open question
 

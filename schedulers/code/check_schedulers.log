@@ -1,0 +1,21 @@
+graphs by edges: [1, 2, 11, 52, 296, 1724, 11060, 74527]
+rules with a scheduler to test: 18
+aa -> aa aa OK (7, 47687, 61009, True, True)
+aa -> aa ab OK (7, 47687, 61009, True, True)
+aa -> aa ba OK (7, 47687, 61009, True, True)
+ab -> aa ab OK (7, 74512, 202544, True, True)
+ab -> ab bb OK (7, 74512, 202544, True, True)
+ab -> ab ab OK (7, 74512, 234345, True, True)
+ab -> ab ac OK (7, 74512, 160283, True, True)
+ab -> ab bc OK (7, 74512, 179996, True, True)
+ab -> ab ca OK (7, 74512, 179996, True, True)
+ab -> ab cb OK (7, 74512, 160283, True, True)
+aa -> ab bb OK (7, 47687, 59932, True, True)
+aa -> ba bb OK (7, 47687, 59932, True, True)
+ab -> ac db OK (7, 74512, 109537, True, True)
+ab -> ac cb OK (7, 74512, 200129, True, True)
+ab -> ac ba OK (7, 74512, 119672, True, True)
+ab -> ba cb OK (7, 74512, 119672, True, True)
+ab -> ba bc OK (7, 74512, 117995, True, True)
+ab -> ba ca OK (7, 74512, 117995, True, True)
+failures: 0

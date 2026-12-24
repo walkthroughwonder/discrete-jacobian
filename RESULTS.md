@@ -149,7 +149,8 @@ Structural notes:
 - Conjecture stress (2026-07-27): tiers (5,3) and (4,4) — ZERO violations
   of the weak form. At (4,4) collisions explode 52 → 182/238 and exactly
   one rule stays unambiguous ({(a,a),(b,b)} → {(a,b),(b,a)}, rigid; its RHS
-  symmetry acts trivially on histories). BUT the 55 (4,4)-ambiguous-rigid
+  symmetry acts trivially on histories) [corrected 2026-12-23: in range
+  only; at (4,5) it is ambiguous and collides, `schedulers/code/fusecert_4_5.json`]. BUT the 55 (4,4)-ambiguous-rigid
   holdouts ALL survive (5,4) (333 states; splice positive-control shows 23
   collision images there) — so the strong dichotomy is demoted to an open
   question and the refined target is *independent ambiguity*.
@@ -173,7 +174,11 @@ Structural notes:
   (PROOF_rigidity.md): transport the DPO undo of one application along the
   isomorphism of results and case-split on whether its support hits the
   other comatch — semantic D1 closes one case, unambiguity the other. The
-  perfect empirical necessity record was a theorem in disguise. Track B's
+  perfect empirical necessity record was a theorem in disguise.
+  **[Corrected 2026-12-23: this holds for a single step. As a statement
+  about rules it is empty, since every rule that changes anything is
+  history-ambiguous in some state; see PROOF_rigidity.md and the section
+  of 2026-12-23 below.]** Track B's
   remaining central problem is the CONVERSE (dichotomy): does independent
   ambiguity force eventual collision?
 
@@ -216,3 +221,54 @@ addendum; code/data: phase1/independent_ambiguity.py, ia_*.jsonl.
 
 All claims (4,4)-probe-tier, reachability bounds as in the sweep;
 propositions exact and unbounded.
+
+## 2026-12-23: Which rules can be run without losing information
+
+Everything is in [schedulers/](schedulers): statements in its README,
+proofs in Lean 4.36.0 without Mathlib, programs, certificates.
+
+- **The question.** A *scheduler* chooses one successor for every state to
+  which the rule applies, isomorphic ones for isomorphic states. f_min and
+  f_max are two examples. A scheduler is *reversible* if the resulting map
+  is injective on isomorphism classes. Q5 asked for collisions of f_min;
+  now the question is which rules have a reversible scheduler at all.
+- **General theorems.** All schedulers are reversible exactly if
+  R = L + N, where N shares no vertex with L. If L is connected, a rule
+  with a reversible scheduler forgets no vertex, loses no edges and has
+  infinite runs, and if L without its loops has no symmetry, it adds edges
+  or changes nothing. If L is not connected, a rule can lose edges in every
+  step and have a reversible scheduler nevertheless. For the splice rule,
+  about E^(4/3) states with E edges have the same state as their only
+  successor, and every further step adds to the loss.
+- **Feed the largest.** A rule that only adds an edge at an old vertex and
+  does not interfere with itself has a reversible scheduler: always act
+  where most copies of that edge are already present. It also has a
+  reversible scheduler under which every run uses each of its places
+  infinitely often. The rule {(a,b)} → {(a,c),(d,b)} has reversible
+  schedulers too, but none that is fair in this sense.
+- **Complete list.** Of the 1501 rules with one or two edges on each side,
+  17 are reversible under every scheduler, 18 under some, 1466 under none.
+- **Three edges on the right** (computed, not proved). Of the 13,034 rules
+  with one or two edges on the left and three on the right, 548 have no
+  certificate up to seven edges: 276 of 877 with one edge on the left, 272
+  of 12,157 with two.
+- **The July theorem.** `rigidity_step` proves it for a single step;
+  `rigidity_rules` shows that its hypotheses hold at every state only for
+  rules with equal sides. See the correction in PROOF_rigidity.md.
+- **Agreement with the sweeps** (`schedulers/code/july_sweep.py`). The 489
+  entries of the July list are 312 different rules, because some occur
+  under several names; the 238 survivors are 159, the 52 and 182 colliding
+  ones 37 and 119. No rule that is reversible under every scheduler
+  collides. Three rules collide under f_min although another scheduler is
+  reversible: {(a,b)} → {(a,c),(b,a)}, {(a,b)} → {(b,a),(c,b)} and
+  {(a,b)} → {(a,c),(c,b)}. The five edge-growers of Q5 are among the 18
+  rules. 34 different rules show no collision at (4,4) but have no
+  reversible scheduler: 20 of them fail with five edges, and 14 fail
+  earlier by merging two states that can reach each other, which the July
+  searcher leaves out on purpose (orbit artifacts).
+- **Two notions of local invertibility.** The July gate (semantic D1) also
+  counts readings of a result that no step can have produced, because an
+  old vertex plays the part of a created one. The new list of 248 locally
+  invertible rules counts only real steps. All 159 survivors are among the
+  248; 46 rules of the July list are locally invertible in the new sense
+  but were stopped by the gate.

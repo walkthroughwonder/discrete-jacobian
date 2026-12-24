@@ -3,6 +3,14 @@
 *[Draft for community.wolfram.com — Edwin Rosero. AI assistance (Claude,
 Anthropic) disclosed. Post under Edwin's account only after his final read.]*
 
+*[Note, 2026-12-23. This is the draft as revised on 28 July 2026. The
+[post on Wolfram Community](https://community.wolfram.com/t/a-locally-invertible-wolfram-model-rule-that-merges-branches-a-discrete-jacobian-collision/27366)
+is one day older and lists the statement under "Proven" below as an open
+conjecture. The statement is right for a single step, but it says nothing
+about rules: every rule that changes anything is history-ambiguous in some
+state. The proof is in PROOF_rigidity.md. What can be said about rules is
+in schedulers/.]*
+
 ---
 
 This July, the 87-year-old Jacobian conjecture fell: there is an explicit

@@ -25,6 +25,9 @@ question (Q5).
    terminality all formal (`lean/SpliceCollision.lean`). Policy-free.
 2. **Rigidity Theorem** (PROOF_rigidity.md): semantically D1 +
    history-unambiguous ⟹ one-step evolution injective on iso classes.
+   [Correction 2026-12-23: right for a single step, empty for rules,
+   because every rule that changes anything is ambiguous in some state;
+   see PROOF_rigidity.md.]
    **State remark 6 proactively**: the proof uses syntactic D1
    (vars(L) ⊆ vars(R)) — every swept rule passes that gate, nothing
    retracts, but the hypothesis belongs in the statement. Saying this

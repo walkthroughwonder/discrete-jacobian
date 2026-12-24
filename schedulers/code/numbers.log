@@ -1,0 +1,19 @@
+rules 1501 none 1466 keepers 35 forget none 324 locally invertible 248
+a theorem hits a keeper: []
+Theorem 2a 990
+Theorem 2b 18
+Theorem 3a 805
+Theorem 3b 192
+Theorem 4 547
+explained 1250 | locally invertible failures 213 explained 178 by 3 alone 169 by 2 alone 0 by 4 alone 118
+explained by 2 and 3 only 1241 ; new by 4: ['aa ab -> ba bb ', 'aa ba -> ab bb ', 'ab -> ba ', 'ab ab -> ba ba ', 'ab bc -> ab ca ', 'ab bc -> ac ba ', 'ab bc -> ac cb ', 'ab bc -> ba cb ', 'ab bc -> bc ca ']
+connected failures without explanation: ['aa -> ab cc ', 'aa -> ba cc ', 'ab -> aa ba ', 'ab -> aa bc ', 'ab -> aa cb ', 'ab -> ac bb ', 'ab -> ba ba ', 'ab -> ba bb ', 'ab -> ba cc ', 'ab -> ba cd ', 'ab -> bb ca ', 'ab -> bc ca ', 'ab -> bc da ', 'ab ac -> ba bc ', 'ab cb -> ac bc ']
+rest 216 [('aa bc', 180), ('aa bb', 14), ('ab', 11), ('ab cd', 7), ('aa', 2), ('ab ac', 1), ('ab cb', 1)]
+connected failures 958 explained 943
+two edges left, locally invertible, not trivial: 185
+one edge to two, locally invertible: 47 with scheduler 22
+forgets [74, 1079, 24, 0, 0, 0, 0] 1177
+keeps, not LI [6, 62, 6, 0, 2, 0, 0] 76
+LI [5, 58, 111, 37, 0, 0, 2] 213
+all [85, 1199, 141, 37, 2, 0, 2]
+certificates 1466 sizes of A [(2, 1204), (3, 87), (4, 119), (6, 52), (9, 4)] | at the first failing size: True

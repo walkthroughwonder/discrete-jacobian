@@ -1,0 +1,272 @@
+@all_reversible_iff : ∀ {r : Rule},
+  (∀ (s : Scheduler r), s.Reversible) ↔ ∀ (G G' H H' : Graph), Step r G H → Step r G' H' → Iso H H' → Iso G G'
+every_scheduler_iff : ∀ (r : Rule), (∀ (s : Scheduler r), s.Reversible) ↔ OnlyAdds r
+'Sched.all_reversible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.every_scheduler_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forgetting_mixed : ∀ {r : Rule},
+  (∀ (x : Nat), V r.lhs x → V (nl r.lhs) x) → ∀ {x₀ : Nat}, V r.lhs x₀ → ¬V r.rhs x₀ → ¬∃ s, s.Reversible
+@forgetting_rule : ∀ {r : Rule},
+  ((∀ (e : Edge), e ∈ r.lhs → e.fst ≠ e.snd) ∨ ∀ (e : Edge), e ∈ r.lhs → e.fst = e.snd) →
+    ∀ {x₀ : Nat}, V r.lhs x₀ → ¬V r.rhs x₀ → ¬∃ s, s.Reversible
+@forgetting_connected : ∀ {r : Rule}, Conn r.lhs → ∀ {x₀ : Nat}, V r.lhs x₀ → ¬V r.rhs x₀ → ¬∃ s, s.Reversible
+@symmetry_rule : ∀ {r : Rule},
+  ((∀ (e : Edge), e ∈ r.lhs → e.fst ≠ e.snd) ∨ ∀ (e : Edge), e ∈ r.lhs → e.fst = e.snd) →
+    (∀ (x : Nat), V r.lhs x → V r.rhs x) →
+      ∀ (𝒜 𝒢 : List (Nat → Nat)),
+        (∀ (π : Nat → Nat), IsAut r.lhs π → ∃ π', π' ∈ 𝒜 ∧ Agree (verts r.lhs) π π') →
+          List.Pairwise (fun γ γ' => ¬Agree (verts r.lhs) γ γ') 𝒢 →
+            (∀ (γ : Nat → Nat), γ ∈ 𝒢 → Induced r γ) → 𝒜.length < 𝒢.length → ¬∃ s, s.Reversible
+'Sched.forgetting_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.forgetting_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.forgetting_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.symmetry_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@count_lemma : ∀ {r : Rule} (s : Scheduler r),
+  s.Reversible →
+    ∀ (F : List Graph),
+      List.Pairwise (fun G H => ¬Iso G H) F →
+        (∀ (G : Graph), G ∈ F → ∀ (H : Graph), Step r G H → ∃ K, K ∈ F ∧ Iso H K) →
+          ∀ (Lo Hi : Graph → Prop) [inst : DecidablePred Lo] [inst_1 : DecidablePred Hi]
+            [inst_2 : DecidablePred (Active r)],
+            (∀ (G : Graph), Lo G → Hi G) →
+              (∀ (G H K : Graph), Hi G → Step r G H → Iso H K → Lo K) →
+                List.countP (fun G => decide (Hi G ∧ ¬Lo G)) F ≤ List.countP (fun G => decide (Hi G ∧ ¬Active r G)) F
+@halting_connected : ∀ {r : Rule},
+  Conn r.lhs →
+    ∀ {A₁ A₂ : Graph},
+      Conn A₁ → Conn A₂ → Active r A₁ → Active r A₂ → ¬Iso A₁ A₂ → Halts r A₁ → Halts r A₂ → ¬∃ s, s.Reversible
+@terminating_connected : ∀ {r : Rule}, Conn r.lhs → (∀ (G : Graph), Halts r G) → ¬∃ s, s.Reversible
+@losing_rule : ∀ {r : Rule},
+  (∀ (v : Nat), V r.rhs v → V r.lhs v) → ∀ (b : Bool), cnt b r.rhs < cnt b r.lhs → ¬∃ s, s.Reversible
+'Sched.count_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.halting_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.terminating_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.losing_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@connected_rules : ∀ {r : Rule},
+  Conn r.lhs →
+    r.lhs ≠ [] →
+      (∃ s, s.Reversible) →
+        (∀ (x : Nat), V r.lhs x → V r.rhs x) ∧
+          List.length r.lhs ≤ List.length r.rhs ∧
+            (List.length r.lhs = List.length r.rhs → (∀ (x : Nat), V r.rhs x → V r.lhs x) ∧ Iso (nl r.lhs) (nl r.rhs))
+'Sched.connected_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.fuel : Nat → Rule :=
+fun m => { lhs := List.replicate m (0, 0) ++ [(1, 2)], rhs := [(1, 2), (1, 3), (3, 4), (3, 0), (3, 0)] }
+@fuel_halts : ∀ {m : Nat}, 1 ≤ m → ∀ (G : Graph), Halts (fuel m) G
+@fuel_reversible : ∀ {m : Nat}, 1 ≤ m → ReversibleUnder (fuel m) (FuelMove m)
+halting_and_reversible : (∀ (G : Graph), Halts (fuel 1) G) ∧ ∃ s, s.Reversible
+losing_edges_and_reversible : List.length (fuel 5).rhs < List.length (fuel 5).lhs ∧ ∃ s, s.Reversible
+def Sched.catCut : Rule :=
+{ lhs := [(0, 1), (2, 3)], rhs := [(0, 1), (2, 4), (5, 3)] }
+def Sched.LocallyInvertible : Rule → Prop :=
+fun r =>
+  ∀ (G G' H C C' : Graph) (m m' : Nat → Nat),
+    StepAt r G H C m → StepAt r G' H C' m' → (List.map (ren m) r.rhs).Perm (List.map (ren m') r.rhs) → Iso G G'
+catCut_reversible : ReversibleUnder catCut CatMove
+catCut_not_locallyInvertible : ¬LocallyInvertible catCut
+'Sched.halting_and_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.losing_edges_and_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.catCut_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.catCut_not_locallyInvertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.Closed : Rule → List Graph → Prop :=
+fun r l => ∀ (K : Graph), K ∈ l → ∀ (H : Graph), Step r K H → ∃ K', K' ∈ l ∧ Iso H K'
+def Sched.Rigid : Graph → Prop :=
+fun L => ∀ (π : Nat → Nat), IsAut (nl L) π → ∀ (x : Nat), V (nl L) x → π x = x
+@graded_connected : ∀ {r : Rule},
+  r.lhs ≠ [] →
+    Conn r.lhs →
+      ∀ {l : List Graph},
+        l ≠ [] →
+          List.Pairwise (fun G H => ¬Iso G H) l →
+            (∀ (K : Graph), K ∈ l → Conn K) →
+              (∀ (K : Graph), K ∈ l → Active r K) →
+                Closed r l →
+                  ∀ {p : Nat},
+                    2 ≤ p →
+                      ∀ (g : Graph → Nat),
+                        (∀ (K : Graph),
+                            K ∈ l →
+                              ∀ (H : Graph),
+                                Step r K H → ∀ (K' : Graph), K' ∈ l → Iso H K' → g K' % p = (g K + 1) % p) →
+                          ¬∃ s, s.Reversible
+@rigid_same_length : ∀ {r : Rule},
+  Conn r.lhs →
+    r.lhs ≠ [] → Rigid r.lhs → List.length r.lhs = List.length r.rhs → (∃ s, s.Reversible) → List.Perm r.lhs r.rhs
+@rigid_rules : ∀ {r : Rule},
+  Conn r.lhs →
+    r.lhs ≠ [] → Rigid r.lhs → (∃ s, s.Reversible) → List.Perm r.lhs r.rhs ∨ List.length r.lhs < List.length r.rhs
+'Sched.graded_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.rigid_same_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.rigid_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.Steps : Rule → Nat → Graph → Graph → Prop :=
+fun r x x_1 x_2 => Nat.brecOn (motive := fun x => Graph → Graph → Prop) x (Steps._f r) x_1 x_2
+splice_merges : ∀ (n k j : Nat),
+  1 ≤ n →
+    List.length (T n k j) = k ^ 2 * (k + 2 * n - 1) + j ∧
+      ∃ A,
+        fact n * A.length = rise (k * k * (k * k - 1)) n ∧
+          List.Pairwise (fun G H => ¬Iso G H) A ∧
+            ∀ (G : Graph),
+              G ∈ A →
+                (∀ (i : Nat), i < n → ∀ (K : Graph), Steps splice i G K → Active splice K) ∧
+                  (∀ (H : Graph), Steps splice n G H → Iso H (T n k j)) ∧
+                    ∀ (s : Scheduler splice), Iso (s.run n G) (T n k j)
+splice_merges_one : ∀ (k j : Nat),
+  List.length (T 1 k j) = k ^ 3 + k ^ 2 + j ∧
+    ∃ A,
+      A.length = k * k * (k * k - 1) ∧
+        List.Pairwise (fun G H => ¬Iso G H) A ∧
+          ∀ (G : Graph), G ∈ A → Active splice G ∧ ∀ (H : Graph), Step splice G H → Iso H (T 1 k j)
+'Sched.splice_merges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.splice_merges_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.Scheduler.Follows : {r : Rule} → Scheduler r → (Graph → Graph → Prop) → Prop :=
+fun {r} s σ => ∀ (G : Graph), Active r G → ∃ G' H', Iso G G' ∧ σ G' H' ∧ Iso (s.next G) H'
+def Sched.ReversibleUnder : Rule → (Graph → Graph → Prop) → Prop :=
+fun r σ => (∃ s, s.Follows σ) ∧ ∀ (s : Scheduler r), s.Follows σ → s.Reversible
+def Sched.NonInterfering : Rule → ((Nat → Nat) → Edge) → (Graph → Edge → Nat) → Prop :=
+fun r site load =>
+  ∀ (G H C : Graph) (m m' : Nat → Nat),
+    StepAt r G H C m → Fits r H m' → 0 < load H (site m') → ∃ m'', Fits r G m'' ∧ site m'' = site m'
+def Sched.FeedEdge : Rule → Edge → Graph → Graph → Prop :=
+fun r e G H =>
+  ∃ C m, StepAt r G H C m ∧ ∀ (m' : Nat → Nat), Fits r G m' → List.count (ren m' e) G ≤ List.count (ren m e) G
+def Sched.FeedLeaf : Rule → Nat → Graph → Graph → Prop :=
+fun r x G H => ∃ C m, StepAt r G H C m ∧ ∀ (m' : Nat → Nat), Fits r G m' → leaves G (m' x) ≤ leaves G (m x)
+@feed_edge : ∀ {r : Rule} {e : Edge},
+  List.Perm r.rhs (r.lhs ++ [e]) →
+    V r.lhs e.fst ∧ V r.lhs e.snd →
+      (NonInterfering r (fun m => ren m e) fun G z => List.count z G) → ReversibleUnder r (FeedEdge r e)
+@feed_leaf : ∀ {r : Rule} {x c : Nat},
+  List.Perm r.rhs (r.lhs ++ [(x, c)]) →
+    V r.lhs x →
+      ¬V r.lhs c → (NonInterfering r (fun m => (m x, m x)) fun G z => leaves G z.fst) → ReversibleUnder r (FeedLeaf r x)
+@feed_leaf_op : ∀ {r : Rule} {x c : Nat},
+  List.Perm r.rhs (r.lhs ++ [(x, c)]) →
+    V r.lhs x →
+      ¬V r.lhs c →
+        (NonInterfering r (fun m => (m x, m x)) fun G z => leaves G z.fst) →
+          ReversibleUnder r.op fun G H => FeedLeaf r x (opG G) (opG H)
+'Sched.feed_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.feed_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.feed_leaf_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.Scheduler.run : {r : Rule} → Scheduler r → Nat → Graph → Graph :=
+fun {r} s x x_1 => Nat.brecOn (motive := fun x => Graph → Graph) x (Scheduler.run._f s) x_1
+def Sched.Scheduler.Fair : {r : Rule} → Scheduler r → ((Nat → Nat) → Edge) → Prop :=
+fun {r} s site =>
+  ∀ (G : Graph),
+    Active r G →
+      ∀ (n : Nat) (m : Nat → Nat),
+        Fits r (s.run n G) m → ∃ k, n ≤ k ∧ ∃ C m', StepAt r (s.run k G) (s.run (k + 1) G) C m' ∧ site m' = site m
+@fair_edge : ∀ {r : Rule} {e : Edge},
+  List.Perm r.rhs (r.lhs ++ [e]) →
+    V r.lhs e.fst ∧ V r.lhs e.snd →
+      (NonInterfering r (fun m => ren m e) fun G z => List.count z G) → ∃ s, s.Reversible ∧ s.Fair fun m => ren m e
+@fair_leaf : ∀ {r : Rule} {x c : Nat},
+  List.Perm r.rhs (r.lhs ++ [(x, c)]) →
+    V r.lhs x →
+      ¬V r.lhs c →
+        (NonInterfering r (fun m => (m x, m x)) fun G z => leaves G z.fst) →
+          ∃ s, s.Reversible ∧ s.Fair fun m => (m x, m x)
+@fair_leaf_op : ∀ {r : Rule} {x c : Nat},
+  List.Perm r.rhs (r.lhs ++ [(x, c)]) →
+    V r.lhs x →
+      ¬V r.lhs c →
+        (NonInterfering r (fun m => (m x, m x)) fun G z => leaves G z.fst) →
+          ∃ s, s.Reversible ∧ s.Fair fun m => (m x, m x)
+adding_fair : ∀ (p : Rule × ((Nat → Nat) → Edge)), p ∈ adding → HasFair p.fst p.snd
+'Sched.fair_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.fair_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.fair_leaf_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.adding_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.CutMove : Graph → Graph → Prop :=
+fun G H =>
+  ∃ C a b c d,
+    a ≠ b ∧
+      c ≠ d ∧
+        ¬V G c ∧
+          ¬V G d ∧
+            List.Perm G (C ++ [(a, b)]) ∧
+              List.Perm H (C ++ [(a, c), (d, b)]) ∧ (HasLeaf G → degAt G a = 1 ∨ degAt G b = 1)
+def Sched.SubMove : Graph → Graph → Prop :=
+fun G H =>
+  ∃ C u x z,
+    SubData G H C u x z ∧
+      (HasFront G → ¬Through G u ∧ ∃ k, Run G k x ∧ ∀ (u' x' j : Nat), FrontEdge G u' x' → Run G j x' → j ≤ k) ∧
+        (¬HasFront G → ∃ n q, Cyc G n q ∧ q 1 = u ∧ q 0 = x ∧ ∀ (m : Nat) (p : Nat → Nat), Cyc G m p → m ≤ n)
+def Sched.BudMove : Graph → Graph → Prop :=
+fun G H =>
+  ∃ C a b,
+    ¬V G b ∧
+      List.Perm G (C ++ [(a, a)]) ∧
+        List.Perm H (C ++ [(b, a), (b, b)]) ∧
+          (HasBud G → ∃ y k, Bud G a y ∧ Run G k y ∧ ∀ (v y' j : Nat), Bud G v y' → Run G j y' → j ≤ k)
+def Sched.HeadMove : Graph → Graph → Prop :=
+fun G H =>
+  ∃ C a b c,
+    HeadData G H C a b c ∧
+      (HasFork G → ∃ y k, ForkAt G a y b ∧ Run G k y ∧ ∀ (w y' j : Nat), Fork G w y' → Run G j y' → j ≤ k) ∧
+        (¬HasFork G → HasSink G → degAt G b = 1) ∧
+          (¬HasSink G → (∃ u, PureSink G u) → PureSink G b) ∧
+            (¬HasSink G → (¬∃ u, PureSink G u) → ∀ (v : Nat), TailV G v → ind G v ≤ ind G a)
+def Sched.TailMove : Graph → Graph → Prop :=
+fun G H =>
+  ∃ C a b c,
+    a ≠ b ∧
+      ¬V G c ∧
+        List.Perm G (C ++ [(a, b)]) ∧
+          List.Perm H (C ++ [(a, c), (b, a)]) ∧
+            (HasSink G → degAt G b = 1 ∧ ∀ (v : Nat), 0 < leaves G v → leavesIn G v ≤ leavesIn G a) ∧
+              (¬HasSink G → (∃ u, PureSource G u) → PureSource G a) ∧
+                (¬HasSink G → (¬∃ u, PureSource G u) → ∀ (v : Nat), Head G v → outd G v ≤ outd G b)
+cut_table : ReversibleUnder cut CutMove
+subdivide_table : ReversibleUnder subdivide SubMove
+budRule_table : ReversibleUnder budRule BudMove
+flipHead_table : ReversibleUnder flipHead HeadMove
+flipTail_table : ReversibleUnder flipTail TailMove
+@ReversibleUnder.op : ∀ {r : Rule} {σ : Graph → Graph → Prop},
+  ReversibleUnder r σ → ReversibleUnder r.op fun G H => σ (opG G) (opG H)
+'Sched.cut_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.subdivide_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.budRule_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.flipHead_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.flipTail_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.ReversibleUnder.op' depends on axioms: [propext, Quot.sound]
+cut_unfair : ¬∃ s, s.Reversible ∧ s.Fair fun m => (m 0, m 1)
+'Sched.cut_unfair' depends on axioms: [propext, Classical.choice, Quot.sound]
+rules_exactly : rules.length = 1501 ∧
+  List.Pairwise (fun r r' => ¬RuleEquiv r r') rules ∧
+    (∀ (r : Rule),
+        r ∈ rules → (List.length r.lhs = 1 ∨ List.length r.lhs = 2) ∧ (List.length r.rhs = 1 ∨ List.length r.rhs = 2)) ∧
+      ∀ (r : Rule),
+        List.length r.lhs = 1 ∨ List.length r.lhs = 2 →
+          List.length r.rhs = 1 ∨ List.length r.rhs = 2 → ∃ r', r' ∈ rules ∧ RuleEquiv r r'
+classification : ∀ (r : Rule),
+  List.length r.lhs = 1 ∨ List.length r.lhs = 2 →
+    List.length r.rhs = 1 ∨ List.length r.rhs = 2 →
+      ((∀ (s : Scheduler r), s.Reversible) ↔ ∃ r', r' ∈ always ∧ RuleEquiv r r') ∧
+        ((∃ s, s.Reversible) ↔ ∃ r', r' ∈ always ++ sometimes ∧ RuleEquiv r r')
+@no_reversible_scheduler : ∀ {r : Rule} {A N : List Graph}, failCert r A N = true → ¬∃ s, s.Reversible
+'Sched.rules_exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.no_reversible_scheduler' depends on axioms: [propext, Classical.choice, Quot.sound]
+always_length : always.length = 17
+sometimes_length : sometimes.length = 18
+failures_length : failures.length = 1466
+'Sched.always_length' does not depend on any axioms
+'Sched.sometimes_length' does not depend on any axioms
+'Sched.failures_length' does not depend on any axioms
+def Sched.Unambiguous : Rule → Graph → Graph → Prop :=
+fun r S T =>
+  ∀ (C : Graph) (n : Nat → Nat),
+    InjOn n (V r.rhs) → List.Perm T (C ++ List.map (ren n) r.rhs) → Iso S (C ++ List.map (ren n) r.lhs)
+@rigidity_step : ∀ {r : Rule},
+  (∀ (x : Nat), V r.lhs x → V r.rhs x) →
+    ∀ {S₁ T₁ S₂ T₂ : Graph}, Unambiguous r S₁ T₁ → Step r S₂ T₂ → Iso T₂ T₁ → Iso S₁ S₂
+@rigidity_rules : ∀ {r : Rule},
+  (∀ (x : Nat), V r.lhs x → V r.rhs x) → ((∀ (S T : Graph), Step r S T → Unambiguous r S T) ↔ List.Perm r.rhs r.lhs)
+fuse_collision : failCert fuse [[(0, 0), (1, 0), (2, 3), (3, 2), (3, 3)], [(0, 2), (1, 1), (2, 3), (3, 2), (3, 3)]]
+    [[(0, 2), (1, 3), (2, 3), (3, 1), (3, 2)]] =
+  true
+fuse_not_reversible : ¬∃ s, s.Reversible
+'Sched.rigidity_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.rigidity_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.fuse_not_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,9 +3,11 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21630926.svg)](https://doi.org/10.5281/zenodo.21630926)
 
 Can a locally invertible rewrite rule fail to be globally injective?
-**Yes** — and this repository contains the explicit certificates, an
-exhaustive small-scale sweep, a machine-checked Lean 4 proof, and the
-rigidity conjecture the data points to.
+**Yes.** This repository contains the explicit certificates, an
+exhaustive small-scale sweep and a machine-checked Lean 4 proof. It also
+answers the question that follows: which rules can be run without losing
+information if the place of every update is well chosen? The answer covers
+all rules with one or two edges on each side ([schedulers/](schedulers)).
 
 Inspired by the July 2026 counterexample to the Jacobian conjecture
 (local invertibility everywhere, global 3-to-1 collision), this project
@@ -40,6 +42,8 @@ draft. AI assistance (Claude, Anthropic) throughout, disclosed.
 | [NOTE_DRAFT.md](NOTE_DRAFT.md) | The write-up (draft) |
 | [PROOF_flagship.md](PROOF_flagship.md) | Hand proof of the splice collision |
 | [lean/SpliceCollision.lean](lean/SpliceCollision.lean) | Lean 4 proof, compiles against Mathlib with zero sorries |
+| [schedulers/](schedulers) | December 2026: which rules can be run so that no information is lost. General theorems and the complete list for the 1501 rules with one or two edges on each side, all proved in Lean 4 without Mathlib |
+| [PROOF_rigidity.md](PROOF_rigidity.md) | The "Rigidity Theorem" of July: right for a single step, but empty as a statement about rules (corrected December 2026) |
 | [PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md) | Question Q5 answered: for the five edge-growing rules the least-successor map f_min never sends two non-isomorphic states to the same state, at any size, while f_max does. Hand proof, and checked in Lean (`proofs/DiscreteJacobian/Q5MinCoherence.lean`) |
 | [RESULTS.md](RESULTS.md) | Full findings incl. sweep statistics and stress tiers |
 | [DEFINITIONS.md](DEFINITIONS.md) | The definitional framework (D1 grades, collision classes, history ambiguity) |
@@ -53,8 +57,19 @@ draft. AI assistance (Claude, Anthropic) throughout, disclosed.
 
 - 489 rules enumerated → 238 semantically locally-invertible survivors.
 - 52 collide at (≤4 vertices, ≤3 edges); **182** at (≤4, ≤4).
-- History ambiguity is necessary for collision in every tier tested
-  (zero exceptions); exactly one rule is unambiguous at (4,4) — and rigid.
+  (These four numbers count entries of the rule list, which contains some
+  rules more than once under different variable names. Different rules:
+  312, 159, 37 and 119.)
+- History ambiguity is necessary for collision in every tier tested (zero
+  exceptions). *Corrected December 2026:* this does not single out safe
+  rules, because every rule that changes anything is ambiguous in some
+  state. The one rule that was still unambiguous at (4,4),
+  `{(a,a),(b,b)} → {(a,b),(b,a)}`, is ambiguous and collides at (4,5); see
+  [PROOF_rigidity.md](PROOF_rigidity.md).
+- Of the 1501 rules with one or two edges on each side, 17 are injective
+  whatever the places of the updates, 18 are injective if the places are
+  well chosen, and 1466 merge different states under every choice (no tier:
+  proved for all sizes in [schedulers/](schedulers)).
 - 13 R1 certificates + 1 deep R2 (multiway) certificate, all confirmed by
   an independently-implemented verifier. (The deep R2 certificate was
   re-issued 2026-08-11: a CR11 audit found the original reducible to a
@@ -82,6 +97,9 @@ audit in the other repository.
 
 The Lean proof builds against the pinned environment in lean/ (Lean 4 v4.33.0-rc2, Mathlib 3dd956ad — committed lake-manifest.json):
 `cd lean && lake exe cache get && lake build`.
+
+The proofs in schedulers/ need Lean 4.36.0 only and take about two minutes:
+`cd schedulers/lean && lake build && lake env lean Audit.lean`.
 
 ## License
 

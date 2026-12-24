@@ -24,7 +24,7 @@ committed and pushed; the working tree is clean; `main` and
 | 14 certificates (13 R1 + 1 deep two-step R2 — regenerated 2026-08-11 after the original "unsplice" cert was refuted as reducible to one step) | Independently-implemented verifier, CONFIRMED |
 | Sweep statistics (489 → 238 semantic-D1; 52 colliders at ≤4v/≤3e; 182 at (4,4)) | Machine-swept, tier-stamped, "in range" claims only |
 | Ambiguity necessary for collision (52/52; all 56 unambiguous rules rigid) | Empirical at swept tiers — now *explained* by the theorem |
-| **Rigidity Theorem** (semantic D1 + history-unambiguous ⟹ one-step evolution injective up to iso, policy-free) | Hand proof, `PROOF_rigidity.md` — **pending scrutiny**: no second reader yet, no Lean. Say "theorem with proof, pending scrutiny" externally. |
+| **Rigidity Theorem** (semantic D1 + history-unambiguous at a step ⟹ the result determines the source) | **Lean 4, no Mathlib** (`rigidity_step`, `schedulers/lean/Sched/July.lean`, 2026-12-23). *Corrected:* as a statement about rules it is empty, because the hypotheses hold at every state only for rules with equal sides (`rigidity_rules`). Do not quote it as a criterion for rules. |
 
 ## Known inconsistency — RESOLVED 2026-07-28
 
@@ -55,14 +55,16 @@ help-ask toward the open converse. It is ready for Edwin's final read.
    symmetry — the one rule still unambiguous at (4,4),
    `{(a,a),(b,b)} → {(a,b),(b,a)}`, is rigid because its RHS symmetry acts
    trivially on histories) and re-run the necessity/sufficiency analysis
-   against the holdouts. Either outcome is a result.
-4. **Lean formalization of the general Rigidity Theorem.** Needs generic
+   against the holdouts. Either outcome is a result. *[Corrected
+   2026-12-23: that rule is ambiguous and collides at (4,5).]*
+4. ~~**Lean formalization of the general Rigidity Theorem.**~~ DONE
+   2026-12-23, see the addendum of that date. Needs generic
    matching/application infrastructure — a much bigger lift than the
    concrete splice proof, but the proof is two case-splits, so it's
    well-defined. Doubles as the "second reader" for item 5.
-5. **Second reader for `PROOF_rigidity.md`.** Until a human or Lean
-   confirms it, every external artifact keeps the "pending scrutiny"
-   qualifier.
+5. ~~**Second reader for `PROOF_rigidity.md`.**~~ DONE 2026-12-23 by Lean.
+   The proof of the theorem holds; the conclusion about rules turned out to
+   be empty.
 6. Unstarted Phase 4 items: arXiv-shaped version of the note; the
    interactive visualizer companion (explorer preset showing the branchial
    merge; the Sym³(ℙ¹) branched-cover picture).
@@ -83,6 +85,22 @@ help-ask toward the open converse. It is ready for Edwin's final read.
 - **712/zarankiewicz hold is absolute** until Edwin lifts it. Kourovka PRs
   #4638/#4639: feedback, when it arrives, takes priority over this
   program.
+
+## Addendum 2026-12-23: schedulers, and the correction of the July theorem
+
+- **New folder `schedulers/`**: for which rules can the places of the
+  updates be chosen so that no two states are merged? General theorems and
+  the complete list for the 1501 rules with one or two edges on each side,
+  all in Lean 4.36.0 without Mathlib. Start with its README.
+- **Correction.** The Rigidity Theorem is right for a single step and empty
+  for rules. README, NOTE_DRAFT, RESULTS and PROOF_rigidity are corrected;
+  WOLFRAM_POST, WITNESS_ANALYSIS, ARRIGHI_CALL_BRIEF, CGD_BOUNDARY_NOTE and
+  the slides of 2026-08-11 carry a dated note. The public post of 27 July on
+  Wolfram Community calls the statement an open conjecture. It has not been
+  answered there.
+- **Rule counts.** The numbers 489, 238, 52 and 182 count entries of a list
+  that contains some rules under several names. Different rules: 312, 159,
+  37 and 119.
 
 ## Addendum 2026-08-03 — dichotomy campaign complete; Arrighi call pending
 

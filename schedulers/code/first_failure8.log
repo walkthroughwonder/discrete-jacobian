@@ -1,0 +1,5 @@
+[1, 2, 11, 52, 296, 1724, 11060, 74527, 533046] 96 s
+aa bb -> [(0, 0), (0, 1)] e = 7 active 16944 covered 98 s
+aa bb -> [(0, 0), (0, 1)] e = 8 active 131203 FAILS 112 s
+aa bb -> [(0, 0), (1, 0)] e = 7 active 16944 covered 114 s
+aa bb -> [(0, 0), (1, 0)] e = 8 active 131203 FAILS 129 s

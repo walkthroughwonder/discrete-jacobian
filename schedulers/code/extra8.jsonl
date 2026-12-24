@@ -1,0 +1,6 @@
+{"rule": "aa bb -> aa ab ", "li": true, "forgets": false, "e": 6, "S": 2286, "T": 4124, "max_pred": 4, "matching": 2286, "fibre": 1, "max_unique_pred": 1}
+{"rule": "aa bb -> aa ab ", "li": true, "forgets": false, "e": 7, "S": 16944, "T": 30704, "max_pred": 5, "matching": 16944, "fibre": 1, "max_unique_pred": 1}
+{"rule": "aa bb -> aa ab ", "li": true, "forgets": false, "e": 8, "S": 131203, "T": 236193, "max_pred": 5, "matching": 131186, "fibre": 2, "max_unique_pred": 1, "hall_A": ["0>1 1>2 2>0 3>2 4>3 4>4 5>3 5>5", "0>1 1>2 2>0 3>4 4>2 4>4 5>3 5>5", "0>3 1>2 2>4 3>5 4>1 4>4 5>0 5>5"], "hall_N": ["0>3 1>4 2>0 3>2 4>0 5>1 5>4 5>5", "0>2 1>3 2>5 3>4 4>1 5>0 5>4 5>5"]}
+{"rule": "aa bb -> aa ba ", "li": true, "forgets": false, "e": 6, "S": 2286, "T": 4124, "max_pred": 4, "matching": 2286, "fibre": 1, "max_unique_pred": 1}
+{"rule": "aa bb -> aa ba ", "li": true, "forgets": false, "e": 7, "S": 16944, "T": 30704, "max_pred": 5, "matching": 16944, "fibre": 1, "max_unique_pred": 1}
+{"rule": "aa bb -> aa ba ", "li": true, "forgets": false, "e": 8, "S": 131203, "T": 236193, "max_pred": 5, "matching": 131186, "fibre": 2, "max_unique_pred": 1, "hall_A": ["0>1 1>1 2>3 3>4 4>2 4>5 5>0 5>5", "0>3 1>1 2>2 3>5 4>1 4>2 5>0 5>4", "0>3 1>2 2>4 3>5 4>1 4>4 5>0 5>5"], "hall_N": ["0>2 1>3 2>4 3>5 4>0 4>5 5>1 5>5", "0>3 1>1 2>1 3>5 4>1 4>2 5>0 5>4"]}

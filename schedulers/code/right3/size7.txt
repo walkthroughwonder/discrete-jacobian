@@ -1,0 +1,580 @@
+aa -> aa aa aa | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa aa ab | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa aa ba | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa aa bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa aa bc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab ab | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab ac | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab ba | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab bc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab ca | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab cb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ab cd | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ba ba | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ba bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ba bc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ba ca | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ba cb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ba cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa ba cd | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bb bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bb bc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bb cb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bb cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bb cd | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bc bc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bc bd | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bc cb | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bc cd | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bc dc | L 1 R 3 forgets 0 local 1 first 0
+aa -> aa bc de | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab ab bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab ac bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab ba bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab bb bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab bb bc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab bb ca | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab bb cb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab bb cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab bb cd | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab bc cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab ca cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ab cb cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba ba bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba bb bb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba bb bc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba bb ca | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba bb cb | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba bb cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba bb cd | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba bc cc | L 1 R 3 forgets 0 local 1 first 0
+aa -> ba cb cc | L 1 R 3 forgets 0 local 1 first 0
+aa aa -> aa aa aa | L 2 R 3 forgets 0 local 1 first 0
+aa aa -> aa aa ab | L 2 R 3 forgets 0 local 1 first 0
+aa aa -> aa aa ba | L 2 R 3 forgets 0 local 1 first 0
+aa aa -> aa aa bb | L 2 R 3 forgets 0 local 1 first 0
+aa aa -> aa aa bc | L 2 R 3 forgets 0 local 1 first 0
+aa aa -> ab bb bb | L 2 R 3 forgets 0 local 1 first 0
+aa aa -> ba bb bb | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa aa ab | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ab ab | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ab ac | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ab bc | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ab ca | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ab cb | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ab cc | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ab cd | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> aa ac cb | L 2 R 3 forgets 0 local 1 first 0
+aa ab -> ab ca cc | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa aa ba | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa ac ba | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa ba ba | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa ba bc | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa ba ca | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa ba cb | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa ba cc | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa ba cd | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> aa bc ca | L 2 R 3 forgets 0 local 1 first 0
+aa ba -> ac ba cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa aa ab | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa aa ba | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa aa bb | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab ab | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab ac | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab ba | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab bb | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab bc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab ca | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab cb | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ab cd | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ac ba | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ac bb | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ac bc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ac cb | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ba ba | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ba bc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ba ca | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ba cb | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ba cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa ba cd | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa bb ca | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa bb cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa bb cd | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa bc bc | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa bc bd | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa bc ca | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa bc cb | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa bc cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa bc cd | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa bc db | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa bc dc | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa ca cb | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa cb cb | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa cb cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> aa cb cd | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa cb db | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> aa cb dc | L 2 R 3 forgets 0 local 1 first 7
+aa bb -> ab ac cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> ab bc cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> ab ca cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> ab cb cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> ac bc cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> ac cb cc | L 2 R 3 forgets 0 local 1 first 0
+aa bb -> ca cb cc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa aa bc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa ab bc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc bc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc bd | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc ca | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc cd | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc db | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc dc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc dd | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bc de | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bd cb | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bd dc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa bd ec | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa cb cd | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa cb db | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> aa cb dc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> ab cd db | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> ac bd dc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> ad bc cc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> ad bc dc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> ad bc ec | L 2 R 3 forgets 0 local 1 first 7
+aa bc -> ba bd dc | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> bb bc da | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> bc bd da | L 2 R 3 forgets 0 local 1 first 0
+aa bc -> bc bd ea | L 2 R 3 forgets 0 local 1 first 7
+aa bc -> ca cd db | L 2 R 3 forgets 0 local 1 first 0
+ab -> aa aa ab | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab ab | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab ac | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab bb | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ab cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ac ba | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ac cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ac db | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ba bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ba ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa ba cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa bc ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> aa bc da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab ab | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab ac | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab ba | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab bb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ab cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac ac | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac ad | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac ba | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac bb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac bd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ac de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ba bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ba ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ba cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bb bb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bb bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bb ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bb cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bb cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bb cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc bd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab bc de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab ca de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cb cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cb cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cb cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cb db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cb dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cb dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cb de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cc cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cc cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cc dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cc dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cc de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cd cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cd ce | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cd dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cd de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cd ed | L 1 R 3 forgets 0 local 1 first 0
+ab -> ab cd ef | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ac ba | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ac bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ac bd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ac cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ac db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ad ba | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ad bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ad be | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ad cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ad eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba ba | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba bb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ba de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bb cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bb db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bc bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bc bd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bc ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bc cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bc da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bc db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd bd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd be | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd ce | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd ea | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd ec | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac bd ed | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ca cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac ca db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cb de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cc db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cd db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac cd eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac da db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac da eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db ec | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db ed | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db ee | L 1 R 3 forgets 0 local 1 first 0
+ab -> ac db ef | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ba bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ba ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ba cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bb bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bb ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bb cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc bc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc bd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba bc de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ca ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ca cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ca cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ca da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ca dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ca dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba ca de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba cb cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba cb cc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba cb cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba cb db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba cb dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba cb dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ba cb de | L 1 R 3 forgets 0 local 1 first 0
+ab -> bb bc ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> bb bc da | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc bc ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc bc da | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc bd ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc bd ea | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc ca ca | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc ca cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc ca cd | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc ca da | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc ca db | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc ca dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc cb da | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc cd ea | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc da da | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc da db | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc da de | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc da ea | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc da eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc da ec | L 1 R 3 forgets 0 local 1 first 0
+ab -> bc da ed | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca ca cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca ca db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca cb cb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca cb da | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca cb db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca cc db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca cd db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca cd eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca da eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca db db | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca db dc | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca db dd | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca db de | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca db eb | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca db ec | L 1 R 3 forgets 0 local 1 first 0
+ab -> ca db ed | L 1 R 3 forgets 0 local 1 first 0
+ab ab -> aa ab ab | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab ab | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab ac | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab bb | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab bc | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab ca | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab cb | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab cc | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ab ab cd | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ac ac bc | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ac ac cb | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ac bc bc | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ac cb cb | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> bc bc ca | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> bc ca ca | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ca ca cb | L 2 R 3 forgets 0 local 1 first 0
+ab ab -> ca cb cb | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> aa ab ac | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> aa ba bc | L 2 R 3 forgets 0 local 1 first 7
+ab ac -> ab ab ac | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac ad | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac bb | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac bc | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac bd | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac da | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac db | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac dd | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ac de | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ad bc | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ad cb | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ad dc | L 2 R 3 forgets 0 local 1 first 0
+ab ac -> ab ba bc | L 2 R 3 forgets 0 local 1 first 7
+ab ac -> ab ca cd | L 2 R 3 forgets 0 local 1 first 7
+ab ac -> ad ba bc | L 2 R 3 forgets 0 local 1 first 7
+ab ac -> ad bc bd | L 2 R 3 forgets 0 local 1 first 7
+ab ac -> ba ba bc | L 2 R 3 forgets 0 local 1 first 7
+ab ac -> ba bc da | L 2 R 3 forgets 0 local 1 first 7
+ab ac -> bc da db | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> aa ab ba | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ab ab ba | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ab ac ba | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ab ac ca | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ab ba ca | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ab ba cc | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ab ba cd | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ab bc cb | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ac bc ca | L 2 R 3 forgets 0 local 1 first 0
+ab ba -> ac ca cb | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> aa ab bc | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab ab bc | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bb bc | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc bc | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc bd | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc cc | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc cd | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc da | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc db | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc dd | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bc de | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bd ca | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ab bd dc | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ad ba cb | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ad bc db | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> ba cb dc | L 2 R 3 forgets 0 local 1 first 0
+ab bc -> bc ca db | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> aa ab cb | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab ab cb | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab ac cb | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab ac db | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab ad cb | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab ba ca | L 2 R 3 forgets 0 local 1 first 7
+ab cb -> ab bb cb | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab bc dc | L 2 R 3 forgets 0 local 1 first 7
+ab cb -> ab bd cb | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab ca db | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab cb da | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab cb db | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab cb dd | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab cb de | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ab cd db | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ac bb bc | L 2 R 3 forgets 0 local 1 first 7
+ab cb -> ac bc bc | L 2 R 3 forgets 0 local 1 first 7
+ab cb -> ac bc bd | L 2 R 3 forgets 0 local 1 first 7
+ab cb -> ac bc db | L 2 R 3 forgets 0 local 1 first 7
+ab cb -> ac bd cd | L 2 R 3 forgets 0 local 1 first 0
+ab cb -> ac db dc | L 2 R 3 forgets 0 local 1 first 7
+ab cd -> aa ab cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> aa ac db | L 2 R 3 forgets 0 local 1 first 7
+ab cd -> aa ba cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> aa bd ca | L 2 R 3 forgets 0 local 1 first 7
+ab cd -> aa ca db | L 2 R 3 forgets 0 local 1 first 7
+ab cd -> ab ab cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ac bd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ac cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ac db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ac dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ad bc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ad cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ad dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ae cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bb cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bc cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bc dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bc de | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bc ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bd ca | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bd cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bd ce | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab bd ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab be cd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ca db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ca de | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ca ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab cb da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab cb dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab cd ea | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab cd eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab cd ee | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab cd ef | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ce da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ce dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ce ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab ce fd | L 2 R 3 forgets 0 local 0 first 0
+ab cd -> ab da dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab da ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab db dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab dc dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab dc dd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab dc de | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab dc ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ab dc ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ac bd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ac db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ad bc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ad db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ae db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ba bd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ba db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ba de | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ba ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bb bd | L 2 R 3 forgets 0 local 1 first 7
+ab cd -> ac bb db | L 2 R 3 forgets 0 local 1 first 7
+ab cd -> ac bc bd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bc da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bc db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bd bd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bd be | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bd cb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bd ce | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bd dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bd eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac bd ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac be da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac be db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac cb da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac cb db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac cb de | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac cb ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac ce db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac da db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac da eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac db db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac db dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac db dd | L 2 R 3 forgets 0 local 1 first 7
+ab cd -> ac db de | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac db ea | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac db eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac db ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ac db ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ad bc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ae bc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ae cb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ba bc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ba cb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ba ce | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ba ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc bc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc bd | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc be | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc ce | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc de | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc ea | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad bc ed | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad be cb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad be dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad cb ea | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad cb eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ce db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad ce fb | L 2 R 3 forgets 0 local 0 first 0
+ab cd -> ad db ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ad dc eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ae bc da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ae bc db | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ae bd dc | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ba bc da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> ba db ec | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> bc bd da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> bc be da | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> bc da ea | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> bc da eb | L 2 R 3 forgets 0 local 1 first 0
+ab cd -> bc db ea | L 2 R 3 forgets 0 local 1 first 0

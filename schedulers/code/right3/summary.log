@@ -1,0 +1,5 @@
+1 -> 3: 877 rules, 276 without a certificate up to six edges, 276 up to seven
+2 -> 3: 12157 rules, 304 without a certificate up to six edges, 272 up to seven
+rules that forget a vertex: 9042   largest first failing size among them: 4   without a certificate: 0
+not locally invertible and without a certificate: ['ab cd -> ab ce fd', 'ab cd -> ad ce fb']
+... with a connected left-hand side: []

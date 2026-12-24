@@ -96,6 +96,8 @@ If the supports differed, history-unambiguity would be violated.
 
 Empirical confirmation: the only unambiguous rule at the (4,4) tier is rigid.
 
+*[Correction 2026-12-23, after the meeting: the theorem is right for a single step but empty for rules, because every rule that changes anything is ambiguous in some state. The rule at the (4,4) tier is ambiguous and collides at (4,5). See PROOF_rigidity.md.]*
+
 ---
 
 ## Slide 7 – Positioning relative to Space-time Reversible Graph Rewriting

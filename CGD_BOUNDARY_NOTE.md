@@ -109,4 +109,8 @@ compact, bounded-degree, pointed space. Our theory: local
 invertibility in, global injectivity *fails* — off that space; the
 Rigidity Theorem + D-IA dichotomy then locate exactly which local
 condition (history-unambiguity) restores injectivity, and Q5 is what
-remains. The two directions compose rather than compete.
+remains. The two directions compose rather than compete. [Correction
+2026-12-23: history-unambiguity restores injectivity at a single step, but
+no rule that changes anything has it at every state; see
+PROOF_rigidity.md. For which rules injectivity can be restored by the
+choice of the places is answered in schedulers/.]

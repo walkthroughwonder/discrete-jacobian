@@ -1,0 +1,2 @@
+{"rule": "ab ac -> ba bc ", "li": false, "forgets": false, "e": 6, "S": 7475, "T": 7475, "max_pred": 12, "matching": 7464, "fibre": 2, "max_unique_pred": 2, "cert_T": "1>0 1>2 2>0 2>0 2>1 2>1", "cert_S": ["0>1 0>2 1>0 1>2 2>0 2>1", "2>0 2>0 2>0 2>1 2>1 2>1"]}
+{"rule": "ab cb -> ac bc ", "li": false, "forgets": false, "e": 6, "S": 7475, "T": 7475, "max_pred": 12, "matching": 7464, "fibre": 2, "max_unique_pred": 2, "cert_T": "0>1 1>0 1>0 2>0 2>0 2>1", "cert_S": ["0>1 0>2 1>0 1>2 2>0 2>1", "1>0 1>0 1>0 2>0 2>0 2>0"]}

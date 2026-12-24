@@ -61,7 +61,9 @@ fail, and the theorem's proof needs the hypothesis stated.
 
 **This does not retract anything**: every rule in the swept class passes
 the syntactic-D1 gate (vars(L) ⊆ vars(R)) before semantic D1 is even
-tested, so the Rigidity Theorem as applied is sound. But the theorem
+tested, so the Rigidity Theorem as applied is sound. *[2026-12-23: sound
+for single steps; as a statement about rules it is empty, see the
+correction in PROOF_rigidity.md.]* But the theorem
 statement should carry "syntactic D1" (or equivalently "some fresh
 reverse-match at the comatch recovers the source") as an explicit
 hypothesis. PROOF_rigidity.md has been amended accordingly.

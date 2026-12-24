@@ -1,0 +1,11 @@
+graphs by edges [1, 2, 11, 52, 296, 1724, 11060] 1 s
+e = 1 first failures 0 left 1501 1 s
+e = 2 first failures 85 left 1416 1 s
+e = 3 first failures 1199 left 217 2 s
+e = 4 first failures 141 left 76 3 s
+e = 5 first failures 37 left 39 6 s
+e = 6 aa bb -> aa ab  still fine 6 s
+e = 6 aa bb -> aa ba  still fine 6 s
+e = 6 ab ac -> ba bc  fails 7 s
+e = 6 ab cb -> ac bc  fails 7 s
+agrees with the C++ program: True Counter({3: 1199, 4: 141, 2: 85, 5: 37, 6: 2})
