@@ -1,0 +1,22 @@
+# Names the author of this repository. GitHub shows it as "Cite this repository",
+# and Zenodo reads it when a release is archived. Without it, Zenodo takes the
+# names from the contributors on GitHub. The version number, the date and the text
+# of a release are left out here, because Zenodo takes them from the release.
+cff-version: 1.2.0
+type: software
+title: "Discrete Jacobian: local invertibility and information loss in graph rewriting"
+message: >-
+  If you use this work, please cite it as given here. It was carried out with
+  the AI system Claude (Anthropic). The author chose the topic, directed the
+  work and takes responsibility for the content.
+authors:
+  - family-names: Rosero
+    given-names: Edwin
+doi: 10.5281/zenodo.21630926
+repository-code: "https://github.com/walkthroughwonder/discrete-jacobian"
+url: "https://edwinrosero.com/research/"
+keywords:
+  - graph rewriting
+  - reversible computation
+  - Wolfram model
+  - Lean 4
