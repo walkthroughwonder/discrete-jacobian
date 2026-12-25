@@ -2,13 +2,16 @@
 
   Stage 1 (singles): all rules in classes A (1-edge LHS, RHS<=2 edges,
     <=1 fresh var), B (2-edge LHS, RHS<=2 edges over LHS vars), and
-    B+ (2-edge LHS, RHS<=2 edges, exactly 1 fresh var). Gates: syntactic D1,
+    B+ (2-edge LHS, RHS<=2 edges, a fresh var; up to 3 vertices are created,
+    because unused LHS names count as new). Gates: syntactic D1,
     semantic D1 (probed on all states <=4v <=3e), non-identity. Survivors
     swept for R1 collisions at (4v,3e); colliding rules re-confirmed at
     (5v,4e) restricted probe. Pairs classified INDEPENDENT / DOWNSTREAM.
   Stage 2 (pairs): all unordered pairs of up to 60 stage-1 survivors,
     same sweep at (4v,3e).
-  Stage 3 (R2): for up to 40 systems, forward multiway BFS from every seed
+  Stage 3 (R2): for 226 systems (40 were intended: with 52 colliding rules the
+    slice below reads [:-12]; on all 238 survivors 92 systems show merges,
+    see RESULTS.md), forward multiway BFS from every seed
     (<=4v,<=3e; depth<=3, <=300 states/seed, vertex cap 6); R2 merge = two
     mutually-unreachable seeds with intersecting forward sets.
 

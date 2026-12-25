@@ -80,6 +80,17 @@ Structural notes:
   ≤3 edges); 86 INDEPENDENT pairs (corrected 2026-10-30 from 77: the log truncates each rule to 6 pair records), 32 from count-preserving rules.
 - 1,041 of 1,770 two-rule systems collide (largest: 12 independent pairs).
 - 87 of 226 systems show R2 multiway merges of mutually-unreachable seeds.
+  [Notes 2026-12-25. (1) The two samples were not chosen on purpose. The
+  script takes `survivors[:60]` for the pairs, and until 2026-08-07 the order
+  of that list depended on the timing of the run. With today's fixed order
+  1,026 of the 1,770 pairs collide. (2) The 226 systems come from a slice:
+  `[: 40 - len(r2_targets)]` was meant to stop at 40 systems, but with 52
+  colliding rules it reads `[:-12]` and leaves out the last twelve. The same
+  test on all 238 survivors gives **92 systems with merges** (60 of the 159
+  different rules). The cap of 300 states per seed was never reached.
+  (3) Class B+ is described as "exactly 1 fresh var". The enumeration also
+  contains 75 rules (18 survivors) that create two or three vertices. All
+  counts above are for the rules as enumerated.]
 - Rules failing semantic D1 while passing syntactic D1 exist (chain-step:
   12 violating probe states) — the semantic gate is doing real work.
 

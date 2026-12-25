@@ -44,6 +44,7 @@ draft. AI assistance (Claude, Anthropic) throughout, disclosed.
 | [lean/SpliceCollision.lean](lean/SpliceCollision.lean) | Lean 4 proof, compiles against Mathlib with zero sorries |
 | [schedulers/](schedulers) | December 2026: which rules can be run so that no information is lost. General theorems and the complete list for the 1501 rules with one or two edges on each side, all proved in Lean 4 without Mathlib |
 | [PROOF_rigidity.md](PROOF_rigidity.md) | The "Rigidity Theorem" of July: right for a single step, but empty as a statement about rules (corrected December 2026) |
+| [PROOF_two_vertices.md](PROOF_two_vertices.md) | On graphs with two vertices exactly three small rules determine the state before every step, and each of them still allows histories with different causal order. What does and does not get around the obstruction on larger graphs, and a negative answer to the Garden of Eden question for finite states. Proved in Lean 4 without Mathlib |
 | [PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md) | Question Q5 answered: for the five edge-growing rules the least-successor map f_min never sends two non-isomorphic states to the same state, at any size, while f_max does. Hand proof, and checked in Lean (`proofs/DiscreteJacobian/Q5MinCoherence.lean`) |
 | [RESULTS.md](RESULTS.md) | Full findings incl. sweep statistics and stress tiers |
 | [DEFINITIONS.md](DEFINITIONS.md) | The definitional framework (D1 grades, collision classes, history ambiguity) |

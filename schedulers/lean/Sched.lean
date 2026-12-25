@@ -33,3 +33,5 @@ import Sched.Key
 import Sched.Places
 import Sched.Distinct
 import Sched.July
+import Sched.August
+import Sched.Escape

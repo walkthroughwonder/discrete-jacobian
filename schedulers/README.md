@@ -34,6 +34,9 @@ produced by Claude (Anthropic) in sessions directed by Edwin Rosero.
 1. **All schedulers** of a rule are reversible exactly if R = L + N, where N
    shares no vertex with L: the rule leaves L alone and adds a fixed
    separate piece, possibly none.
+   Types on the vertices and induced matches do not change this. It is
+   different if a rule may act only where the matched vertices have no other
+   edge: then no rule merges two states (`Sched/Escape.lean`).
 2. **Forgetting and symmetry.** A rule with connected L that forgets a
    vertex has no reversible scheduler. Neither has a rule without loops in
    L that forgets nothing and makes its place more symmetric than it was:

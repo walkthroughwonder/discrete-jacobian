@@ -270,3 +270,86 @@ fuse_not_reversible : ¬∃ s, s.Reversible
 'Sched.rigidity_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sched.rigidity_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sched.fuse_not_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.August.UniquePast : Rule → Prop :=
+fun r => ∀ (S₁ S₂ T₁ T₂ : Graph), August.AtMostTwo T₁ → Step r S₁ T₁ → Step r S₂ T₂ → Iso T₁ T₂ → Iso S₁ S₂
+def Sched.August.Symmetric : Rule → Prop :=
+fun r =>
+  ∀ (a b : Nat),
+    a < 2 →
+      b < 2 →
+        List.count (a, b) r.rhs + List.count (1 - a, 1 - b) r.lhs =
+          List.count (1 - a, 1 - b) r.rhs + List.count (a, b) r.lhs
+def Sched.August.TwoOrders : Rule → Prop :=
+fun r =>
+  ∃ S T T' a b c d,
+    (List.map Prod.fst S).Nodup ∧
+      August.History r S [a, b] T ∧
+        August.History r S [c, d] T' ∧
+          (List.map Prod.snd T).Perm (List.map Prod.snd T') ∧
+            August.Final r T ∧ August.Final r T' ∧ ¬August.Feeds a b ∧ August.Feeds c d
+def Sched.August.ThreeVertices : Rule → Prop :=
+fun r => ∃ S₁ S₂ T, (∀ (x : Nat), V T x → x < 3) ∧ Step r S₁ T ∧ Step r S₂ T ∧ ¬Iso S₁ S₂
+@August.criterion : ∀ {r : Rule}, August.TwoVar r → (August.UniquePast r ↔ August.Symmetric r)
+@August.three_rules : ∀ {r : Rule},
+  August.Grammar r →
+    (August.UniquePast r ↔ August.Same r August.R53 ∨ August.Same r August.R77 ∨ August.Same r August.R124)
+August.in_grammar : August.Grammar August.R53 ∧ August.Grammar August.R77 ∧ August.Grammar August.R124
+August.three_different : ¬August.Same August.R53 August.R77 ∧
+  ¬August.Same August.R53 August.R124 ∧ ¬August.Same August.R77 August.R124
+August.grammar_136 : August.ruleNumbers.length = 272 ∧
+  (∀ (p : (Nat × Nat × Nat × Nat) × Nat × Nat × Nat × Nat),
+      p ∈ August.ruleNumbers → August.code p ≠ August.code (August.flip p.fst, August.flip p.snd)) ∧
+    (List.filter (fun p => decide (August.code p < August.code (August.flip p.fst, August.flip p.snd)))
+          August.ruleNumbers).length =
+      136
+August.two_orders : August.TwoOrders August.R53 ∧ August.TwoOrders August.R77 ∧ August.TwoOrders August.R124
+@August.chain_below_six : ∀ {r : Rule},
+  List.length r.lhs = 3 →
+    List.length r.rhs = 3 →
+      ∀ {A D : August.Tokens} {es : List August.Event},
+        August.History r A es D → (List.map Prod.fst A).Nodup → List.length A ≤ 5 → August.Chain es
+@August.same_number : ∀ {r : Rule},
+  r = August.R53 ∨ r = August.R77 ∨ r = August.R124 →
+    ∀ {A D D' : August.Tokens} {es es' : List August.Event},
+      August.History r A es D →
+        August.History r A es' D' → Iso (List.map Prod.snd D) (List.map Prod.snd D') → es.length = es'.length
+August.three_vertices : August.ThreeVertices August.R53 ∧
+  August.ThreeVertices August.R77 ∧ August.ThreeVertices August.R124
+@August.global_failure : ∀ {r : Rule},
+  (∀ (x : Nat), V r.lhs x ↔ V r.rhs x) →
+    ¬List.Perm r.rhs r.lhs → ¬∀ (G G' H H' : Graph), Step r G H → Step r G' H' → Iso H H' → Iso G G'
+'Sched.August.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.August.three_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.August.in_grammar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.August.three_different' depends on axioms: [propext, Quot.sound]
+'Sched.August.grammar_136' does not depend on any axioms
+'Sched.August.two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.August.chain_below_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.August.same_number' depends on axioms: [propext, Quot.sound]
+'Sched.August.three_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.August.global_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.Escape.TypedInduced : Rule → (Nat → Nat) → (Nat → Nat) → Graph → Graph → Prop :=
+fun r ρ τ G H =>
+  ∃ C m,
+    StepAt r G H C m ∧ (∀ (x : Nat), r.var x → τ (m x) = ρ x) ∧ ∀ (x y : Nat), V r.lhs x → V r.lhs y → ¬(m x, m y) ∈ C
+def Sched.Escape.Whole : Rule → Graph → Graph → Prop :=
+fun r G H => ∃ C m, StepAt r G H C m ∧ ∀ (x : Nat), V r.lhs x → ¬V C (m x)
+@Escape.typed_induced : ∀ {r : Rule} {T : Edge → Prop} {ρ : Nat → Nat},
+  Escape.Typed T ρ r.lhs →
+    Escape.Typed T ρ r.rhs →
+      (∀ (τ : Nat → Nat) (G G' H : Graph),
+          Escape.Typed T τ G →
+            Escape.Typed T τ G' →
+              Escape.Typed T τ H → Escape.TypedInduced r ρ τ G H → Escape.TypedInduced r ρ τ G' H → Iso G G') →
+        OnlyAdds r
+@Escape.whole_components : ∀ {r : Rule} {G G' H H' : Graph},
+  Escape.Whole r G H → Escape.Whole r G' H' → Iso H H' → Iso G G'
+@Escape.both_ways : ∀ {r : Rule},
+  Escape.UniquePast r → Escape.UniquePast { lhs := r.rhs, rhs := r.lhs } → List.Perm r.rhs r.lhs
+@Escape.reaches_all : ∀ {H : Graph}, H ≠ [] → ∃ G, Escape.Any G H
+Escape.merges : ∃ G G' H, Escape.Any G H ∧ Escape.Any G' H ∧ ¬Iso G G'
+'Sched.Escape.typed_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.Escape.whole_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.Escape.both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.Escape.reaches_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.Escape.merges' depends on axioms: [propext, Classical.choice, Quot.sound]

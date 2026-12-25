@@ -68,6 +68,8 @@ This is the analogue of "the dynamics has a legal past": every state has
 predecessors under the system itself. D2 systems are where surjectivity
 questions (Garden-of-Eden states = states with no predecessor) become
 non-trivially coupled to injectivity questions.
+[Corrected 2026-12-25: not every state. In a D2-closed system a state has a
+predecessor exactly if some rule applies to it.]
 
 ## D3 — Determinant analogue (the genuinely Jacobian-flavored condition)
 
@@ -80,6 +82,14 @@ D3 is strictly weaker than D1 (it forgets everything but counts) and strictly
 stronger than nothing: it rules out projections that destroy census
 information. Hypothesis worth testing in Phase 2: D1 ∧ D3 is the right
 hypothesis class for a rigidity theorem; D1 alone is not.
+
+[Corrected 2026-12-25: as written, D3 excludes nothing. One application adds
+the same numbers to the counts whatever the state is, so the action on the
+vector of counts is a translation. Its linear part is the identity, with
+determinant 1, for every rule. The sweeps used a real condition instead:
+*the rule keeps the number of vertices and the number of edges*. This is what
+"D3-strict" and "census-preserving" mean in RESULTS.md; 105 of the 238
+survivors satisfy it. It neither implies D1 nor follows from it.]
 
 ---
 
@@ -155,6 +165,13 @@ the discrete Jacobian counterexample in its strongest form.
   Garden-of-Eden states) equivalent to pre-injectivity (no collisions between
   states differing in a bounded region)? This is the Moore–Myhill question for
   rewriting with dynamic topology — see VERDICT.md on its apparent openness.
+  *[Answered in part 2026-12-25: for finite states and one update at a time
+  the answer is no. The rules ab → ba, aa → aa aa and aa aa → aa form a
+  D2-closed system that reaches every state with at least one edge, but turns
+  two different stars into the same path. Conversely, a rule that merges
+  nothing in either direction changes nothing. Proofs:
+  [PROOF_two_vertices.md](PROOF_two_vertices.md), Section 6. Open for infinite
+  graphs and for updates at all places at once.]*
 
 ---
 

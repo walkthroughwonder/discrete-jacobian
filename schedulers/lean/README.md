@@ -1,13 +1,14 @@
 # Reversible schedulers for graph rewriting: Lean 4 development
 
-Formal proofs of the results listed in [../README.md](../README.md), and of the "Rigidity Theorem" of July 2026.
+Formal proofs of the results listed in [../README.md](../README.md), of the "Rigidity Theorem" of July 2026, and of the
+result on two vertices of August 2026 ([../../PROOF_two_vertices.md](../../PROOF_two_vertices.md)).
 Lean 4.36.0, core library only (no Mathlib).
 
     lake build                   # about two minutes on two processor cores
     lake env lean Audit.lean     # prints the statements and the axioms they depend on (output: audit.txt)
 
 No `sorry`, no `native_decide`, no axioms of its own: everything depends at most on `propext`,
-`Classical.choice` and `Quot.sound`. The sources have 14,556 lines, 3,141 of them tables.
+`Classical.choice` and `Quot.sound`. The sources have 15,785 lines, 3,141 of them tables.
 
 ## Where to find the results
 
@@ -43,6 +44,12 @@ read without it.
 | the July theorem, for one step | `rigidity_step` | `Sched/July.lean` |
 | its hypotheses hold for all steps only if R = L | `rigidity_rules` | `Sched/July.lean` |
 | the last rule that seemed to be an example collides | `fuse_collision`, `fuse_not_reversible` | `Sched/July.lean` |
+| the August theorem: unique predecessors on two vertices exactly if Δ = σΔ | `August.criterion` | `Sched/August.lean` |
+| exactly three of the 136 rules of the grammar satisfy it | `August.three_rules`, `August.in_grammar`, `August.three_different`, `August.grammar_136` | `Sched/August.lean` |
+| each of the three has two histories with different causal order; six edges are needed | `August.two_orders`, `August.chain_below_six`, `August.same_number` | `Sched/August.lean` |
+| it fails with three vertices for the three rules, and on arbitrary graphs for every rule that keeps its vertices and changes something | `August.three_vertices`, `August.global_failure` | `Sched/August.lean` |
+| types and induced matches do not get around Theorem 1; a negative condition does | `Escape.typed_induced`, `Escape.whole_components` | `Sched/Escape.lean` |
+| reaching every state and merging none are not equivalent | `Escape.reaches_all`, `Escape.merges`, `Escape.both_ways` | `Sched/Escape.lean` |
 
 Not formalised: Hall's theorem (the converse direction of Proposition 1) and the estimates E^(4/3) and E^(4n/3)/n! that
 follow from the exact numbers in Theorem 5; and everything about rules with three edges on one side, local invertibility,

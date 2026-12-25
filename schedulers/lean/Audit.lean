@@ -139,3 +139,43 @@ open Sched
 #print axioms rigidity_step
 #print axioms rigidity_rules
 #print axioms fuse_not_reversible
+
+-- Not in the paper: the result of August 2026 on two vertices (PROOF_two_vertices.md in the repository)
+#print August.UniquePast
+#print August.Symmetric
+#print August.TwoOrders
+#print August.ThreeVertices
+#check @August.criterion
+#check @August.three_rules
+#check @August.in_grammar
+#check @August.three_different
+#check @August.grammar_136
+#check @August.two_orders
+#check @August.chain_below_six
+#check @August.same_number
+#check @August.three_vertices
+#check @August.global_failure
+#print axioms August.criterion
+#print axioms August.three_rules
+#print axioms August.in_grammar
+#print axioms August.three_different
+#print axioms August.grammar_136
+#print axioms August.two_orders
+#print axioms August.chain_below_six
+#print axioms August.same_number
+#print axioms August.three_vertices
+#print axioms August.global_failure
+
+-- Not in the paper: which changes of the setting get around Theorem 1 (Sched/Escape.lean)
+#print Escape.TypedInduced
+#print Escape.Whole
+#check @Escape.typed_induced
+#check @Escape.whole_components
+#check @Escape.both_ways
+#check @Escape.reaches_all
+#check @Escape.merges
+#print axioms Escape.typed_induced
+#print axioms Escape.whole_components
+#print axioms Escape.both_ways
+#print axioms Escape.reaches_all
+#print axioms Escape.merges

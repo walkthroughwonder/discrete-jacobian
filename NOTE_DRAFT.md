@@ -137,7 +137,8 @@ Numbers (all tier-stamped, "in range" only):
   is ambiguous, and it collides: `schedulers/code/fusecert_4_5.json`. The symmetry
   explains why the two readings at the same place agree, not why there
   should be no readings elsewhere.]
-- R2 (multiway): 87/226 systems show merges of mutually-unreachable seeds;
+- R2 (multiway): 87/226 systems show merges of mutually-unreachable seeds
+  (92 of all 238; the first run left out twelve by mistake, see RESULTS.md);
   of 123 examples, 100 share a one-step successor and 23 have no one-step
   meeting point (deep-merge candidates). [Corrected 2026-08-11: an earlier
   draft said 55/68 from a min-policy-image comparison, which inflated the
@@ -215,6 +216,9 @@ graphs and pivots to bijectivity-assumed questions.]
 class of rewriting systems closed under reversal (D2), is surjectivity of
 the evolution equivalent to pre-injectivity? To our knowledge no result of
 this type exists for rewriting that modifies its own underlying geometry.
+[Added December 2026: for finite states and one update at a time the answer
+is no, see PROOF_two_vertices.md, Section 6. The question is open for infinite
+graphs and for updates at all places at once.]
 
 ## 7. Limitations
 
