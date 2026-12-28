@@ -12,6 +12,11 @@ in full before any novelty claim" items are marked ⚠.
   *Cellular Automata and Groups*; see also their [GoE survey chapter](https://link.springer.com/chapter/10.1007/978-3-031-43328-3_5).
 - **Gottschalk surjunctivity (1973); Gromov–Weiss:** injective CA over sofic
   groups are surjective. The local→global rigidity prototype.
+  *[Added December 2026: this fails for some groups. OpenAI gave an
+  injective CA that is not surjective in a preprint dated 23 September 2026
+  ([link](https://github.com/openai/math/blob/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026/paper.pdf)).
+  Jaikin-Zapirain gives his own account of the algebra behind it and extends it
+  ([arXiv:2611.08268](https://arxiv.org/abs/2611.08268)).]*
 - **Ax–Grothendieck:** injective polynomial self-maps of ℂⁿ are surjective;
   proved by transfer from finite fields — the same finite-approximation
   spirit as soficity. Note the asymmetry after July 2026: Ax–Grothendieck

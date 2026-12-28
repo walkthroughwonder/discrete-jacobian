@@ -35,3 +35,4 @@ import Sched.Distinct
 import Sched.July
 import Sched.August
 import Sched.Escape
+import Sched.Infinite

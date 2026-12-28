@@ -353,3 +353,36 @@ Escape.merges : ∃ G G' H, Escape.Any G H ∧ Escape.Any G' H ∧ ¬Iso G G'
 'Sched.Escape.both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sched.Escape.reaches_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sched.Escape.merges' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.Infinite.Any : Infinite.Big → Infinite.Big → Prop :=
+fun A B => Infinite.Turn A B ∨ Infinite.Double A B ∨ Infinite.Halve A B
+def Sched.Infinite.starOut : Infinite.Big :=
+{ V := Option Bool ⊕ Nat, E := Bool ⊕ Nat,
+  src := fun x =>
+    match x with
+    | Sum.inl val => Sum.inl none
+    | Sum.inr n => Sum.inr n,
+  tgt := fun x =>
+    match x with
+    | Sum.inl b => Sum.inl (some b)
+    | Sum.inr n => Sum.inr (n + 1) }
+def Sched.Infinite.starIn : Infinite.Big :=
+{ V := Option Bool ⊕ Nat, E := Bool ⊕ Nat,
+  src := fun x =>
+    match x with
+    | Sum.inl b => Sum.inl (some b)
+    | Sum.inr n => Sum.inr n,
+  tgt := fun x =>
+    match x with
+    | Sum.inl val => Sum.inl none
+    | Sum.inr n => Sum.inr (n + 1) }
+Infinite.reaches_all : ∀ (H : Infinite.Big),
+  Infinite.Covered H → Nonempty H.E → ∃ G, Infinite.Covered G ∧ Infinite.Any G H
+Infinite.covered : Infinite.Covered Infinite.starOut ∧ Infinite.Covered Infinite.starIn
+Infinite.merges : (∀ (n : Nat),
+    Infinite.starOut.src (Sum.inr n) = Infinite.starIn.src (Sum.inr n) ∧
+      Infinite.starOut.tgt (Sum.inr n) = Infinite.starIn.tgt (Sum.inr n)) ∧
+  ¬Nonempty (Infinite.Iso Infinite.starOut Infinite.starIn) ∧
+    ∃ H, Infinite.Any Infinite.starOut H ∧ Infinite.Any Infinite.starIn H
+'Sched.Infinite.reaches_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.Infinite.covered' does not depend on any axioms
+'Sched.Infinite.merges' depends on axioms: [propext, Classical.choice, Quot.sound]

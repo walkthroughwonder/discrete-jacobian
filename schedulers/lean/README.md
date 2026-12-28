@@ -50,6 +50,7 @@ read without it.
 | it fails with three vertices for the three rules, and on arbitrary graphs for every rule that keeps its vertices and changes something | `August.three_vertices`, `August.global_failure` | `Sched/August.lean` |
 | types and induced matches do not get around Theorem 1; a negative condition does | `Escape.typed_induced`, `Escape.whole_components` | `Sched/Escape.lean` |
 | reaching every state and merging none are not equivalent | `Escape.reaches_all`, `Escape.merges`, `Escape.both_ways` | `Sched/Escape.lean` |
+| the same for infinite graphs | `Infinite.reaches_all`, `Infinite.merges` | `Sched/Infinite.lean` |
 
 Not formalised: Hall's theorem (the converse direction of Proposition 1) and the estimates E^(4/3) and E^(4n/3)/n! that
 follow from the exact numbers in Theorem 5; and everything about rules with three edges on one side, local invertibility,
@@ -58,6 +59,7 @@ first failing sizes and the reach of the general theorems, which comes from the 
 ## Conventions
 
 * A graph is a list of pairs of natural numbers, considered up to `List.Perm`. A vertex exists only as an end of an edge.
+  Only in `Infinite.lean` a graph has any type of vertices and any type of edges.
 * `Iso G H` is an injective renaming of the vertices of `G` that carries it to `H`.
 * A rule is a pair of graphs; its variables are natural numbers.
 * `ReversibleUnder r σ` says that there is a scheduler for `r` that follows the strategy `σ`, and that every such

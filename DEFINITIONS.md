@@ -165,13 +165,15 @@ the discrete Jacobian counterexample in its strongest form.
   Garden-of-Eden states) equivalent to pre-injectivity (no collisions between
   states differing in a bounded region)? This is the Moore–Myhill question for
   rewriting with dynamic topology — see VERDICT.md on its apparent openness.
-  *[Answered in part 2026-12-25: for finite states and one update at a time
-  the answer is no. The rules ab → ba, aa → aa aa and aa aa → aa form a
-  D2-closed system that reaches every state with at least one edge, but turns
-  two different stars into the same path. Conversely, a rule that merges
-  nothing in either direction changes nothing. Proofs:
-  [PROOF_two_vertices.md](PROOF_two_vertices.md), Section 6. Open for infinite
-  graphs and for updates at all places at once.]*
+  *[Answered in part, December 2026. For one update at a time the answer is
+  no, on finite and on infinite graphs. The rules ab → ba, aa → aa aa and
+  aa aa → aa form a D2-closed system that reaches every state with at least one
+  edge, but turns two different stars into the same path. Conversely, a rule
+  that merges nothing in either direction changes nothing. For updates at all
+  places at once on a graph that never changes, the answer is known from
+  cellular automata: yes exactly for amenable groups. Open, as far as we know,
+  for updates at all places at once that change the graph. Proofs and
+  references: [PROOF_two_vertices.md](PROOF_two_vertices.md), Section 6.]*
 
 ---
 

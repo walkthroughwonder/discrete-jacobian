@@ -1,10 +1,73 @@
-# HANDOFF — Discrete Jacobian Program
+# HANDOFF: Discrete Jacobian Program
+
+*State of 27 December 2026. Read this part first. Everything below the line
+"Earlier handoff" is older and kept for the record. Where the two disagree,
+this part counts.*
+
+## Where things stand
+
+The splice rule can be undone at every single step and still merges different
+states. December 2026 settled how general this is:
+
+- A rule of any size never merges two states exactly if it only adds a
+  separate piece, or changes nothing. Types on the vertices and induced
+  matches do not change this. A negative condition does.
+- If the place of every update may be chosen, 18 more of the 1501 rules with
+  one or two edges on each side can be run without merging. 1466 cannot.
+- On graphs with two vertices exactly three of 136 small rules determine the
+  state before every step, and each still allows two different causal orders.
+
+These results are proved in Lean 4 without Mathlib. Nothing has been reviewed
+by an outside expert.
+
+## Where to read, and where the proofs are
+
+| Result | Read | Proof |
+|---|---|---|
+| Splice collision | [PROOF_flagship.md](PROOF_flagship.md) | [lean/SpliceCollision.lean](lean/SpliceCollision.lean) with Mathlib, and again in [schedulers/lean](schedulers/lean) |
+| Which rules can be run without losing information | [schedulers/README.md](schedulers/README.md) | [schedulers/lean](schedulers/lean) |
+| The July theorem, corrected: true for one step, empty for rules | [PROOF_rigidity.md](PROOF_rigidity.md) | [schedulers/lean/Sched/July.lean](schedulers/lean/Sched/July.lean) |
+| Two vertices, what gets around the obstruction, Garden of Eden | [PROOF_two_vertices.md](PROOF_two_vertices.md) | [August.lean](schedulers/lean/Sched/August.lean), [Escape.lean](schedulers/lean/Sched/Escape.lean), [Infinite.lean](schedulers/lean/Sched/Infinite.lean) |
+| Five rules that add an edge: always taking the smallest result never merges (question Q5) | [PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md) | [Q5MinCoherence.lean](proofs/DiscreteJacobian/Q5MinCoherence.lean) |
+| Counts of the July searches, with corrections | [RESULTS.md](RESULTS.md) | computed |
+
+## Open questions
+
+1. Is it decidable whether a rule can be run without merging states, if the
+   place of every update may be chosen?
+2. If it cannot, how much has to be recorded at each step?
+3. Which rules can be run without merging and without neglecting a place
+   forever?
+4. Garden of Eden for updates at all places at once that change the graph. The
+   other cases are settled, see [PROOF_two_vertices.md](PROOF_two_vertices.md).
+
+## Easy mistakes
+
+- 489, 238, 52 and 182 count entries of a list that contains some rules under
+  several names. The different rules are 312, 159, 37 and 119.
+- "Three of 136" is about rules with a connected left side.
+- Condition D3 of [DEFINITIONS.md](DEFINITIONS.md) excludes nothing as it was
+  written. See the note there.
+
+## Check the proofs
+
+```
+cd schedulers/lean
+lake build                  # about 3 minutes
+lake env lean Audit.lean    # compare with audit.txt
+```
+
+The protocols below for sign-off, separate verification, size limits and AI
+disclosure still hold.
+
+---
+
+# Earlier handoff
 
 *Written 2026-07-28 by the remote (Claude Code on the web) session, for the
-local agent picking the program up. Read this first; it supersedes the
-"Next steps" scatter across the other files.*
+local agent picking the program up, with addenda up to 2026-12-23.*
 
-## State in one paragraph
+## State in one paragraph (July)
 
 The program answered its founding question: **yes, locally invertible
 hypergraph rewriting can fail global injectivity** — flagship = the splice

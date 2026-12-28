@@ -129,7 +129,7 @@ Question Q4 of [DEFINITIONS.md](DEFINITIONS.md) asks whether, for sets of
 rules that are closed under reversal, "every state can be reached" is
 equivalent to "no two states are merged".
 
-**Answer for finite states and one step at a time: no** (`reaches_all`,
+**Answer for one step at a time: no** (`reaches_all`,
 `merges`, `both_ways`). The three rules
 
     ab → ba        aa → aa aa        aa aa → aa
@@ -142,5 +142,26 @@ edges out of its centre and the star with two edges into its centre both
 become the path with two edges. Conversely, if neither a rule nor its reverse
 merges two states, the rule changes nothing.
 
-The question remains open for infinite graphs, and for dynamics in which a
-rule acts at all places at once.
+**The same holds for infinite graphs** (`Infinite.reaches_all`,
+`Infinite.merges`). A step changes only one or two edges, so the argument never
+uses that the graph is finite. Put the same infinite path next to both stars:
+the two infinite graphs differ in two edges only, and they are merged.
+
+**Steps at all places at once on a graph that never changes: known.** If only
+labels on the vertices change, these are cellular automata. On the Cayley graph
+of a group, "every configuration can be reached" is equivalent to "no two
+configurations that differ in finitely many places are merged" exactly if the
+group is amenable (grids are, free groups are not). This is due to Moore and
+Myhill for grids, to
+[Ceccherini-Silberstein, Machì and Scarabotti](https://doi.org/10.5802/aif.1686)
+for all amenable groups, and to Bartholdi for the converse
+([2010](https://doi.org/10.4171/JEMS/196),
+[2019](https://doi.org/10.4171/JEMS/900)). Even an automaton that merges
+nothing at all can miss a configuration. OpenAI gave an example in a preprint
+dated 23 September 2026 ([link](https://github.com/openai/math/blob/main/preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026/paper.pdf)),
+which disproves a conjecture of Gottschalk from 1973.
+[Jaikin-Zapirain](https://arxiv.org/abs/2611.08268) gives his own account of the
+algebra behind it and extends it.
+
+**Open, as far as we know:** steps at all places at once that change the graph
+itself.

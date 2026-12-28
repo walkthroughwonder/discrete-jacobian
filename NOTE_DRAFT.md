@@ -216,9 +216,9 @@ graphs and pivots to bijectivity-assumed questions.]
 class of rewriting systems closed under reversal (D2), is surjectivity of
 the evolution equivalent to pre-injectivity? To our knowledge no result of
 this type exists for rewriting that modifies its own underlying geometry.
-[Added December 2026: for finite states and one update at a time the answer
-is no, see PROOF_two_vertices.md, Section 6. The question is open for infinite
-graphs and for updates at all places at once.]
+[Added December 2026: for one update at a time the answer is no, on finite and
+on infinite graphs, see PROOF_two_vertices.md, Section 6. Open, as far as we
+know, for updates at all places at once that change the graph.]
 
 ## 7. Limitations
 

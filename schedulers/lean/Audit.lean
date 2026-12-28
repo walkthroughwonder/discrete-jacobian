@@ -179,3 +179,14 @@ open Sched
 #print axioms Escape.both_ways
 #print axioms Escape.reaches_all
 #print axioms Escape.merges
+
+-- Not in the paper: the Garden of Eden question for infinite graphs, one step at a time (Sched/Infinite.lean)
+#print Infinite.Any
+#print Infinite.starOut
+#print Infinite.starIn
+#check @Infinite.reaches_all
+#check @Infinite.covered
+#check @Infinite.merges
+#print axioms Infinite.reaches_all
+#print axioms Infinite.covered
+#print axioms Infinite.merges
