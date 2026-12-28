@@ -8,7 +8,7 @@ Lean 4.36.0, core library only (no Mathlib).
     lake env lean Audit.lean     # prints the statements and the axioms they depend on (output: audit.txt)
 
 No `sorry`, no `native_decide`, no axioms of its own: everything depends at most on `propext`,
-`Classical.choice` and `Quot.sound`. The sources have 15,785 lines, 3,141 of them tables.
+`Classical.choice` and `Quot.sound`. The sources have 16,634 lines, 3,141 of them tables.
 
 ## Where to find the results
 
@@ -51,6 +51,9 @@ read without it.
 | types and induced matches do not get around Theorem 1; a negative condition does | `Escape.typed_induced`, `Escape.whole_components` | `Sched/Escape.lean` |
 | reaching every state and merging none are not equivalent | `Escape.reaches_all`, `Escape.merges`, `Escape.both_ways` | `Sched/Escape.lean` |
 | the same for infinite graphs | `Infinite.reaches_all`, `Infinite.merges` | `Sched/Infinite.lean` |
+| on two vertices some scheduler never merges two states that can move, exactly if (Δ00 − Δ11)(ℓ00 − ℓ11) ≥ 0 and (Δ01 − Δ10)(ℓ01 − ℓ10) ≥ 0; this scheduler | `TwoVertices.some_iff`, `TwoVertices.balanced_iff`; `TwoVertices.heavier_good` | `Sched/TwoVertices.lean` |
+| every scheduler does so exactly if Δ = σΔ; 3 + 14 + 119 of the 136 rules; the list of the 17 good ones | `TwoVertices.every_iff`, `TwoVertices.numbers`, `TwoVertices.the_17` | `Sched/TwoVertices.lean` |
+| the hypotheses of the July theorem hold for all steps on two vertices exactly if Δ = σΔ | `TwoVertices.july_iff` | `Sched/TwoVertices.lean` |
 
 Not formalised: Hall's theorem (the converse direction of Proposition 1) and the estimates E^(4/3) and E^(4n/3)/n! that
 follow from the exact numbers in Theorem 5; and everything about rules with three edges on one side, local invertibility,

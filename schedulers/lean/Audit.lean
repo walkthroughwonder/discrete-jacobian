@@ -190,3 +190,27 @@ open Sched
 #print axioms Infinite.reaches_all
 #print axioms Infinite.covered
 #print axioms Infinite.merges
+
+-- Not in the paper: when does a rule on two vertices have a scheduler that never merges (Sched/TwoVertices.lean)
+#print TwoVertices.Good
+#print TwoVertices.Balanced
+#print TwoVertices.Heavier
+#print TwoVertices.weight
+#check @TwoVertices.some_iff
+#check @TwoVertices.balanced_iff
+#check @TwoVertices.heavier_exists
+#check @TwoVertices.heavier_good
+#check @TwoVertices.every_iff
+#check @TwoVertices.july_iff
+#check @TwoVertices.numbers
+#check @TwoVertices.the_17
+#print axioms TwoVertices.some_iff
+#print axioms TwoVertices.balanced_iff
+#print axioms TwoVertices.heavier_exists
+#print axioms TwoVertices.heavier_good
+#print axioms TwoVertices.every_iff
+#print axioms TwoVertices.july_iff
+#print axioms TwoVertices.balanced_iff_numbers
+#print axioms TwoVertices.symmetric_iff_numbers
+#print axioms TwoVertices.numbers
+#print axioms TwoVertices.the_17

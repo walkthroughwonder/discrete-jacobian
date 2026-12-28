@@ -5,10 +5,10 @@ which order its steps depended on each other. This happens on graphs with
 two vertices, for exactly three small rules.*
 
 **Status.** Every statement with a Lean name is proved in Lean 4 without
-Mathlib, in [schedulers/lean/Sched/August.lean](schedulers/lean/Sched/August.lean)
-and [schedulers/lean/Sched/Escape.lean](schedulers/lean/Sched/Escape.lean).
+Mathlib, in the files August.lean, Escape.lean, Infinite.lean and
+TwoVertices.lean of [schedulers/lean/Sched](schedulers/lean/Sched).
 Nothing here has been peer reviewed. The theorems of Sections 1 to 4 are from
-August 2026. The Lean proofs on graphs, Sections 5 and 6 and this text are
+August 2026. The Lean proofs on graphs, Sections 5 to 7 and this text are
 from December 2026. They were produced by Claude (Anthropic) in sessions
 directed by Edwin Rosero.
 
@@ -17,8 +17,8 @@ directed by Edwin Rosero.
 A **state** is a finite multiset of directed edges, up to renaming of the
 vertices; loops and parallel edges are allowed. A **rule** L → R replaces a
 copy of L by a copy of R; different variables stand for different vertices.
-In Sections 1 to 3 every rule has the two variables 0 and 1, and both occur
-on both sides. A side is then given by four numbers, those of the edges 00,
+In Sections 1 to 3 and 7 every rule has the two variables 0 and 1, and both
+occur on both sides. A side is then given by four numbers, those of the edges 00,
 01, 10 and 11. The exchange σ of the two variables reverses this list. The
 **change** of a rule is Δ = R − L.
 
@@ -165,3 +165,91 @@ algebra behind it and extends it.
 
 **Open, as far as we know:** steps at all places at once that change the graph
 itself.
+
+## 7. If the place may be chosen
+
+Section 1 asks which rules never merge two states, wherever they act. A state
+on two vertices often has two possible moves, and then a good choice can
+help. A **scheduler** picks one result for every state that can move. It is
+**good on two vertices** if two different states with at most two vertices
+that can move never get the same result. The Lean names in this section begin
+with `TwoVertices.`
+
+Write ℓ for the four numbers of L, and Δ = R − L as before.
+
+**Theorem** (`some_iff`, `balanced_iff`). A rule with the two variables 0 and
+1 on both sides has a scheduler that is good on two vertices if and only if
+
+    (Δ00 − Δ11)(ℓ00 − ℓ11) ≥ 0   and   (Δ01 − Δ10)(ℓ01 − ℓ10) ≥ 0.
+
+In words: if L has fewer loops at one vertex than at the other, then Δ is not
+larger there. The same holds for the edges 01 and 10.
+
+*Proof that this is enough* (`heavier_good`). Put α = Δ00 − Δ11 and
+β = Δ01 − Δ10. A move puts 0 and 1 on the two vertices of the state, so there
+are at most two moves. If the state has the numbers u when it is read in this
+way, let the weight of the move be α(u00 − u11) + β(u01 − u10). The other
+move has the opposite weight. *The scheduler takes the heavier move if both
+are possible.*
+
+Suppose that two states make the moves u and v and get the same result. Then
+v + Δ is u + Δ or σ(u + Δ). In the first case v = u, and the two states are
+the same. In the second case v = σu − δ with δ = Δ − σΔ = (α, β, −β, −α). We
+show that then both states had both moves. For u this means u11 ≥ ℓ00 and
+u00 ≥ ℓ11, and the same for 01 and 10. If α > 0, then ℓ00 ≥ ℓ11 by the
+condition, so u11 = v00 + α ≥ ℓ00 and u00 ≥ ℓ00 ≥ ℓ11. If α = 0, then
+u11 = v00 ≥ ℓ00 and u00 = v11 ≥ ℓ11. If α < 0, exchange 0 and 1. The numbers
+at 01 and 10 follow in the same way from β, and v is treated like u. So both
+moves have at least the weight 0. But the weight of v is −2(α² + β²) minus the
+weight of u. Hence α = β = 0 and v = σu, which is the same state as u. ∎
+
+*Proof that this is needed* (`balanced_of_good`). Suppose that ℓ00 < ℓ11 and
+α > 0. If ℓ00 > ℓ11 and α < 0, exchange 0 and 1. For the second product use
+the edges 01 and 10 in place of the loops. Let n = ℓ11 − ℓ00 and take the
+states G(0), …, G(2n) with
+
+    G(k) = (ℓ00 + (2n − k)α,  b − kβ,  b + kβ,  ℓ00 + kα)
+
+and a large number b. Call the move with 0 at the first vertex straight and
+the other one crossed.
+
+- Every G(k) can move, because one vertex has at least ℓ00 + nα ≥ ℓ11 loops
+  and the other one at least ℓ00.
+- The crossed move of G(k) and the straight move of G(k + 1) have the same
+  result, because G(k + 1) = G(k) − δ.
+- G(k) and G(k + 1) are different states, because 2n − k − 1 is never k.
+- G(0) has no straight move and G(2n) has no crossed move, because one vertex
+  has only ℓ00 < ℓ11 loops.
+
+A good scheduler has to take the crossed move of G(0). So it cannot take the
+straight move of G(1) and has to take the crossed one, and so on up to G(2n),
+which has none. ∎
+
+**The 136 rules** (`every_iff`, `numbers`, `the_17`). Every scheduler is good
+on two vertices exactly if Δ = σΔ, which is the criterion of Section 1. So of
+the 136 rules of Section 2, 3 are good under every scheduler, 14 more under
+some scheduler, and 119 under none. The 17 good rules have the same three left
+sides as the rules of Section 2:
+
+| L | R, every scheduler | R, some scheduler |
+|---|---|---|
+| 00 01 10 | 00 00 11 | 00 00 01, 00 00 10, 00 01 01, 00 10 10 |
+| 00 01 11 | 01 01 10 | 00 00 01, 00 01 01, 01 01 01, 01 01 11, 01 11 11 |
+| 01 01 10 | 00 01 11 | 00 00 01, 00 01 01, 01 01 01, 01 01 11, 01 11 11 |
+
+This is special to two vertices. If graphs with more vertices are allowed,
+none of the 136 rules has a scheduler that never merges two states. That is
+computed, not proved in Lean
+([verify_three.py](schedulers/code/three/verify_three.py)).
+
+**The July theorem on two vertices** (`july_iff`). The theorem in
+[PROOF_rigidity.md](PROOF_rigidity.md) needs a rule that is semantically D1
+and history-unambiguous. On graphs of all sizes this holds for every step only
+if the rule changes nothing. For the steps on two vertices it holds exactly if
+Δ = σΔ. So there the theorem has examples that change something, and among the
+136 rules these are the three rules of Section 2.
+
+*Proof.* If the hypotheses hold for every step, the July theorem gives (1) of
+Section 1, and so Δ = σΔ. Conversely, every way to read R in the target of a
+step is a step that ends there, and by Section 1 it comes from the same
+state. ∎

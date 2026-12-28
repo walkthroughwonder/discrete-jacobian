@@ -386,3 +386,61 @@ Infinite.merges : (∀ (n : Nat),
 'Sched.Infinite.reaches_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sched.Infinite.covered' does not depend on any axioms
 'Sched.Infinite.merges' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.TwoVertices.Good : {r : Rule} → Scheduler r → Prop :=
+fun {r} s =>
+  ∀ (G G' : Graph),
+    August.AtMostTwo G → August.AtMostTwo G' → Active r G → Active r G' → Iso (s.next G) (s.next G') → Iso G G'
+def Sched.TwoVertices.Balanced : Rule → Prop :=
+fun r =>
+  ∀ (a b : Nat),
+    a < 2 →
+      b < 2 →
+        List.count (a, b) r.lhs < List.count (1 - a, 1 - b) r.lhs →
+          List.count (a, b) r.rhs + List.count (1 - a, 1 - b) r.lhs ≤
+            List.count (1 - a, 1 - b) r.rhs + List.count (a, b) r.lhs
+def Sched.TwoVertices.Heavier : Rule → Graph → Graph → Prop :=
+fun r G H =>
+  ∃ C m,
+    StepAt r G H C m ∧
+      (August.AtMostTwo G → (TwoVertices.Fits r G fun x => m (August.sw x)) → 0 ≤ TwoVertices.weight r G m)
+def Sched.TwoVertices.weight : Rule → Graph → (Nat → Nat) → Int :=
+fun r G m =>
+  TwoVertices.alpha r * (↑(List.count (m 0, m 0) G) - ↑(List.count (m 1, m 1) G)) +
+    TwoVertices.beta r * (↑(List.count (m 0, m 1) G) - ↑(List.count (m 1, m 0) G))
+@TwoVertices.some_iff : ∀ {r : Rule}, August.TwoVar r → ((∃ s, TwoVertices.Good s) ↔ TwoVertices.Balanced r)
+TwoVertices.balanced_iff : ∀ (r : Rule),
+  TwoVertices.Balanced r ↔
+    0 ≤ TwoVertices.alpha r * (↑(List.count (0, 0) r.lhs) - ↑(List.count (1, 1) r.lhs)) ∧
+      0 ≤ TwoVertices.beta r * (↑(List.count (0, 1) r.lhs) - ↑(List.count (1, 0) r.lhs))
+@TwoVertices.heavier_exists : ∀ {r : Rule}, August.TwoVar r → ∃ s, s.Follows (TwoVertices.Heavier r)
+@TwoVertices.heavier_good : ∀ {r : Rule},
+  August.TwoVar r → TwoVertices.Balanced r → ∀ {s : Scheduler r}, s.Follows (TwoVertices.Heavier r) → TwoVertices.Good s
+@TwoVertices.every_iff : ∀ {r : Rule},
+  August.TwoVar r → ((∀ (s : Scheduler r), TwoVertices.Good s) ↔ August.Symmetric r)
+@TwoVertices.july_iff : ∀ {r : Rule},
+  August.TwoVar r → ((∀ (S T : Graph), August.AtMostTwo T → Step r S T → Unambiguous r S T) ↔ August.Symmetric r)
+TwoVertices.numbers : TwoVertices.rules136.length = 136 ∧
+  (List.filter TwoVertices.balancedNumbers TwoVertices.rules136).length = 17 ∧
+    (List.filter TwoVertices.symmetricNumbers TwoVertices.rules136).length = 3 ∧
+      (List.filter (fun p => TwoVertices.symmetricNumbers p && !TwoVertices.balancedNumbers p)
+              TwoVertices.rules136).length =
+          0 ∧
+        (List.filter (fun p => !TwoVertices.balancedNumbers p) TwoVertices.rules136).length = 119
+TwoVertices.the_17 : ∀ (p : (Nat × Nat × Nat × Nat) × Nat × Nat × Nat × Nat),
+  p ∈ List.filter TwoVertices.balancedNumbers TwoVertices.rules136 ↔
+    p ∈
+      [((1, 1, 1, 0), 2, 0, 0, 1), ((1, 1, 1, 0), 2, 1, 0, 0), ((1, 1, 1, 0), 2, 0, 1, 0), ((1, 1, 1, 0), 1, 2, 0, 0),
+        ((1, 1, 1, 0), 1, 0, 2, 0), ((1, 1, 0, 1), 0, 2, 1, 0), ((1, 1, 0, 1), 2, 1, 0, 0), ((1, 1, 0, 1), 1, 2, 0, 0),
+        ((1, 1, 0, 1), 0, 3, 0, 0), ((1, 1, 0, 1), 0, 2, 0, 1), ((1, 1, 0, 1), 0, 1, 0, 2), ((0, 2, 1, 0), 1, 1, 0, 1),
+        ((0, 2, 1, 0), 2, 1, 0, 0), ((0, 2, 1, 0), 1, 2, 0, 0), ((0, 2, 1, 0), 0, 3, 0, 0), ((0, 2, 1, 0), 0, 2, 0, 1),
+        ((0, 2, 1, 0), 0, 1, 0, 2)]
+'Sched.TwoVertices.some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.TwoVertices.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.TwoVertices.heavier_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.TwoVertices.heavier_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.TwoVertices.every_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.TwoVertices.july_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.TwoVertices.balanced_iff_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.TwoVertices.symmetric_iff_numbers' depends on axioms: [propext, Quot.sound]
+'Sched.TwoVertices.numbers' does not depend on any axioms
+'Sched.TwoVertices.the_17' depends on axioms: [propext, Classical.choice, Quot.sound]

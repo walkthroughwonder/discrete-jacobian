@@ -1,6 +1,6 @@
 # HANDOFF: Discrete Jacobian Program
 
-*State of 27 December 2026. Read this part first. Everything below the line
+*State of 28 December 2026. Read this part first. Everything below the line
 "Earlier handoff" is older and kept for the record. Where the two disagree,
 this part counts.*
 
@@ -16,6 +16,8 @@ states. December 2026 settled how general this is:
   one or two edges on each side can be run without merging. 1466 cannot.
 - On graphs with two vertices exactly three of 136 small rules determine the
   state before every step, and each still allows two different causal orders.
+  If the place of every update may be chosen, 14 more of them can be run there
+  without merging.
 
 These results are proved in Lean 4 without Mathlib. Nothing has been reviewed
 by an outside expert.
@@ -27,7 +29,7 @@ by an outside expert.
 | Splice collision | [PROOF_flagship.md](PROOF_flagship.md) | [lean/SpliceCollision.lean](lean/SpliceCollision.lean) with Mathlib, and again in [schedulers/lean](schedulers/lean) |
 | Which rules can be run without losing information | [schedulers/README.md](schedulers/README.md) | [schedulers/lean](schedulers/lean) |
 | The July theorem, corrected: true for one step, empty for rules | [PROOF_rigidity.md](PROOF_rigidity.md) | [schedulers/lean/Sched/July.lean](schedulers/lean/Sched/July.lean) |
-| Two vertices, what gets around the obstruction, Garden of Eden | [PROOF_two_vertices.md](PROOF_two_vertices.md) | [August.lean](schedulers/lean/Sched/August.lean), [Escape.lean](schedulers/lean/Sched/Escape.lean), [Infinite.lean](schedulers/lean/Sched/Infinite.lean) |
+| Two vertices, what gets around the obstruction, Garden of Eden | [PROOF_two_vertices.md](PROOF_two_vertices.md) | [August.lean](schedulers/lean/Sched/August.lean), [Escape.lean](schedulers/lean/Sched/Escape.lean), [Infinite.lean](schedulers/lean/Sched/Infinite.lean), [TwoVertices.lean](schedulers/lean/Sched/TwoVertices.lean) |
 | Five rules that add an edge: always taking the smallest result never merges (question Q5) | [PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md) | [Q5MinCoherence.lean](proofs/DiscreteJacobian/Q5MinCoherence.lean) |
 | Counts of the July searches, with corrections | [RESULTS.md](RESULTS.md) | computed |
 

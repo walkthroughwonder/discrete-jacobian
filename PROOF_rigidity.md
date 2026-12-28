@@ -136,3 +136,8 @@ depends on the places at which it is applied. [schedulers/](schedulers)
 asks for which rules the places can be chosen so that no two states are
 merged, gives general theorems, and answers the question for all 1501 rules
 with one or two edges on each side.
+
+**On two vertices** the theorem has examples. If only graphs with at most two
+vertices are allowed, the hypotheses hold at every state for exactly three of
+the 136 rules in [PROOF_two_vertices.md](PROOF_two_vertices.md) (Section 7
+there; Lean: `TwoVertices.july_iff`).

@@ -36,3 +36,4 @@ import Sched.July
 import Sched.August
 import Sched.Escape
 import Sched.Infinite
+import Sched.TwoVertices
