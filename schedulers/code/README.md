@@ -24,6 +24,7 @@ A rule is written like `aa bc -> ab ca`, a graph like `0>0 1>2`.
 | `right3/gen_right3.py`, `right3/first_size.cpp`, `right3/summary.py` | `right3/size6.txt`, `right3/size7.txt`, `right3/summary.log` | the 13,034 rules with one or two edges on the left and three on the right: first failing sizes up to seven edges, local invertibility | Sects. 6, 9 |
 | `right3/interfere.cpp` | `right3/interfere.log` | which of the 95 rules that add one edge to two edges are non-interfering (62) | Sect. 6 |
 | `fair/fair_test.cpp` | `fair/fair_test.log` | the five rules of Table 1: which edges of the graphs with at most six edges can be used in the first or second step under a reversible scheduler | end of Sect. 5 |
+| `symmetric/` | lists for all rules with symmetries up to six edges | Theorem 4 without its assumptions: up to seven edges without loops, up to six with loops. Not part of `run_all.sh`; the commands are in `symmetric/README.md` | Sect. 9, `../SYMMETRY.md` |
 | `july_sweep.py`, `fusecert_4_5.json` | `july_sweep.log` | not in the paper: compares the sweeps of July 2026 (folder `../../phase1` of the repository) with the classification; the certificate for the last rule that they left open | `../README.md` |
 
 The remark on the rule `ab -> bc ca` in Sect. 9 ("up to six edges it suffices to merge graphs in pairs") is the field

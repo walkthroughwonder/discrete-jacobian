@@ -10,6 +10,7 @@ def auts(X,vs):
         m=dict(zip(vs,p))
         if sorted((m[a],m[b]) for a,b in X)==key: out.append(m)
     return out
+def leaves(X,side): return [e[side] for e in X if e[0]!=e[1] and sum(e[side] in f for f in X)==1]          # 0: source-leaves, 1: sink-leaves
 def connected(X):
     vs=V(X); seen={vs[0]}; todo=[vs[0]]
     while todo:
@@ -28,8 +29,9 @@ for L,R in rules:
         if len(gamma)>len(auts(L,vl)): T['2b'].add(k)
     if halt[k]['halting']>=2: T['3a'].add(k)
     if not N and (loops(R)<loops(L) or len(R)-loops(R)<len(L)-loops(L)): T['3b'].add(k)
-    # Theorem 4: L connected and without automorphisms once its loops are deleted; then R = L or R has more edges
-    if connected(L) and len(auts(nonloop,V(nonloop)))==1 and len(R)<=len(L) and sorted(map(tuple,L))!=sorted(map(tuple,R)): T['4'].add(k)
+    # Theorem 4: L connected, and without automorphisms once its loops are deleted, or without source-leaves, or without sink-leaves;
+    # then R = L or R has more edges
+    if connected(L) and (len(auts(nonloop,V(nonloop)))==1 or not leaves(L,0) or not leaves(L,1)) and len(R)<=len(L) and sorted(map(tuple,L))!=sorted(map(tuple,R)): T['4'].add(k)
     info[k]=dict(conn=connected(L),forg=forg,li=k in li,l=len(L),r=len(R),same=sorted(map(tuple,L))==sorted(map(tuple,R)))
 none=set(first); keep=set(keys)-none
 print("rules",len(keys),"none",len(none),"keepers",len(keep),"forget none",sum(not info[k]['forg'] for k in keys),"locally invertible",len(li))

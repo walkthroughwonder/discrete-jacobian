@@ -49,9 +49,13 @@ produced by Claude (Anthropic) in sessions directed by Edwin Rosero.
    false for some rules with an L that is not connected:
    `aa aa aa aa aa bc -> bc bd dx da da` loses an edge in every step, all
    its runs halt, and it has a reversible scheduler.
-4. **Rules that go round.** If L is connected and has no symmetry apart from
-   its loops, a rule with a reversible scheduler adds edges or changes
-   nothing.
+4. **Rules that go round.** A leaf is a vertex that belongs to one edge
+   only. It is a source leaf if the edge leaves it and a sink leaf if the
+   edge enters it. Let L be connected. If L has no symmetry apart from its
+   loops, or no source leaf, or no sink leaf, a rule with a reversible
+   scheduler adds edges or changes nothing. What remains are the rules in
+   which L has a symmetry and leaves of both kinds. No exception is known,
+   see [SYMMETRY.md](SYMMETRY.md).
 5. **Forced merging.** Under the splice rule, k²(k² − 1) different states
    with k³ + k² edges have the same state as their only successor. So every
    scheduler merges about E^(4/3) states with E edges into one. The loss
@@ -91,6 +95,11 @@ left and three on the right the search for certificates went up to seven
 edges. It found none for 276 of the 877 rules with one edge on the left and
 for 272 of the 12,157 rules with two.
 
+Result 4 holds without the assumption on symmetry and leaves if L has at
+most seven edges and no loops, or at most six edges with loops. Two separate
+programs agree on each of these rules. The lists and the programs are in
+[code/symmetric](code/symmetric).
+
 ## Relation to the July theorem and the sweeps
 
 The "Rigidity Theorem" of July says that a rule which is locally invertible
@@ -108,5 +117,6 @@ rule. They agree. See the section of 2026-12-23 in
 
 | Folder | |
 |---|---|
+| [SYMMETRY.md](SYMMETRY.md) | result 4 for left sides with symmetries: the proof in words, further theorems by hand, and what the programs say about small rules |
 | [lean/](lean) | the proofs: `lake build` (about two minutes), then `lake env lean Audit.lean` |
 | [code/](code) | the programs that found the certificates and computed the numbers, with their output |

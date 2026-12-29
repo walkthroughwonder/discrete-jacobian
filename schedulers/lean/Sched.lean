@@ -24,6 +24,14 @@ import Sched.Disconnected
 import Sched.Graded
 import Sched.Splice
 import Sched.Rigid
+import Sched.Signs
+import Sched.Frame
+import Sched.Links
+import Sched.Cells
+import Sched.Twins
+import Sched.Mirror
+import Sched.Safe
+import Sched.NoLeaf
 import Sched.Lists
 import Sched.Table
 import Sched.Entry

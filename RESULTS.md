@@ -283,3 +283,22 @@ proofs in Lean 4.36.0 without Mathlib, programs, certificates.
   invertible rules counts only real steps. All 159 survivors are among the
   248; 46 rules of the July list are locally invertible in the new sense
   but were stopped by the gate.
+
+## 2026-12-28: Rules with symmetries
+
+Details in [schedulers/SYMMETRY.md](schedulers/SYMMETRY.md).
+
+- **Theorem** (Lean, `Mirror.grow_or_same`). Let L be connected. If L has no
+  symmetry apart from its loops, or no source leaf, or no sink leaf, then a
+  rule L → R with a reversible scheduler adds edges or changes nothing. Until
+  now only the first case was known. A leaf is a vertex that belongs to one
+  edge only; the edge leaves a source leaf and enters a sink leaf.
+- **Small rules** (computed by two separate programs, not proved in Lean).
+  The same is true without any assumption on symmetry and leaves if L has at
+  most seven edges and no loops, or at most six edges with loops.
+- **Larger rules.** Two theorems by hand settle most of the other rules for
+  every size: 144,779 of the 155,244 with six edges, a symmetry and leaves of
+  both kinds, without loops. A proof for all of them is missing.
+- For the 1501 rules with one or two edges on each side the general theorems
+  now explain 1252 of the 1466 failures (before: 1250), and 945 of the 958
+  with a connected left side. The other 13 replace one edge by two.

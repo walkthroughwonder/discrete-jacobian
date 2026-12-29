@@ -8,7 +8,7 @@ Lean 4.36.0, core library only (no Mathlib).
     lake env lean Audit.lean     # prints the statements and the axioms they depend on (output: audit.txt)
 
 No `sorry`, no `native_decide`, no axioms of its own: everything depends at most on `propext`,
-`Classical.choice` and `Quot.sound`. The sources have 16,634 lines, 3,141 of them tables.
+`Classical.choice` and `Quot.sound`. The sources have 19,044 lines, 3,141 of them tables.
 
 ## Where to find the results
 
@@ -30,7 +30,9 @@ read without it.
 | Corollary 1 (connected left-hand sides) | `connected_rules` | `Sched/Connected.lean` |
 | Proposition 2 (left-hand sides that are not connected) | (a) for every n: `fuel_halts`, `fuel_reversible`; for one loop and for five loops: `halting_and_reversible`, `losing_edges_and_reversible`; (b) `catCut_reversible`, `catCut_not_locallyInvertible` | `Sched/Disconnected.lean` |
 | Lemma 2 (graded components) | `graded_connected` | `Sched/Graded.lean` |
-| Theorem 4 (no symmetry: grow or change nothing) | `rigid_rules`, `rigid_same_length` | `Sched/Rigid.lean` |
+| Theorem 4 (no symmetry, or no source leaf, or no sink leaf: grow or change nothing) | `Mirror.grow_or_same` | `Sched/NoLeaf.lean` |
+| Theorem 4, no symmetry | `rigid_rules`, `rigid_same_length` | `Sched/Rigid.lean` |
+| Theorem 4, no source leaf or no sink leaf | `Mirror.no_leaf`; the construction for other left sides: `Mirror.mirror` | `Sched/NoLeaf.lean`, `Sched/Safe.lean`, `Sched/Mirror.lean`, `Sched/Twins.lean`, `Sched/Cells.lean`, `Sched/Links.lean`, `Sched/Frame.lean`, `Sched/Signs.lean` |
 | Theorem 5 (forced merging by the splice rule) | `splice_merges`; for one step `splice_merges_one` | `Sched/Splice.lean` |
 | Theorem 6 (feed the largest) | `feed_edge`, `feed_leaf`, `feed_leaf_op` | `Sched/Feeding.lean`, `Sched/AddOld.lean`, `Sched/Leaf.lean` |
 | Theorem 7 (fair schedulers) | `fair_edge`, `fair_leaf`, `fair_leaf_op` | `Sched/Fair.lean`, `Sched/AddOld.lean`, `Sched/Leaf.lean` |
@@ -56,8 +58,9 @@ read without it.
 | the hypotheses of the July theorem hold for all steps on two vertices exactly if Δ = σΔ | `TwoVertices.july_iff` | `Sched/TwoVertices.lean` |
 
 Not formalised: Hall's theorem (the converse direction of Proposition 1) and the estimates E^(4/3) and E^(4n/3)/n! that
-follow from the exact numbers in Theorem 5; and everything about rules with three edges on one side, local invertibility,
-first failing sizes and the reach of the general theorems, which comes from the programs in the folder `code`.
+follow from the exact numbers in Theorem 5; Theorems 2 and 3 of `../SYMMETRY.md`; and everything about small rules with
+symmetries, rules with three edges on one side, local invertibility, first failing sizes and the reach of the general
+theorems, which comes from the programs in the folder `code`.
 
 ## Conventions
 
@@ -76,6 +79,11 @@ first failing sizes and the reach of the general theorems, which comes from the 
 * `Halts r G` says that there is no infinite run from `G`. `Conn L` says that a set of vertices that is closed under
   the edges of `L` contains all vertices of `L` or none. `nl L` is `L` without its loops. `Rigid L` says that `nl L`
   has no automorphism except the identity.
+* `Mirror.SourceLeaf L x` says that the vertex `x` belongs to one edge of `L` only, and that this edge leaves `x`. In
+  `Mirror.SinkLeaf L x` it enters `x`. A vertex with a loop is no leaf.
+* In `Mirror.mirror` the links of the frame have `T` edges. `(o s).1` is the direction of the edge between the distances `s`
+  and `s + 1` from the hub, and `(o s).2` says whether the vertex at distance `s` is marked by loops. `Safe` says that copies
+  of `L` do not use the frame.
 * In `symmetry_rule` the list `𝒜` contains all automorphisms of `L`, and `𝒢` consists of pairwise different
   permutations of the old variables that are induced by automorphisms of `R`; the hypothesis `𝒜.length < 𝒢.length`
   expresses that there are more of the latter.

@@ -59,6 +59,15 @@ open Sched
 #print axioms graded_connected
 #print axioms rigid_same_length
 #print axioms rigid_rules
+-- Theorem 4 with symmetries, for left-hand sides without source-leaves or without sink-leaves, and both cases together
+#print Mirror.SourceLeaf
+#print Mirror.SinkLeaf
+#check @Mirror.no_leaf
+#check @Mirror.grow_or_same
+#check @Mirror.mirror
+#print axioms Mirror.no_leaf
+#print axioms Mirror.grow_or_same
+#print axioms Mirror.mirror
 
 -- Theorem 5 (forced merging by the splice rule)
 #print Steps

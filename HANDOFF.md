@@ -28,6 +28,7 @@ by an outside expert.
 |---|---|---|
 | Splice collision | [PROOF_flagship.md](PROOF_flagship.md) | [lean/SpliceCollision.lean](lean/SpliceCollision.lean) with Mathlib, and again in [schedulers/lean](schedulers/lean) |
 | Which rules can be run without losing information | [schedulers/README.md](schedulers/README.md) | [schedulers/lean](schedulers/lean) |
+| Rules that only rearrange edges, with symmetries | [schedulers/SYMMETRY.md](schedulers/SYMMETRY.md) | [NoLeaf.lean](schedulers/lean/Sched/NoLeaf.lean) for left sides without a source leaf or without a sink leaf; the rest by hand and computed |
 | The July theorem, corrected: true for one step, empty for rules | [PROOF_rigidity.md](PROOF_rigidity.md) | [schedulers/lean/Sched/July.lean](schedulers/lean/Sched/July.lean) |
 | Two vertices, what gets around the obstruction, Garden of Eden | [PROOF_two_vertices.md](PROOF_two_vertices.md) | [August.lean](schedulers/lean/Sched/August.lean), [Escape.lean](schedulers/lean/Sched/Escape.lean), [Infinite.lean](schedulers/lean/Sched/Infinite.lean), [TwoVertices.lean](schedulers/lean/Sched/TwoVertices.lean) |
 | Five rules that add an edge: always taking the smallest result never merges (question Q5) | [PROOF_q5_min_coherence.md](PROOF_q5_min_coherence.md) | [Q5MinCoherence.lean](proofs/DiscreteJacobian/Q5MinCoherence.lean) |
@@ -40,7 +41,11 @@ by an outside expert.
 2. If it cannot, how much has to be recorded at each step?
 3. Which rules can be run without merging and without neglecting a place
    forever?
-4. Garden of Eden for updates at all places at once that change the graph. The
+4. Can a rule with a connected left side that only rearranges edges be run
+   without merging, unless it changes nothing? No in all known cases. Open are
+   larger left sides with a symmetry and leaves of both kinds, see
+   [schedulers/SYMMETRY.md](schedulers/SYMMETRY.md).
+5. Garden of Eden for updates at all places at once that change the graph. The
    other cases are settled, see [PROOF_two_vertices.md](PROOF_two_vertices.md).
 
 ## Easy mistakes

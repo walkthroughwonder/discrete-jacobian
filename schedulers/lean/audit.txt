@@ -97,6 +97,34 @@ fun L => ∀ (π : Nat → Nat), IsAut (nl L) π → ∀ (x : Nat), V (nl L) x �
 'Sched.graded_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sched.rigid_same_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sched.rigid_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sched.Mirror.SourceLeaf : Graph → Nat → Prop :=
+fun L x => ∃ y C, y ≠ x ∧ List.Perm L ((x, y) :: C) ∧ ¬V C x
+def Sched.Mirror.SinkLeaf : Graph → Nat → Prop :=
+fun L x => ∃ y C, y ≠ x ∧ List.Perm L ((y, x) :: C) ∧ ¬V C x
+@Mirror.no_leaf : ∀ {r : Rule},
+  Conn r.lhs →
+    List.length r.rhs = List.length r.lhs →
+      ¬List.Perm r.lhs r.rhs →
+        ((∀ (x : Nat), ¬Mirror.SourceLeaf r.lhs x) ∨ ∀ (x : Nat), ¬Mirror.SinkLeaf r.lhs x) → ¬∃ s, s.Reversible
+@Mirror.grow_or_same : ∀ {r : Rule},
+  Conn r.lhs →
+    (Rigid r.lhs ∨ (∀ (x : Nat), ¬Mirror.SourceLeaf r.lhs x) ∨ ∀ (x : Nat), ¬Mirror.SinkLeaf r.lhs x) →
+      (∃ s, s.Reversible) → List.Perm r.lhs r.rhs ∨ List.length r.lhs < List.length r.rhs
+@Mirror.mirror : ∀ {L R : Graph},
+  Conn L →
+    L ≠ [] →
+      List.length R = List.length L →
+        (∀ (x : Nat), V R x → V L x) →
+          ¬List.Perm L R →
+            ∀ {T : Nat} {o : Nat → Bool × Bool} {d : Nat},
+              0 < d →
+                d + 1 < T →
+                  (o d).snd = true →
+                    (o (d + 1)).snd = true →
+                      (∀ (B J : Nat) (W : List Mirror.Tuple), W.Nodup → Mirror.Safe L T o B J W) → ¬∃ s, s.Reversible
+'Sched.Mirror.no_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.Mirror.grow_or_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sched.Mirror.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
 def Sched.Steps : Rule → Nat → Graph → Graph → Prop :=
 fun r x x_1 x_2 => Nat.brecOn (motive := fun x => Graph → Graph → Prop) x (Steps._f r) x_1 x_2
 splice_merges : ∀ (n k j : Nat),

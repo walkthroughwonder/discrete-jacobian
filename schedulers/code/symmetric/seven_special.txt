@@ -1,0 +1,43 @@
+ed fd gd ha hb hc hd -> cb fb ga gb gd ge hb | graphs ah bh ch de df dg dh ee ff gg hh / bg cg dg ee ff gg ha he hf hg hh / ba ca da ee ff gg ha he hf hg hh / de ee fe ff ge gg ha hb hc he hh / ed ee fd ff gd gg ha hb hc hd hh / da db dc de ee fe ff ge gg he hh
+ed fc ga hb hc hd hg -> ec fb ga hb hc hd hg | picture b>1 c>1 d>1 tails aijk<
+ed fc ga hb hc hd hg -> dc eb ga hb hc hf hg | picture b>1 c>1 d>1 e>1 f>1 tails aijklm<
+ed fc ga hb hc hd hg -> db ef ga hb hc hf hg | picture b>1 c>1 d>1 e>1 f>1 tails aijklm<
+ed fc ga hb hc hd hg -> bd fe ga hc hd he hg | picture b>1 c>1 d>1 e>1 f>1 tails aijklm<
+ed fc ga hb hc hd hg -> bd ec ga hc hd hf hg | picture b>1 e>1 f>1 tails aijk<
+ed fb ga hc hd hf hg -> ed fc gb ha hd hf hg | picture a<1 b<1 c<1 tails eijk<
+ed fb ga hc hd hf hg -> cb ed gf ha hc hd hg | picture a<1 b<1 c<1 f<1 g<1 tails eijklm<
+ed fb ga hc hd hf hg -> cb ed fa hc hd hf hg | picture c<1 f<1 g<1 tails eijk<
+ed fb ga hc hd hf hg -> ba ed fc hb hd hf hg | picture a<1 b<1 c<1 f<1 g<1 tails eijklm<
+ed fb ga hc hd hf hg -> ba cg ed hb hc hd hf | picture a<1 b<1 c<1 f<1 g<1 tails eijklm<
+dg eb fa gc he hf hg -> df ea fc gb he hf hg | picture e>1 f>1 g>1 tails abcijk<
+df eh fh ga gh hb hc -> ch df fh ga gh hb he | picture b>1 c>1 e>1 tails aijk<
+cg df eh fb gb ha hb -> ch dg ef fa fb gb hb | picture f<1 g<1 h<1 tails cdeijk<
+eh fb fd ga gd hc hd -> eg fa fd gc gd hb hd | picture f>1 g>1 h>1 tails abcijk<
+ef fg fh gc gd ha hb -> bd bh dc dg eb ha hf | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+ef fg fh gc gd ha hb -> bd bh dc df eb ha hg | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+ef fg fh gc gd ha hb -> bd bh da dg eb hc hf | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+ef fg fh gc gd ha hb -> bd bh da df eb hc hg | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+ef fg fh gc gd ha hb -> bd bg dc dh eb ga gf | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+ef fg fh gc gd ha hb -> bd bg dc df eb ga gh | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+ef fg fh gc gd ha hb -> bd bg da dh eb gc gf | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+ef fg fh gc gd ha hb -> bd bg da df eb gc gh | picture a<1 b<1 c<1 d<1 f<1 g<1 h<1 tails eijklmno<
+df ec fc gb gc ha hc -> df eb ec fc ga gc hc | picture e<1 g<1 h<1 tails dijk<
+df ec fc gb gc ha hc -> bc df fc ga gc hc he | picture a<1 b<1 e<1 tails dijk<
+df ec fc gb gc ha hc -> bc df ea ec fc gc gh | picture a<1 b<1 e<1 g<1 h<1 tails dijklm<
+df ec fc gb gc ha hc -> ba bc df fc gc ge hc | picture a<1 b<1 e<1 g<1 h<1 tails dijklm<
+df ec fc gb gc ha hc -> ba bc df ec eh fc gc | picture a<1 b<1 e<1 g<1 h<1 tails dijklm<
+dc eh fh ga hb hc hg -> bh dc fh ga hc he hg | picture b>1 e>1 f>1 tails aijk<
+dc eb fg ga hb hc hg -> ca db eg fc hb hc hg | picture b<1 c<1 g<1 tails defijk<
+cg df eb fb gb ha hb -> cf de eb fb gb ha hb | picture e>1 f>1 g>1 tails aijk<
+cg df eb fb gb ha hb -> cf db eg fb gb ha hb | picture c>1 d>1 e>1 tails aijk<
+cg df eb fb gb ha hb -> ce db eb fb gf ha hb | picture c>1 d>1 e>1 f>1 g>1 tails aijklm<
+cg df eb fb gb ha hb -> cd db ef fb gb ha hb | picture c>1 d>1 e>1 f>1 g>1 tails aijklm<
+cg df eb fb gb ha hb -> cd db eb fb ge ha hb | picture c>1 d>1 e>1 f>1 g>1 tails aijklm<
+bg cg df ef fh gh ha -> bg ce dc ea fg ge hc | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
+bg cg df ef fh gh ha -> bg ce dc ea fc ge hg | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
+bg cg df ef fh gh ha -> bg ca de ec fg gc he | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
+bg cg df ef fh gh ha -> bg ca de ec fe gc hg | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
+bg cg df ef fh gh ha -> bf ce dc ea fe gf hc | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
+bg cg df ef fh gh ha -> bf ce dc ea fe gc hf | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
+bg cg df ef fh gh ha -> bf ca de ec fc gf he | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
+bg cg df ef fh gh ha -> bf ca de ec fc ge hf | picture b>1 c>1 d>1 e>1 f>1 g>1 h>1 tails aijklmno<
