@@ -58,7 +58,7 @@ read without it.
 | the hypotheses of the July theorem hold for all steps on two vertices exactly if Δ = σΔ | `TwoVertices.july_iff` | `Sched/TwoVertices.lean` |
 
 Not formalised: Hall's theorem (the converse direction of Proposition 1) and the estimates E^(4/3) and E^(4n/3)/n! that
-follow from the exact numbers in Theorem 5; Theorems 2 and 3 of `../SYMMETRY.md`; and everything about small rules with
+follow from the exact numbers in Theorem 5; Theorems 2, 2′ and 3 of `../SYMMETRY.md`; and everything about small rules with
 symmetries, rules with three edges on one side, local invertibility, first failing sizes and the reach of the general
 theorems, which comes from the programs in the folder `code`.
 

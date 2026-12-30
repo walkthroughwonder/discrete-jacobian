@@ -1,6 +1,6 @@
 # Rules with symmetries
 
-*December 2026. Theorem 1 below is proved in Lean. Theorems 2 and 3 are proofs by hand, and nobody outside this project has read them. The computations were done twice, by separate programs. Nothing here is peer reviewed. The proofs, the programs and the text were produced by Claude (Anthropic) in sessions directed by Edwin Rosero.*
+*December 2026. Theorem 1 below is proved in Lean. Theorems 2, 2′ and 3 are proofs by hand, and nobody outside this project has read them. The computations were done twice, by separate programs. Nothing here is peer reviewed. The proofs, the programs and the text were produced by Claude (Anthropic) in sessions directed by Edwin Rosero.*
 
 A rule L → R whose sides have equally many edges only rearranges edges. If L is connected and has no symmetry apart from its loops, such a rule has no reversible scheduler unless it changes nothing (Lean: `rigid_rules`). Is the assumption on symmetry needed? This text shows that it is not needed for most rules, and that no small rule is an exception.
 
@@ -20,12 +20,16 @@ What remains are the rules in which L has a symmetry, a source leaf and a sink l
 
 **Theorem 2 (proof by hand, Section 3).** Let L → R be a hard rule without loops. Choose one kind of leaves, let L′ be L without its leaves of this kind, and let W be a set of vertices of L′ that every symmetry of L′ maps to itself. If more leaves of this kind are attached to W in R than in L, not counting leaves of R that lie in W, then the rule has no reversible scheduler. The same holds if L and R are exchanged.
 
+**Theorem 2′ (proof by hand, Section 3, added on 30 December)** is a stronger form of Theorem 2: the leaves may be of both kinds, may be attached anywhere, also to leaves of L, and in very different numbers.
+
 **Theorem 3 (proof by hand, Section 4)** deals with rules that are so symmetric that all their steps look alike. Together with a simple reduction (Section 3) these arguments work for every size and settle most hard rules:
 
 | Edges, no loops | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|
 | Hard rules | 12 | 150 | 5,216 | 155,244 |
-| Settled by the arguments for every size | 10 | 108 | 4,613 | 144,779 |
+| Settled by Theorems 2 and 3 and the reduction | 10 | 108 | 4,613 | 144,779 |
+| Settled with Theorem 2′ in addition | 10 | 136 | 5,001 | 152,058 |
+| Left for the computer | 2 | 14 | 215 | 3,186 |
 
 **Small rules (with a computer, Sections 5 and 6).** Theorem 4 holds without the assumption on symmetry if L has at most seven edges and no loops, or at most six edges with loops.
 
@@ -84,7 +88,19 @@ In this section L has no loops. Then a rule L → R with a copy R of L and the r
 
 Now let N grow. X has at most a constant times N! symmetries for every vertex of W. Let l(w) be the number of sink leaves attached to w in L, and r(w) the number of those attached to w in R that do not lie in W. In Y the vertex w has at least N − l(w) + r(w) sink leaves. So the number of symmetries of Y divided by that of X grows at least like N to the power Σ (r(w) − l(w)), summed over W. This exponent is at least 1, and Lemma A (a) applies. For the last sentence of the theorem apply this to the reverse rule. ∎
 
-*Example.* For `cd da db → ca cb dc` choose the sink leaves. L′ is the edge `cd`, and W = {c} is allowed, since `cd` has no symmetry. In L no sink leaf is attached to c, in R there are two, a and b.
+**Theorem 2′ (very many leaves).** Let L → R be a rule without loops, L connected with at least three vertices, and R a copy of L on the same vertices V. A *place* is a pair of a vertex of V and a kind of leaves. Let H be a nonempty set of places and u(p) ≥ 1 a whole number for each p ∈ H. Let X be L with N^u(p) additional leaves at each place p ∈ H. For an embedding J of L in X let Y be the result of the step at J. For p = (v, k) let a(p) be the number of leaves of X at the place p that lie in J(V), and b(p) the number of leaves of Y at p that lie in J(V). If for large N
+
+  Σ u(p) (b(p) − a(p)) > 0, summed over p ∈ H, for every embedding J of L in X,
+
+then neither L → R nor R → L has a reversible scheduler.
+
+This is a finite test. Two embeddings that differ only by an exchange of additional leaves at the same places give the same numbers, and for N ≥ |L| the list of the remaining cases does not depend on N.
+
+*Proof.* A symmetry of X is determined by what it does with the vertices that are not leaves, at most |V| of them, and by how it matches the leaves at each place with those at the image. So |Aut X| ≤ c · Π (N^u(p) + o(p))!, where o(p) is the number of leaves of L at p, the product is over H, and c does not depend on N. A vertex outside J(V) has the same edges in X and in Y. So Y has N^u(p) + o(p) − a(p) + b(p) leaves at p, and they can be exchanged freely. Therefore |Aut X| / |Aut Y| is at most a constant times N to the power −Σ u(p)(b(p) − a(p)), and tends to 0. Up to symmetries of X there are only finitely many embeddings J, and their number does not depend on N. So for large N the sum of |Aut X| / |Aut Y| over them is less than 1. Now mark the n vertices of X with 1 to n loops in all ways. L has no loops, so the embeddings stay the same. This makes n!/|Aut X| graphs, and all their successors together are at most Σ n!/|Aut Y|, which is less. For the reverse rule see the beginning of this section. ∎
+
+Theorem 2 is the case in which H consists of the places of one kind at the vertices of W and all u(p) are 1. An example that Theorem 2 does not reach is in the first lines of `limit-4.txt`.
+
+*Example for Theorem 2.* For `cd da db → ca cb dc` choose the sink leaves. L′ is the edge `cd`, and W = {c} is allowed, since `cd` has no symmetry. In L no sink leaf is attached to c, in R there are two, a and b.
 
 **Lemma B (common leaves).** Suppose that L and R have the same source leaves, and that each of them is attached to the same vertex in L and in R. If the rule that remains after deleting them has no reversible scheduler, neither has L → R. The same holds for sink leaves.
 
@@ -166,10 +182,27 @@ For the other rules a program went through all connected graphs with up to five 
 
 Most lists have two graphs, the longest has 21. `check_loops.py` confirmed all lines and the numbers of rules, again with nauty and with a different search for the copies of L. All rules with four edges, with and without loops, were done before, with lists of graphs (`verify_four.py`): 4,882 rules, of which 4,081 are covered by Theorem 4, 799 have a list, and 2 are stars, which Theorem 1 covers. Rules with up to three edges are in [code/three](code/three).
 
-## 7. What is open, and what has not been checked
+**Theorem 2′.** `limit.cpp` tries all sets H of at most four places with u(p) ∈ {1, 2} on the rules that Theorems 2 and 3 and the reduction leave open, for the rule and for its reverse. It settles 28 of 42 rules with four edges, 388 of 603 with five and 7,279 of 10,465 with six. `check_limit.py` shares no code with it. For each of these 7,695 rules it builds X and all results Y in full for a number N, computes the orders of the symmetry groups exactly, and finds a sum below 1. N = 2 to 32 is enough, with at least |L| leaves at each place.
 
-- A proof for all hard rules. With six edges 10,465 of the 155,244 hard rules without loops are not covered by the arguments for every size. For each of them the computer found a picture for Lemma A, tails for Theorem 3 or a grading, but no general rule is known that tells which.
-- Theorem 1 is in Lean. Theorems 2 and 3, the lemmas and the corollary are proofs by hand, and nobody outside this project has read them. Theorem 2 was tested with nauty on 354 random rules, and condition (c) of the corollary on all left-hand sides with up to six edges.
+## 7. Shared vertices: small pictures for the mirror
+
+*Added on 30 December. This is an experiment, not a theorem.*
+
+Let G be the group generated by the symmetries of L and a map from L to R, as in Section 4. The rules that needed Theorem 3 in the lists for three, four and five edges (`M`, 217 rules) all have a vertex that no element of G moves. This allows a simpler picture than the mirror: take several copies of the vertices that never move, let them share all other vertices, and let each copy carry L or some gL. For `cd da db → bd da dc` the vertex d never moves. Take three copies d, e, f of it over the same vertices a, b, c, and record for each copy which of a, b, c has the arrow into it:
+
+- in X all three copies have the arrow from a,
+- in X′ the three arrows come from a, b and c.
+
+A step moves one arrow. So both graphs have the same only successor, in which two arrows come from the same vertex, and the third from another one. X and X′ have 6 vertices and 9 edges. The mirror for the same rule has 1,236 vertices.
+
+With two or three copies this gives a list of graphs with fewer successors than members for 117 of the 217 rules. The lists are in `shared.txt`, and `check_shared.py` confirms all of them, with every step from every graph carried out in full.
+
+For the other 100 rules a limited search found nothing: two or three copies, two ways to mark the shared vertices, and 24 graphs for each start. The idea cannot replace the mirror in this simple form. If the only thing that moves is one marker on n equal places, a list exists for n = 2, 3 and 4, but for n = 5 to 9 there is none with up to 16 copies (`jumps.py`). It also says nothing about rules in which every vertex moves.
+
+## 8. What is open, and what has not been checked
+
+- A proof for all hard rules. With six edges 3,186 of the 155,244 hard rules without loops are not covered by Theorems 2, 2′ and 3 and the reduction as they are used in the table of Section 1. For each of them the computer found a picture for Lemma A, tails for Theorem 3 or a grading, but no general rule is known that tells which.
+- Theorem 1 is in Lean. Theorems 2, 2′ and 3, the lemmas and the corollary are proofs by hand, and nobody outside this project has read them. Theorem 2 was tested with nauty on 354 random rules, and condition (c) of the corollary on all left-hand sides with up to six edges.
 - A short search of the literature found nothing like the mirror for graph rewriting. The idea that two graphs can agree in every part and differ by a parity is known from the graphs of Cai, Fürer and Immerman (Combinatorica 12, 1992, 389–410).
 
 ## Files
@@ -179,7 +212,9 @@ In the folder [code/symmetric](code/symmetric), where `README.md` lists the comm
 - `two.cpp`: the search of Section 5. `rules-3-to-6-edges.tar.xz`: its result, one line for each rule. The file for seven edges has 500 MB, so it is not included; the program writes it again in about a minute.
 - `check_lists.py`, `check_seven.py`, `check_pictures.py`, `seven_special.txt`: the second check of Section 5.
 - `closed.cpp`, `canon.c`: the complete search for one rule, used for the last special rule and for the rules with loops. `loops-5-and-6-edges.tar.xz`: one line for each rule of Section 6. `check_loops.py`: the second check.
-- `general_arguments.py`: the table of Section 1. `theorem1_example.py`, `mirror_example.py`: the constructions of Theorems 1 and 3 for one rule.
+- `limit.cpp`, `check_limit.py`, `limit-4-to-6-edges.tar.xz`: Theorem 2′, the second check, and one line for each rule it settles in addition.
+- `shared.txt`, `check_shared.py`, `jumps.py`: Section 7.
+- `general_arguments.py`: the table of Section 1 without Theorem 2′. `theorem1_example.py`, `mirror_example.py`: the constructions of Theorems 1 and 3 for one rule.
 - `verify_four.py`, `certificates.txt`, `grow.cpp`: the rules with four edges.
 
 The Python programs need pynauty and numpy, the complete search needs nauty.
