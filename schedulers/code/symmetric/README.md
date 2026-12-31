@@ -36,6 +36,8 @@ A line reads `rule | loops 0 vertices n aut a | argument`. The arguments: `C` Le
     g++ -O2 -std=c++17 -o limit limit.cpp
     ./limit 4 all < rules-6.txt > my-limit-6.txt          the search, for any list of rules
 
+    python3 rest.py rules-6.txt limit-6.txt               what the remaining rules need, about half a minute, needs pynauty
+
 A line ends with `#` and the places: `a>` stands for sink leaves at a, `a<` for source leaves at a, `a>2` for N² instead of N leaves, `rev` for the reverse rule. The archive has only the rules that `general_arguments.py` does not settle.
 
 **Shared vertices (Section 7)**
