@@ -30,7 +30,7 @@ What remains are the rules in which L has a symmetry, a source leaf and a sink l
 | Settled by Theorems 2 and 3 and the reduction | 10 | 108 | 4,613 | 144,779 |
 | Settled with Theorem 2′ in addition | 10 | 136 | 5,001 | 152,058 |
 | Left for the computer | 2 | 14 | 215 | 3,186 |
-| of these, not settled by looking at L and R alone (end of Section 6) | 0 | 4 | 43 | 408 |
+| of these, not settled by looking at L and R alone (end of Section 5) | 0 | 4 | 43 | 408 |
 
 **Small rules (with a computer, Sections 5 and 6).** Theorem 4 holds without the assumption on symmetry if L has at most seven edges and no loops, or at most six edges with loops.
 
@@ -164,6 +164,21 @@ The 43 special rules have seven edges. For 42 of them Theorem 3 works with a lar
 
 **Second check.** `check_lists.py`, `check_seven.py` and `check_pictures.py` share no code with the first program. They generate the graphs again, compute the number of rules by counting double cosets, compare it with the number of different rules in the lists, and check the argument for every single rule with nauty. All 5,883,830 hard rules were confirmed.
 
+**Theorem 2′.** `limit.cpp` tries all sets H of at most four places with u(p) ∈ {1, 2} on the rules that Theorems 2 and 3 and the reduction leave open, for the rule and for its reverse. It settles 28 of 42 rules with four edges, 388 of 603 with five and 7,279 of 10,465 with six. `check_limit.py` shares no code with it. For each of these 7,695 rules it builds X and all results Y in full for a number N, computes the orders of the symmetry groups exactly, and finds a sum below 1. N = 2 to 32 is enough, with at least |L| leaves at each place.
+
+**What the rest needs** *(added on 31 December).* Three arguments of this text need no search for a picture, because they only look at L and R, of whatever size: Lemma A (b) with X = L and one mark, Theorem 3 with X = L, and the grading. `rest.py` sorts the rules that are still left, and checks the argument for each of them again:
+
+| Edges, no loops | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|
+| One mark on L | 2 | 8 | 98 | 1,305 |
+| Tails on L | 0 | 2 | 74 | 1,470 |
+| Grading | 0 | 0 | 0 | 3 |
+| Lemma A with one additional leaf | 0 | 4 | 38 | 328 |
+| Lemma A with two additional leaves | 0 | 0 | 5 | 76 |
+| Lemma A with four additional leaves | 0 | 0 | 0 | 4 |
+
+So a picture that is larger than L is needed for at most 4 of 150, 43 of 5,216 and 408 of 155,244 hard rules, that is 2.7, 0.8 and 0.26 percent. In a random sample of 114,174 of the 5,723,208 hard rules with seven edges it was 0.13 percent, not counting 45 rules for which the program had settled only the reverse. A proof for all sizes has to explain these rules, and why one of the three arguments always works for the others.
+
 ## 6. Computation with loops
 
 Now let L have loops. By Theorems 1 and 4 only the rules matter for which L without its loops is symmetric and has both kinds of leaves. Lemma A extends to them:
@@ -182,21 +197,6 @@ For the other rules a program went through all connected graphs with up to five 
 | 6 | 212,689 | 107,026 | 105,341 | 34 | 288 |
 
 Most lists have two graphs, the longest has 21. `check_loops.py` confirmed all lines and the numbers of rules, again with nauty and with a different search for the copies of L. All rules with four edges, with and without loops, were done before, with lists of graphs (`verify_four.py`): 4,882 rules, of which 4,081 are covered by Theorem 4, 799 have a list, and 2 are stars, which Theorem 1 covers. Rules with up to three edges are in [code/three](code/three).
-
-**Theorem 2′.** `limit.cpp` tries all sets H of at most four places with u(p) ∈ {1, 2} on the rules that Theorems 2 and 3 and the reduction leave open, for the rule and for its reverse. It settles 28 of 42 rules with four edges, 388 of 603 with five and 7,279 of 10,465 with six. `check_limit.py` shares no code with it. For each of these 7,695 rules it builds X and all results Y in full for a number N, computes the orders of the symmetry groups exactly, and finds a sum below 1. N = 2 to 32 is enough, with at least |L| leaves at each place.
-
-**What the rest needs** *(added on 31 December).* Three arguments of this text need no search for a picture, because they only look at L and R, of whatever size: Lemma A (b) with X = L and one mark, Theorem 3 with X = L, and the grading. `rest.py` sorts the rules that are still left, and checks the argument for each of them again:
-
-| Edges, no loops | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|
-| One mark on L | 2 | 8 | 98 | 1,305 |
-| Tails on L | 0 | 2 | 74 | 1,470 |
-| Grading | 0 | 0 | 0 | 3 |
-| Lemma A with one additional leaf | 0 | 4 | 38 | 328 |
-| Lemma A with two additional leaves | 0 | 0 | 5 | 76 |
-| Lemma A with four additional leaves | 0 | 0 | 0 | 4 |
-
-So a picture that is larger than L is needed for at most 4 of 150, 43 of 5,216 and 408 of 155,244 hard rules, that is 2.7, 0.8 and 0.26 percent. In a random sample of 114,174 of the 5,723,208 hard rules with seven edges it was 0.13 percent, not counting 45 rules for which the program had settled only the reverse. A proof for all sizes has to explain these rules, and why one of the three arguments always works for the others.
 
 ## 7. Shared vertices: small pictures for the mirror
 
@@ -227,7 +227,7 @@ In the folder [code/symmetric](code/symmetric), where `README.md` lists the comm
 - `check_lists.py`, `check_seven.py`, `check_pictures.py`, `seven_special.txt`: the second check of Section 5.
 - `closed.cpp`, `canon.c`: the complete search for one rule, used for the last special rule and for the rules with loops. `loops-5-and-6-edges.tar.xz`: one line for each rule of Section 6. `check_loops.py`: the second check.
 - `limit.cpp`, `check_limit.py`, `limit-4-to-6-edges.tar.xz`: Theorem 2′, the second check, and one line for each rule it settles in addition.
-- `rest.py`: the table at the end of the part on Theorem 2′ in Section 6.
+- `rest.py`: the table at the end of Section 5.
 - `shared.txt`, `check_shared.py`, `jumps.py`: Section 7.
 - `general_arguments.py`: the table of Section 1 without Theorem 2′. `theorem1_example.py`, `mirror_example.py`: the constructions of Theorems 1 and 3 for one rule.
 - `verify_four.py`, `certificates.txt`, `grow.cpp`: the rules with four edges.

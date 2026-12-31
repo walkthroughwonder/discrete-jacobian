@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The table at the end of Section 6 of SYMMETRY.md: what the rules need that general_arguments.py and Theorem 2' (limit.cpp) leave open.
+"""The table at the end of Section 5 of SYMMETRY.md: what the rules need that general_arguments.py and Theorem 2' (limit.cpp) leave open.
 
     python3 rest.py rules-6.txt limit-6.txt        (the lists from the two archives; about half a minute)
 
