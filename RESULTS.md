@@ -299,6 +299,8 @@ Details in [schedulers/SYMMETRY.md](schedulers/SYMMETRY.md).
 - **Larger rules.** Two theorems by hand settle most of the other rules for
   every size: 144,779 of the 155,244 with six edges, a symmetry and leaves of
   both kinds, without loops. A proof for all of them is missing.
+  *Added on 30 December:* a stronger counting theorem, also by hand, raises
+  this to 152,058. The question itself is still open.
 - For the 1501 rules with one or two edges on each side the general theorems
   now explain 1252 of the 1466 failures (before: 1250), and 945 of the 958
   with a connected left side. The other 13 replace one edge by two.

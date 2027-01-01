@@ -29,6 +29,22 @@ A line reads `rule | loops 0 vertices n aut a | argument`. The arguments: `C` Le
     python3 check_loops.py 5 loops-5.txt
     python3 check_loops.py 6 loops-6.txt                  about a minute
 
+**Very many leaves (Theorem 2′)**
+
+    tar xf limit-4-to-6-edges.tar.xz
+    python3 check_limit.py limit-6.txt                    the second check, a few seconds, needs neither nauty nor numpy
+    g++ -O2 -std=c++17 -o limit limit.cpp
+    ./limit 4 all < rules-6.txt > my-limit-6.txt          the search, for any list of rules
+
+    python3 rest.py rules-6.txt limit-6.txt               what the remaining rules need, about half a minute, needs pynauty
+
+A line ends with `#` and the places: `a>` stands for sink leaves at a, `a<` for source leaves at a, `a>2` for N² instead of N leaves, `rev` for the reverse rule. The archive has only the rules that `general_arguments.py` does not settle.
+
+**Shared vertices (Section 7)**
+
+    python3 check_shared.py                               needs networkx
+    python3 jumps.py
+
 **The constructions in full**
 
     python3 theorem1_example.py "ab ba ac bc -> ac ca ab cb"
